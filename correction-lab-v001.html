@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>المنارة | مساعد تصحيح الفروض والاختبارات</title>
+<style>
+:root{--navy:#102b46;--gold:#c59b55;--teal:#227c7b;--ink:#223c50;--muted:#71818e;--line:#dfe6ec;--bg:#f4f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 Tahoma,Arial,sans-serif}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:linear-gradient(155deg,#173d59,#0b263d);color:#fff;padding:22px 14px}
+aside h1{font:700 31px Georgia,"Simplified Arabic",serif;color:#ebd5a4;margin:0}
+aside p{font-size:11px;color:#afc6d5;margin:2px 0 22px}
+aside a{display:block;color:#ecf5f8;text-decoration:none;padding:10px 12px;border:1px solid #ffffff25;border-radius:8px;margin:9px 0;background:#ffffff12;font-size:13px}
+aside a.active{border-color:var(--gold);background:#ffffff26}
+main{padding:24px clamp(14px,3vw,40px);max-width:1450px;width:100%;margin:auto}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:26px;color:#123a55;margin:0}h2{font-size:19px;color:#183e59;margin:0 0 8px}h3{font-size:16px;color:#24485f;margin:0}
+p{margin:5px 0 12px}.lead,.hint{color:var(--muted);font-size:12px}.chip{background:#fff9e8;border:1px solid #eddbaa;color:#846831;padding:4px 10px;border-radius:8px;font-size:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px;margin:15px 0;box-shadow:0 7px 25px #173b5908}
+.notice{background:#fff9ed;border:1px solid #edddb5;border-radius:10px;padding:13px 15px;color:#72592f;font-size:13px;margin:16px 0}
+.notice strong{color:#5e4925}.privacy{background:#f3f9f8;border-color:#c9dfdc;color:#315e5b}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:4px}.wide{grid-column:1/-1}
+label{font-size:12px;font-weight:700;color:#375466}
+input,textarea,select{font:inherit;border-radius:7px;padding:9px 11px;border:1px solid #cfdbe2;background:#fcfdff;min-width:0;width:100%;color:#203c51}
+textarea{resize:vertical;min-height:78px}input:focus,textarea:focus{outline:2px solid #c59b5577;border-color:var(--gold)}
+button{font:inherit;cursor:pointer;background:#fff;color:#26475e;border:1px solid #cbd6de;border-radius:8px;padding:8px 13px}
+button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}button.gold{background:#fff8e9;border-color:#dcc59a;color:#80632a}
+button:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.question-card,.student-card,.result-question{border:1px solid #e3ebef;border-radius:10px;background:#fbfdfe;padding:14px;margin:10px 0}
+.card-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}
+.question-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,.65fr);gap:10px}
+.student-head{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:end}
+.answer-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+.answer-item{border-top:1px solid #e4ebef;padding-top:8px}
+.answer-item label{display:block;margin-bottom:4px}
+.result-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score-pill{background:#eff7f6;border:1px solid #c9dfdc;padding:4px 10px;border-radius:20px;color:#24665e;font-weight:bold}
+.provisional{color:#8a6421;background:#fff7e4;border:1px solid #efdfb8;padding:8px 10px;border-radius:8px;font-size:12px}
+.result-row{display:grid;grid-template-columns:minmax(0,1fr) 95px;gap:12px;align-items:start}
+.result-row input[type=number]{text-align:center}
+.evidence{background:#f5f8fa;border-right:3px solid #c4d1d9;padding:7px 10px;font-size:12px;color:#526879;margin:6px 0}
+.rubric-list{font-size:12px;color:#526879;margin:5px 0}
+.status{white-space:pre-line;border-radius:8px;background:#f2f8f8;padding:10px 12px;margin:10px 0;border:1px solid #c9dcdb;font-size:13px}
+.status.error{background:#fff4f2;color:#a83b32;border-color:#ebc0b9}
+.status.ok{background:#eff9f3;color:#276c46;border-color:#c2e4cd}
+small{color:var(--muted)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}aside h1{font-size:24px}aside p{display:none}aside a{margin:0;padding:7px 9px;font-size:11px}.fields,.question-grid{grid-template-columns:1fr}.student-head{grid-template-columns:1fr}}
+@media print{aside,.no-print,button{display:none!important}body{background:#fff}.layout{display:block}main{padding:0;max-width:none}.panel{box-shadow:none;border:0;padding:0}.result-question{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div><h1>المنارة</h1><p>رفيق الأستاذ اليومي</p></div>
+<a href="index.html">✎ إعداد المذكرات</a>
+<a href="exam-lab-v023.html">▤ هندسة الاختبارات</a>
+<a class="active" href="correction-lab-v001.html">✓ تصحيح الفروض</a>
+<a href="pedagogical-references-v1.html">▣ الوثائق التربوية وبلوم</a>
+</aside>
+<main>
+<header><div><h1>مساعد تصحيح الفروض والاختبارات</h1><p class="lead">اقتراحات تصحيح مبنية على سلم الأستاذ، مع مراجعة واعتماد يدويين</p></div><span class="chip">نسخة تجريبية V0.1</span></header>
+<div class="notice"><strong>العلامة المقترحة ليست نهائية.</strong> يقارن المساعد الإجابة بسلمك، ويعرض تعليلًا وشاهدًا من إجابة التلميذ. راجع علامة كل سؤال وعدّلها عند الحاجة قبل اعتماد النتيجة.</div>
+<div class="notice privacy"><strong>الخصوصية:</strong> لا تدخل اسم التلميذ أو أي معلومة شخصية. استخدم رمزًا محليًا مثل «تلميذ 01». عند طلب الاقتراح، تُرسل نصوص الأسئلة والإجابات وسلم التصحيح إلى خادم الذكاء الاصطناعي الذي تضبطه. لا تُرسل بيانات التلميذ الشخصية.</div>
+
+<section class="panel no-print">
+<h2>1. ربط محرك التصحيح</h2>
+<p class="hint">يستخدم محرك المنارة الآمن. يلزم نشر Worker وتحديثه ليدعم المسار /grade؛ إعداد الاتصال وحده لا يفعّل التصحيح.</p>
+<details id="settings" open>
+<summary>إعداد الاتصال</summary>
+<div class="fields" style="margin-top:10px">
+<div class="field wide"><label for="endpoint">رابط خادم المنارة (Worker)</label><input id="endpoint" type="url" placeholder="https://manara-ai-exams.example.workers.dev" autocomplete="url"></div>
+<div class="field wide"><label for="teacherToken">رمز دخول الأستاذ</label><input id="teacherToken" type="password" autocomplete="off" placeholder="أدخل الرمز المخصص للخادم؛ لا تضع مفتاح OpenAI هنا"></div>
+</div>
+<div class="actions"><button id="checkServer" type="button">اختبار الاتصال</button></div>
+<div id="connectionStatus" class="status" role="status">أدخل رابط Worker ورمز الأستاذ بعد نشر الخدمة.</div>
+</details>
+</section>
+
+<section class="panel no-print">
+<h2>2. بيانات الفرض وسلم التصحيح</h2>
+<div class="fields">
+<div class="field wide"><label for="examTitle">عنوان الفرض أو الاختبار</label><input id="examTitle" value="فرض في اللغة العربية"></div>
+<div class="field"><label for="markOutOf">تحويل العلامة إلى</label><select id="markOutOf"><option value="20">20</option><option value="10">10</option><option value="100">100</option></select></div>
+<div class="field"><label>مجموع نقاط الأسئلة</label><input id="maxTotal" value="0" readonly aria-label="مجموع النقاط"></div>
+</div>
+<div id="questions"></div>
+<div class="actions"><button id="addQuestion" type="button">＋ إضافة سؤال</button></div>
+<p class="hint">لكل سؤال اكتب الإجابة النموذجية والحد الأقصى للنقاط. يمكن إضافة معايير مفصلة؛ اكتب معيارًا واحدًا في كل سطر بهذا الشكل: <b>المعيار | النقطة</b>. مثال: ذكر الفكرة الأساسية | 0.5. مجموع نقاط المعايير لا يتجاوز علامة السؤال.</p>
+</section>
+
+<section class="panel no-print">
+<div class="card-head"><div><h2>3. إجابات التلاميذ</h2><p class="hint">أدخل رمزًا بلا اسم، ثم إجابة كل سؤال. عالج كل تلميذ على حدة.</p></div></div>
+<div id="students"></div>
+<div class="actions"><button id="addStudent" type="button">＋ إضافة تلميذ</button></div>
+</section>
+
+<section class="panel">
+<h2>4. مراجعة التصحيح واعتماد العلامة</h2>
+<p class="hint">تظهر العلامة المقترحة لكل سؤال قابلة للتعديل. يجب تأكيد مراجعة جميع الأسئلة قبل اعتماد علامة التلميذ.</p>
+<div id="results"><p class="hint">بعد إعداد الأسئلة والإجابات، اضغط «اقتراح التصحيح» في بطاقة التلميذ.</p></div>
+</section>
+</main>
+</div>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+let nextQuestion=1,nextStudent=1;
+const status=(el,text,type="")=>{el.textContent=text;el.className="status"+(type?" "+type:"")};
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function field(labelText,control,wide=false){const d=node("div","field"+(wide?" wide":""));const l=node("label","",labelText);d.append(l,control);l.htmlFor=control.id;return d}
+function addQuestion(data={}){
+ const id=data.id||"q"+nextQuestion++;const card=node("article","question-card");card.dataset.qid=id;
+ const head=node("div","card-head");head.append(node("h3","", "السؤال "+id.slice(1)));
+ const del=node("button","","حذف السؤال");del.type="button";del.addEventListener("click",()=>{if(document.querySelectorAll(".question-card").length<=1)return alert("يلزم سؤال واحد على الأقل.");card.remove();refreshStudentAnswers();recount()});
+ head.append(del);card.append(head);
+ const prompt=document.createElement("textarea");prompt.id=id+"-prompt";prompt.placeholder="اكتب نص السؤال";prompt.value=data.prompt||"";
+ const max=document.createElement("input");max.type="number";max.min="0.1";max.step="0.1";max.max="20";max.value=data.maxPoints||2;max.id=id+"-max";
+ const expected=document.createElement("textarea");expected.id=id+"-expected";expected.placeholder="اكتب الإجابة النموذجية أو النقاط المقبولة";expected.value=data.expectedAnswer||"";
+ const rubric=document.createElement("textarea");rubric.id=id+"-rubric";rubric.placeholder="المعيار الأول | 1\nالمعيار الثاني | 0.5";rubric.value=data.rubric||"";
+ const grid=node("div","question-grid");grid.append(field("نص السؤال",prompt),field("العلامة القصوى",max));
+ card.append(grid,field("الإجابة النموذجية",expected,true),field("معايير التصحيح (اختياري)",rubric,true));
+ $("questions").append(card);max.addEventListener("input",recount);rubric.addEventListener("input",recount);prompt.addEventListener("input",refreshStudentLabels);refreshStudentAnswers();recount();
+}
+function qcards(){return [...document.querySelectorAll(".question-card")]}
+function parseRubric(text,qid){
+ const lines=text.split(/\n/).map(x=>x.trim()).filter(Boolean);
+ return lines.map((line,i)=>{const parts=line.split("|");const mark=Number(String(parts.pop()||"").trim());const label=parts.join("|").trim();return {id:qid+"c"+(i+1),text:label,maxPoints:mark}})
+}
+function getQuestions(){
+ return qcards().map(c=>{const id=c.dataset.qid;return {id,prompt:$(id+"-prompt").value.trim(),expectedAnswer:$(id+"-expected").value.trim(),maxPoints:Number($(id+"-max").value),rubric:parseRubric($(id+"-rubric").value,id)}})
+}
+function recount(){
+ const qs=getQuestions();let total=qs.reduce((a,q)=>a+(Number.isFinite(q.maxPoints)?q.maxPoints:0),0);$("maxTotal").value=total.toFixed(1).replace(/\.0$/,"");
+ for(const q of qs){const rs=q.rubric.reduce((a,c)=>a+(Number.isFinite(c.maxPoints)?c.maxPoints:0),0);const input=$(q.id+"-rubric");input.setCustomValidity(rs>q.maxPoints?"مجموع معايير التصحيح يتجاوز علامة السؤال.":"")}
+}
+function refreshStudentLabels(){document.querySelectorAll(".answer-label").forEach(l=>{const qid=l.dataset.qid;const q=getQuestions().find(x=>x.id===qid);l.textContent=q?.prompt||"إجابة "+qid})}
+function refreshStudentAnswers(){
+ document.querySelectorAll(".student-card").forEach(card=>{const area=card.querySelector(".answer-grid");const prev=new Map([...area.querySelectorAll("[data-answer-q]")].map(t=>[t.dataset.answerQ,t.value]));area.replaceChildren();
+ getQuestions().forEach(q=>{const item=node("div","answer-item");const lab=node("label","answer-label",q.prompt||"إجابة "+q.id);lab.dataset.qid=q.id;const ta=document.createElement("textarea");ta.dataset.answerQ=q.id;ta.placeholder="إجابة التلميذ عن هذا السؤال";ta.value=prev.get(q.id)||"";item.append(lab,ta);area.append(item)})})
+}
+function addStudent(){
+ const n=nextStudent++,card=node("article","student-card");card.dataset.student="s"+n;card.dataset.code="تلميذ "+String(n).padStart(2,"0");
+ const head=node("div","student-head");const code=document.createElement("input");code.value=card.dataset.code;code.maxLength=24;code.setAttribute("aria-label","رمز محلي للتلميذ");
+ const cwrap=field("رمز محلي (لا تكتب الاسم)",code);const hint=node("p","hint","الرمز يبقى في هذه الصفحة ولا يُرسل لخادم التصحيح.");head.append(cwrap,hint);card.append(head);
+ const answers=node("div","answer-grid");card.append(answers);
+ const actions=node("div","actions");const grade=node("button","primary","✧ اقتراح التصحيح");grade.type="button";grade.addEventListener("click",()=>gradeStudent(card,grade));
+ const remove=node("button","","حذف البطاقة");remove.type="button";remove.addEventListener("click",()=>{card.remove();$("result-"+card.dataset.student)?.remove()});
+ actions.append(grade,remove);card.append(actions);
+ const st=node("div","status","أدخل الإجابات ثم اطلب اقتراح التصحيح.");st.id=card.dataset.student+"-status";card.append(st);
+ $("students").append(card);refreshStudentAnswers()
+}
+function requiredInputs(){
+ const qs=getQuestions();if(!qs.length)return "أضف سؤالًا واحدًا على الأقل.";
+ if(qs.some(q=>!q.prompt||!q.expectedAnswer))return "اكتب نص السؤال والإجابة النموذجية لكل سؤال.";
+ for(const q of qs){if(!Number.isFinite(q.maxPoints)||q.maxPoints<=0||q.maxPoints>20)return "تحقق من علامات الأسئلة.";
+  if(q.rubric.some(c=>!c.text||!Number.isFinite(c.maxPoints)||c.maxPoints<=0))return "اكتب معيار التصحيح بالشكل: الوصف | عدد النقاط.";
+  if(q.rubric.reduce((a,c)=>a+c.maxPoints,0)>q.maxPoints+0.001)return "مجموع نقاط المعايير يتجاوز علامة السؤال "+q.id.slice(1)+".";
+ }
+ return null
+}
+function setEndpoint(v){try{$("endpoint").value=localStorage.getItem("manara_grade_endpoint_v001")||""}catch{}}
+function cfg(){
+ const endpoint=$("endpoint").value.trim().replace(/\/+$/,"");const token=$("teacherToken").value.trim();
+ if(!/^https:\/\/[\w.-]+(?::\d+)?(?:\/[\w/-]*)?$/i.test(endpoint))return {error:"أدخل رابط Worker آمنًا يبدأ بـ https://"};
+ if(token.length<8)return {error:"أدخل رمز دخول الأستاذ المخصص للخادم."};
+ return {endpoint,token}
+}
+$("checkServer").addEventListener("click",async()=>{
+ const endpoint=$("endpoint").value.trim().replace(/\/+$/,"");if(!/^https:\/\/[\w.-]+/i.test(endpoint)){status($("connectionStatus"),"أدخل رابط Worker يبدأ بـ https://","error");return}
+ status($("connectionStatus"),"يجري فحص الخدمة...");
+ try{const r=await fetch(endpoint+"/health",{cache:"no-store"});const x=await r.json();if(x.ok&&x.configured)status($("connectionStatus"),"الخادم متصل. تحقق من نشر مسار التصحيح /grade قبل استخدامه.","ok");else status($("connectionStatus"),"الخادم لم يُفعّل بعد؛ يحتاج الأسرار المطلوبة.","error");localStorage.setItem("manara_grade_endpoint_v001",endpoint)}
+ catch{status($("connectionStatus"),"تعذر الاتصال. انشر Worker وتحقق من الرابط وإعداد CORS.","error")}
+});
+function renderResult(card,studentCode,qs,reply){
+ const id="result-"+card.dataset.student;let box=$(id);if(!box){box=node("article","student-card");box.id=id;$("results").prepend(box)}box.replaceChildren();
+ const head=node("div","result-head");head.append(node("h3","","اقتراح التصحيح — "+studentCode),node("span","provisional","اقتراح آلي غير معتمد"));box.append(head);
+ const intro=node("p","hint","اقرأ التعليل والشاهد، وعدّل النقاط إن لزم، ثم فعّل تأكيد المراجعة لكل سؤال.");box.append(intro);
+ const totals=node("p","score-pill","");totals.id=id+"-total";box.append(totals);
+ const rows=[];
+ for(const q of qs){
+  const r=(reply.questionResults||[]).find(x=>x.questionId===q.id)||{awardedPoints:0,confidence:"low",reason:"لم يصل اقتراح لهذا السؤال.",evidenceQuote:"",criteria:[]};
+  const row=node("section","result-question");row.dataset.qid=q.id;
+  const h=node("div","result-row");const body=node("div","");body.append(node("h3","","السؤال "+q.id.slice(1)));
+  body.append(node("p","","اقتراح العلامة: "+r.awardedPoints+" / "+q.maxPoints+" — الثقة: "+({high:"مرتفعة",medium:"متوسطة",low:"منخفضة"}[r.confidence]||"منخفضة")));
+  body.append(node("p","",r.reason||"لا يوجد تعليل."));
+  if(r.evidenceQuote)body.append(node("blockquote","evidence","الشاهد من الإجابة: «"+r.evidenceQuote+"»"));
+  const score=document.createElement("input");score.type="number";score.min="0";score.max=String(q.maxPoints);score.step="0.1";score.value=String(r.awardedPoints??0);score.setAttribute("aria-label","العلامة النهائية للسؤال "+q.id.slice(1));
+  const scoreWrap=field("علامة الأستاذ / "+q.maxPoints,score);
+  h.append(body,scoreWrap);row.append(h);
+  if(r.criteria?.length){const list=node("ul","rubric-list");for(const c of r.criteria){const rubric=q.rubric.find(x=>x.id===c.criterionId);if(rubric)list.append(node("li","",rubric.text+": "+c.awardedPoints+" / "+rubric.maxPoints+" — "+c.reason))}row.append(list)}
+  const confirm=document.createElement("input");confirm.type="checkbox";confirm.className="review-check";const label=node("label",""," راجعت علامة هذا السؤال وتعليله");label.prepend(confirm);row.append(label);
+  score.addEventListener("input",()=>{const n=Number(score.value);if(!Number.isFinite(n)||n<0||n>q.maxPoints)score.setCustomValidity("أدخل علامة بين 0 و"+q.maxPoints);else score.setCustomValidity("");updateTotals()});
+  confirm.addEventListener("change",updateTotals);rows.push({row,score,confirm,q});box.append(row)
+ }
+ const approve=node("button","primary","اعتماد تصحيح هذا التلميذ");approve.type="button";approve.disabled=true;box.append(approve);
+ const approval=node("div","status","لم يُعتمد التصحيح بعد.");box.append(approval);
+ function updateTotals(){
+  let earned=0,max=0,all=true;
+  for(const x of rows){const n=Number(x.score.value);max+=x.q.maxPoints;if(Number.isFinite(n))earned+=Math.max(0,Math.min(x.q.maxPoints,n));else all=false;if(!x.confirm.checked||x.score.validationMessage)all=false}
+  const scale=Number($("markOutOf").value);totals.textContent="المجموع بعد مراجعتك: "+earned.toFixed(2).replace(/\.?0+$/,"")+" / "+max+" — العلامة المحوّلة: "+(max?((earned/max)*scale).toFixed(2):"0")+" / "+scale;
+  approve.disabled=!all;
+ }
+ $("markOutOf").addEventListener("change",updateTotals);
+ approve.addEventListener("click",()=>{
+  if(approve.disabled)return;
+  rows.forEach(x=>{x.score.disabled=true;x.confirm.disabled=true});
+  approve.disabled=true;approve.textContent="تم اعتماد التصحيح";
+  status(approval,"اعتمد الأستاذ تصحيح "+studentCode+" بعد مراجعة جميع الأسئلة. يمكنك طباعة هذه النتيجة.","ok");
+  const print=node("button","","طباعة النتيجة");print.type="button";print.className="no-print";print.addEventListener("click",()=>window.print());box.append(print);
+  const json=node("button","","تنزيل سجل JSON");json.type="button";json.className="no-print";json.addEventListener("click",()=>downloadResult(studentCode,qs,rows));box.append(json)
+ });
+ updateTotals();
+}
+function downloadResult(code,qs,rows){
+ const data={examTitle:$("examTitle").value.trim(),studentCode:code,approvedAt:new Date().toISOString(),scale:Number($("markOutOf").value),
+  items:rows.map(x=>({question:x.q.prompt,maxPoints:x.q.maxPoints,awardedPoints:Number(x.score.value)})),
+  totalPoints:rows.reduce((a,x)=>a+Number(x.score.value),0),maxPoints:qs.reduce((a,q)=>a+q.maxPoints,0)};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="تصحيح-"+code.replace(/[^\u0600-\u06FF\w-]/g,"_")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+async function gradeStudent(card,button){
+ const err=requiredInputs();if(err){alert(err);return}
+ const cfgv=cfg();if(cfgv.error){$("settings").open=true;status($(card.dataset.student+"-status"),cfgv.error,"error");return}
+ const qs=getQuestions();const answers=[...card.querySelectorAll("[data-answer-q]")].map(el=>({questionId:el.dataset.answerQ,response:el.value}));
+ if(answers.some(a=>a.response.length>2200)){status($(card.dataset.student+"-status"),"إجابة طويلة جدًا؛ اختصرها إلى 2200 حرف لكل سؤال.","error");return}
+ const token=cfgv.token;button.disabled=true;status($(card.dataset.student+"-status"),"يجري اقتراح التصحيح. راجع الإجابات بنفسك عند ظهور النتيجة...");
+ try{
+  const response=await fetch(cfgv.endpoint+"/grade",{method:"POST",headers:{"content-type":"application/json","x-manara-token":token},body:JSON.stringify({questions:qs,answers}),signal:AbortSignal.timeout(60000)});
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok)throw Error(data.error||"تعذر طلب التصحيح ("+response.status+").");
+  renderResult(card,card.querySelector("input[aria-label='رمز محلي للتلميذ']").value.trim()||card.dataset.code,qs,data);
+  status($(card.dataset.student+"-status"),"وصل اقتراح أولي. لا يعتمد قبل مراجعتك.","ok")
+ }catch(e){status($(card.dataset.student+"-status"),e.message||"تعذر الاتصال بخادم التصحيح.","error")}
+ finally{button.disabled=false}
+}
+$("addQuestion").addEventListener("click",()=>addQuestion());
+$("addStudent").addEventListener("click",addStudent);
+setEndpoint();
+addQuestion({prompt:"",expectedAnswer:"",maxPoints:2});
+addStudent();
+})();
+</script>
+</body>
+</html>
