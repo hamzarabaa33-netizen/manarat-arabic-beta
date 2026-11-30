@@ -21,6 +21,66 @@ const REVIEW_SCHEMA={type:"object",additionalProperties:false,required:["approve
  questionId:{type:"string"},severity:{type:"string",enum:["info","warning","error"]},reason:{type:"string"}
  }}}
 }};
+const GRADE_SCHEMA={type:"object",additionalProperties:false,required:["questionResults"],properties:{
+ questionResults:{type:"array",items:{type:"object",additionalProperties:false,required:["questionId","awardedPoints","confidence","reason","evidenceQuote","criteria"],properties:{
+  questionId:{type:"string"},awardedPoints:{type:"number"},confidence:{type:"string",enum:["high","medium","low"]},
+  reason:{type:"string"},evidenceQuote:{type:"string"},
+  criteria:{type:"array",items:{type:"object",additionalProperties:false,required:["criterionId","awardedPoints","reason","evidenceQuote"],properties:{
+   criterionId:{type:"string"},awardedPoints:{type:"number"},reason:{type:"string"},evidenceQuote:{type:"string"}
+  }}}
+ }}}
+}};
+const GRADE_PROMPT="أنت مساعد تصحيح تربوي. اقترح تصحيحًا أوليًا لكل إجابة اعتمادًا حصريًا على السؤال والإجابة النموذجية وسلم المعلم. اقبل الصياغات الصحيحة المكافئة معنويًا، ولا تشترط التطابق الحرفي. لا تمنح نقاطًا لمعلومة غير موجودة في الإجابة. احترم الحد الأقصى للنقاط ومعايير الأستاذ. إذا كانت الإجابة فارغة أو غامضة أو لا يمكن الحكم عليها، اجعل الثقة منخفضة واشرح السبب. استشهد بعبارة حرفية قصيرة من إجابة التلميذ فقط؛ لا تخترع شاهدًا. لا تعرض بيانات شخصية ولا تستنتجها. أعد اقتراحات تحتاج مراجعة الأستاذ، ولا تعتمد العلامة نيابة عنه.";
+function validateGradeInput(d){
+ if(!d||typeof d!=="object"||!Array.isArray(d.questions)||!Array.isArray(d.answers))return "بنية بيانات التصحيح غير صالحة.";
+ if(d.questions.length<1||d.questions.length>20||d.answers.length!==d.questions.length)return "أدخل من سؤال واحد إلى 20 سؤالًا وإجابة مقابلة لكل سؤال.";
+ const ids=new Set();let total=0;
+ for(const q of d.questions){
+  if(!q||typeof q.id!=="string"||!/^q[0-9]{1,2}$/.test(q.id)||ids.has(q.id))return "معرّف السؤال غير صالح أو مكرر.";
+  ids.add(q.id);
+  if(typeof q.prompt!=="string"||!q.prompt.trim()||q.prompt.length>1200||typeof q.expectedAnswer!=="string"||q.expectedAnswer.length>2000)return "نص السؤال أو الإجابة النموذجية غير صالح.";
+  if(!Number.isFinite(q.maxPoints)||q.maxPoints<=0||q.maxPoints>20)return "العلامة القصوى للسؤال غير صالحة.";
+  total+=q.maxPoints;
+  if(!Array.isArray(q.rubric)||q.rubric.length>12)return "سلم التنقيط غير صالح.";
+  let rubricTotal=0;const cids=new Set();
+  for(const c of q.rubric){
+   if(!c||typeof c.id!=="string"||!/^q[0-9]{1,2}c[0-9]{1,2}$/.test(c.id)||cids.has(c.id)||typeof c.text!=="string"||!c.text.trim()||c.text.length>300||!Number.isFinite(c.maxPoints)||c.maxPoints<=0)return "أحد معايير التصحيح غير صالح.";
+   cids.add(c.id);rubricTotal+=c.maxPoints;
+  }
+  if(rubricTotal>q.maxPoints+0.001)return "مجموع نقاط معايير السؤال يتجاوز علامته القصوى.";
+ }
+ if(total>100)return "مجموع العلامات كبير جدًا.";
+ const seen=new Set();
+ for(const a of d.answers){
+  if(!a||typeof a.questionId!=="string"||!ids.has(a.questionId)||seen.has(a.questionId)||typeof a.response!=="string"||a.response.length>2200)return "إحدى إجابات التلميذ غير صالحة أو مكررة.";
+  seen.add(a.questionId);
+ }
+ return null;
+}
+function checkGrade(raw,input){
+ const answers=new Map(input.answers.map(a=>[a.questionId,a.response]));
+ const supplied=new Map((Array.isArray(raw?.questionResults)?raw.questionResults:[]).map(x=>[x?.questionId,x]));
+ const results=input.questions.map(q=>{
+  const answer=answers.get(q.id)||"",item=supplied.get(q.id)||{};
+  let score=Number(item.awardedPoints);if(!Number.isFinite(score))score=0;score=Math.max(0,Math.min(q.maxPoints,score));
+  let confidence=["high","medium","low"].includes(item.confidence)?item.confidence:"low";
+  const quote=String(item.evidenceQuote||"").slice(0,300);
+  const normalizedQuote=norm(quote),normalizedAnswer=norm(answer);
+  const evidenceValid=!quote||!!normalizedQuote&&normalizedAnswer.includes(normalizedQuote);
+  if(!evidenceValid)confidence="low";
+  const allowed=new Map(q.rubric.map(c=>[c.id,c]));
+  const criteria=(Array.isArray(item.criteria)?item.criteria:[]).filter(c=>allowed.has(c?.criterionId)).map(c=>{
+   const def=allowed.get(c.criterionId);let points=Number(c.awardedPoints);if(!Number.isFinite(points))points=0;points=Math.max(0,Math.min(def.maxPoints,points));
+   const evidenceQuote=String(c.evidenceQuote||"").slice(0,300),normQuote=norm(evidenceQuote);
+   const valid=!evidenceQuote||!!normQuote&&normalizedAnswer.includes(normQuote);
+   if(!valid)confidence="low";
+   return {criterionId:def.id,awardedPoints:points,reason:String(c.reason||"").slice(0,500),evidenceQuote:valid?evidenceQuote:""};
+  });
+  return {questionId:q.id,awardedPoints:score,confidence,reason:String(item.reason||"لم يقدم النموذج تعليلًا؛ راجع الإجابة يدويًا.").slice(0,700),
+   evidenceQuote:evidenceValid?quote:"",criteria,needsReview:true};
+ });
+ return {status:"teacher-review-required",questionResults:results,teacherApprovalRequired:true};
+}
 const TEACHER_PROMPT="أنت مؤلف تقويمات للغة العربية في الجزائر. من النص المصدر الفعلي فقط أنشئ ثلاثة إلى خمسة أسئلة فهم متنوعة مع إجابة نموذجية وشاهد حرفي لكل سؤال. صنف المستوى المعرفي حسب عمل المتعلم الفعلي وفق بلوم المعدلة، لا فعل الأمر وحده. لا تنسخ أسئلة البيام، بل استلهم منهجية بنائها. لا تنشئ سؤال بناء لغوي إلا إذا زوّدك الأستاذ بمورد درسه فعلًا وكانت الظاهرة متحققة في شاهد صحيح من النص. اجعل البنية اللغوية فارغة عند انعدام الموارد. تجنب تعميم مخطط الرابعة متوسط المؤرخ 2018 على التوزيع الحقيقي 2026. أضف وضعية إدماجية كاملة بسياق واقعي ومطلوب واضح ومؤشرات تصحيح. أنتج إجابات تفصيلية قدر الإمكان، وتنقيطًا مقترحًا لا تدّعِ رسميته. لا تنسب مؤلفًا مجهولًا أو نصًا من خيالك. أرجع البيانات المطلوبة فقط.";
 const REVIEW_PROMPT="أنت مدقق تربوي مستقل. راجع أسئلة الاختبار وأجوبتها ومطابقة الشواهد وأهداف بلوم وملاءمة الوضعية والموارد المدروسة. لا تزعم التحقق من المنهاج الرسمي الساري ما لم يتوافر. أعد ملاحظات دقيقة باللغة العربية؛ مرّر علامات إنذار للقواعد النحوية التي لا تثبتها الشواهد. لا تعطي موافقة تلقائية.";
 function norm(t){return String(t||"").normalize("NFC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g," ").trim()}
@@ -40,7 +100,7 @@ function validateInput(d){
 async function ask(env,instructions,input,schema,signal){
  const res=await fetch("https://api.openai.com/v1/responses",{method:"POST",signal,headers:{
   "authorization":"Bearer "+env.OPENAI_API_KEY,"content-type":"application/json"
- },body:JSON.stringify({model:env.OPENAI_MODEL||"gpt-4o-mini",instructions,input:JSON.stringify(input),store:false,max_output_tokens:3000,text:{format:{type:"json_schema",name:schema===REVIEW_SCHEMA?"manara_exam_review":"manara_exam_draft",strict:true,schema}}})});
+ },body:JSON.stringify({model:env.OPENAI_MODEL||"gpt-4o-mini",instructions,input:JSON.stringify(input),store:false,max_output_tokens:3000,text:{format:{type:"json_schema",name:schema===REVIEW_SCHEMA?"manara_exam_review":schema===GRADE_SCHEMA?"manara_exam_grading":"manara_exam_draft",strict:true,schema}}})});
  if(!res.ok)throw Error("تعذر اتصال نموذج الذكاء الاصطناعي ("+res.status+").");
  const data=await res.json();
  if(data.status==="incomplete")throw Error("رد غير مكتمل من النموذج. اختر نصًا أقصر.");
@@ -97,18 +157,25 @@ async function generate(input,env){
       curriculumVerified:false,sourceVerified:false,gradingVerified:false}};
  }finally{clearTimeout(timer)}
 }
+async function grade(input,env){
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),48000);
+ try{
+  const proposed=await ask(env,GRADE_PROMPT,{questions:input.questions,studentAnswers:input.answers},GRADE_SCHEMA,controller.signal);
+  return checkGrade(proposed,input);
+ }finally{clearTimeout(timer)}
+}
 export default {async fetch(request,env){
  const origin=request.headers.get("origin")||"",url=new URL(request.url);
  if(request.method==="OPTIONS")return origin===ORIGIN?new Response(null,{status:204,headers:headers(origin)}):json({error:"origin_not_allowed"},403,origin);
  if(request.method==="GET"&&url.pathname==="/health")return json({ok:true,service:"manara-ai-v023",configured:!!(env.OPENAI_API_KEY&&env.TEACHER_ACCESS_TOKEN)},200,origin);
- if(request.method!=="POST"||url.pathname!=="/generate")return json({error:"not_found"},404,origin);
+ if(request.method!=="POST"||!["/generate","/grade"].includes(url.pathname))return json({error:"not_found"},404,origin);
  if(origin&&origin!==ORIGIN)return json({error:"origin_not_allowed"},403,origin);
  if(!env.OPENAI_API_KEY||!env.TEACHER_ACCESS_TOKEN)return json({error:"الخدمة غير مفعّلة: أضف المفتاح السري ورمز الأستاذ عند نشر Worker."},503,origin);
  if(!safeEq(request.headers.get("x-manara-token")||"",env.TEACHER_ACCESS_TOKEN))return json({error:"رمز دخول الأستاذ غير صحيح."},401,origin);
  if(Number(request.headers.get("content-length")||0)>MAX_BODY)return json({error:"الطلب كبير جدًا."},413,origin);
  let payload;try{const data=await request.text();if(data.length>MAX_BODY)return json({error:"الطلب كبير جدًا."},413,origin);payload=JSON.parse(data)}catch{return json({error:"بيانات JSON غير صالحة."},400,origin)}
- const err=validateInput(payload);if(err)return json({error:err},400,origin);
- try{return json(await generate(payload,env),200,origin)}
+ const err=url.pathname==="/grade"?validateGradeInput(payload):validateInput(payload);if(err)return json({error:err},400,origin);
+ try{return json(url.pathname==="/grade"?await grade(payload,env):await generate(payload,env),200,origin)}
  catch(e){return json({error:e.name==="AbortError"?"انتهت المهلة؛ اختر نصًا أقصر.":String(e.message||"خطأ في الخدمة")},502,origin)}
 }};
-export {validateInput,checkQuestions,safeEq,norm};
+export {validateInput,validateGradeInput,checkGrade,checkQuestions,safeEq,norm};
