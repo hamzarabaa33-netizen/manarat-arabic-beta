@@ -57,3 +57,12 @@ node --check intelligent-ui-v023.js
 - Cloudflare Worker secrets: https://developers.cloudflare.com/workers/configuration/secrets/
 - OpenAI Responses Structured Outputs: https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses
 - Paged.js: https://pagedjs.org/en/documentation/2-getting-started-with-paged.js/
+
+## مساعد التصحيح — المسار الآمن `POST /grade`
+
+أُضيف إلى `api/worker.mjs` مسار التصحيح المساعد. بعد تحديث Worker أو تعديله، أعد نشره من مجلد `api` باستخدام `npx wrangler deploy` ليصبح المسار متاحًا. صفحة `correction-lab-v001.html` تستخدم عنوان Worker نفسه ورمز الأستاذ.
+
+- ترسل الصفحة السؤال والإجابة النموذجية وسلم الأستاذ وإجابة مكتوبة واحدة في كل طلب؛ رمز التلميذ المحلي لا يُرسل.
+- يقترح النموذج علامة وتعليلًا وشاهدًا مقتبسًا من إجابة التلميذ، وتتحقق الخدمة من حدود النقاط ومعرّفات الأسئلة والشواهد. يراجع الأستاذ كل سؤال ويعدل الدرجة ثم يعتمدها يدويًا.
+- لا تدخل أسماء التلاميذ أو بياناتهم الشخصية. تُرسل الإجابات إلى خدمة OpenAI API عبر Worker عند طلب التصحيح؛ راجع سياسات مزودي الخدمة قبل استخدام بيانات حقيقية.
+- **الحالة:** لم يُنشر Worker أو يُختبر الطلب الحقيقي. لا يعمل زر التصحيح حتى نشر Worker المحدّث وضبط أسراره.
