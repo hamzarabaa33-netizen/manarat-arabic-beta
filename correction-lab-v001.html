@@ -205,6 +205,9 @@ function renderResult(card,studentCode,qs,reply){
  $("markOutOf").addEventListener("change",updateTotals);
  approve.addEventListener("click",()=>{
   if(approve.disabled)return;
+  const record={id:crypto.randomUUID?.()||String(Date.now()),examTitle:$("examTitle").value.trim(),studentCode,approvedAt:new Date().toISOString(),scale:Number($("markOutOf").value),items:rows.map(x=>({question:x.q.prompt,maxPoints:x.q.maxPoints,awardedPoints:Number(x.score.value)})),totalPoints:rows.reduce((a,x)=>a+Number(x.score.value),0),maxPoints:qs.reduce((a,x)=>a+x.maxPoints,0)};
+  try{const key="midad-correction-records-v1",old=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(old))throw Error();localStorage.setItem(key,JSON.stringify([record,...old]));}
+  catch{status(approval,"تعذر حفظ المحضر محليًا. حرر مساحة ثم أعد المحاولة.","error");return}
   rows.forEach(x=>{x.score.disabled=true;x.confirm.disabled=true});
   approve.disabled=true;approve.textContent="تم اعتماد التصحيح";
   status(approval,"اعتمد الأستاذ تصحيح "+studentCode+" بعد مراجعة جميع الأسئلة. يمكنك طباعة هذه النتيجة.","ok");

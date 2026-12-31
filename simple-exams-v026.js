@@ -66,6 +66,12 @@ function renderDemo(){
  $("output").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("simpleSample").onclick=renderDemo;
+$("simpleRestore").textContent="استعادة المسودة المحفوظة";
+$("simpleRestore").onclick=()=>{
+  $("restore").click();
+  if(!$("output").hidden)document.body.classList.add("exam-generated");
+  $("simpleState").textContent=$("status").textContent;
+};
 $("simpleExamHome").append(N("p","لا حاجة إلى OCR أو تحميل الكتب في هذه التجربة. النموذج الجاهز مُعدّ مسبقًا، أما الإنشاء من سندك فيستخدم المحرك المحلي المحدود.","simple-hint"));
 window.ManaraSampleExamV026={renderDemo,source:SOURCE};
 })();

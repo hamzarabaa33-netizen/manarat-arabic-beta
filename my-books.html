@@ -70,7 +70,7 @@ mark{background:#ffdf9d}
 </aside>
 <main>
 <div class="top"><div><h1>مكتبتي المدرسية الشخصية</h1><p class="subtitle">استيراد كتاب مرة واحدة، ثم البحث داخل صفحاته كلما أعددت اختبارًا.</p></div><span class="version">V0.15 — تجربة محلية</span></div>
-<div class="intro">ملفاتك لا تُرفع إلى GitHub أو إلى خادم المنارة. يستخرج المتصفح النص القابل للتحديد ويحفظ <b>النص المفهرس</b> وبيانات الكتاب في قاعدة بيانات محلية على هذا الجهاز. لا تُحفظ نسخة PDF الأصلية، ويمكنك حذف الفهرس وقتما شئت. فتح PDF يحتاج إلى تنزيل مكتبة برمجية من CDN عند أول استعمال.</div>
+<div class="intro">ملفاتك لا تُرفع إلى GitHub أو إلى خادم المنارة. يستخرج المتصفح النص القابل للتحديد ويحفظ <b>النص المفهرس</b> وبيانات الكتاب في قاعدة بيانات محلية على هذا الجهاز. لا تُحفظ نسخة PDF الأصلية، ويمكنك حذف الفهرس وقتما شئت. تُقرأ ملفات PDF النصية بمكتبة محلية متاحة دون اتصال بعد تهيئة الملفات.</div>
 
 <section class="panel" id="addPanel">
 <h2>01 — أضف كتابًا من حاسوبك</h2>
@@ -130,8 +130,8 @@ mark{background:#ffdf9d}
  const core=window.ManaraBookCore;
  if(!core){$("importStatus").textContent="تعذر تحميل محرك البحث المحلي. أعد تحميل الصفحة.";return}
  const DB_NAME="almanara-private-books-v1",STORE="books";
- const PDF_LIB="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
- const PDF_WORKER="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+ const PDF_LIB="./vendor/pdfjs/pdf.min.js";
+ const PDF_WORKER="./vendor/pdfjs/pdf.worker.min.js";
  let activeResult=null,dbPromise=null,pdfLibPromise=null;
  const elem=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
  const status=(id,text,error=false)=>{const n=$(id);n.textContent=text;n.className=error?"status error":"status"};
@@ -178,7 +178,7 @@ mark{background:#ffdf9d}
  async function extractPdf(file){
   const lib=await loadPdfLib();lib.GlobalWorkerOptions.workerSrc=PDF_WORKER;
   const bytes=new Uint8Array(await file.arrayBuffer());
-  const task=lib.getDocument({data:bytes});
+  const task=lib.getDocument({data:bytes,isEvalSupported:false,cMapUrl:"./vendor/pdfjs/cmaps/",cMapPacked:true,standardFontDataUrl:"./vendor/pdfjs/standard_fonts/"});
   const pdf=await task.promise;
   const pages=[];let empties=0;
   try{

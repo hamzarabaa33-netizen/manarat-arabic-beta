@@ -181,7 +181,8 @@ function audit(){
 const dPane=panes.docs,dR=R(dPane),docName=F(dR,"عنوان النسخة"),dList=E("div",undefined,"suite-results");
 B(dR,"حفظ الاختبار الحالي",()=>{if(!paper.children.length){flash("لا توجد ورقة لحفظها.",true);return}
  const entry={id:uid(),title:t(docName.value)||t(paper.querySelector("h2")?.textContent)||"اختبار",date:new Date().toISOString(),paper:clean(paper.innerHTML),cor:clean(cor.innerHTML),template:template.value};
- if(write(DOCS,[entry,...read(DOCS)].slice(0,30))){renderDocs();flash("حُفظت المسودة في «اختباراتي» محليًا.")}});
+ if(read(DOCS).some(x=>x.paper===entry.paper&&x.cor===entry.cor&&x.template===entry.template)){flash("هذه النسخة محفوظة مسبقًا.");return}
+ if(write(DOCS,[entry,...read(DOCS)])){renderDocs();flash("حُفظت المسودة في «اختباراتي» محليًا.")}});
 B(dR,"نسخة احتياطية JSON",()=>{
  const data=JSON.stringify({schema:"manara-exams-v024",bank:read(BANK),docs:read(DOCS)}),url=URL.createObjectURL(new Blob([data],{type:"application/json;charset=utf-8"}));
  const a=E("a");a.href=url;a.download="المنارة-اختباراتي-نسخة-احتياطية.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1800);flash("طُلب تنزيل النسخة الاحتياطية؛ تحقق من ظهورها على الجهاز.")});
@@ -218,7 +219,7 @@ function renderDocs(){
   B(r,"فتح",()=>{if(!confirm("فتح نسخة محفوظة يستبدل محتوى الورقة الحالية. هل تريد المتابعة؟"))return;
    paper.innerHTML=clean(x.paper);cor.innerHTML=clean(x.cor);template.value=templates.some(z=>z[0]===x.template)?x.template:"classic";document.body.dataset.manaraTemplate=template.value;
    output.hidden=false;active=null;install();show("audit");flash("فُتحت النسخة؛ راجع الأسئلة قبل الطباعة.")});
-  B(r,"نسخ",()=>{const y={...x,id:uid(),title:x.title+" — نسخة",date:new Date().toISOString()};write(DOCS,[y,...read(DOCS)].slice(0,30));renderDocs()});
+  B(r,"نسخ",()=>{const y={...x,id:uid(),title:x.title+" — نسخة",date:new Date().toISOString()};write(DOCS,[y,...read(DOCS)]);renderDocs()});
   B(r,"حذف",()=>{if(!confirm("حذف هذه النسخة المحفوظة من المتصفح؟"))return;write(DOCS,read(DOCS).filter(y=>y.id!==x.id));renderDocs()});
   dList.append(c);
  }

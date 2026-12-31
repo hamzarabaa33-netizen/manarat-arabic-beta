@@ -1,6 +1,38 @@
 'use strict';
-const CACHE='almanara-public-v07-20261122';
-const FILES=['./','./index.html','./favicon.svg','./manifest.webmanifest'];
-self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('almanara-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',event=>{const request=event.request;const url=new URL(request.url);if(request.method!=='GET'||url.origin!==self.location.origin||url.pathname.includes('/api/'))return;event.respondWith(fetch(request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy))}return response}).catch(()=>caches.match(request)))});
+importScripts('./midad-precache.js');
+// Cache names include the registration scope to isolate apps sharing a GitHub Pages origin.
+const PREFIX='midad-cache-'+encodeURIComponent(self.registration.scope)+'-';
+const CACHE=PREFIX+'2027-03';
+const urls=MIDAD_FILES.map(p=>new URL(p,self.registration.scope).href);
+const allowed=new Set(urls);
+async function prepare() {
+  const cache=await caches.open(CACHE);
+  for(let i=0;i<urls.length;i+=12) {
+    await Promise.all(urls.slice(i,i+12).map(async url=>{
+      if(await cache.match(url))return;
+      const response=await fetch(url,{cache:'reload',credentials:'same-origin'});
+      if(!response.ok)throw Error('Unable to cache '+url);
+      await cache.put(url,response);
+    }));
+  }
+}
+self.addEventListener('install',e=>e.waitUntil(prepare().then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE)await caches.delete(name);
+  await self.clients.claim();
+})()));
+self.addEventListener('message',e=>{
+  if(e.data?.type==='PRECACHE')e.waitUntil(prepare().then(
+    ()=>e.ports[0]?.postMessage({ok:true}),()=>e.ports[0]?.postMessage({ok:false})));
+});
+self.addEventListener('fetch',e=>{
+  const request=e.request,u=new URL(request.url);
+  // Never cache API traffic, external requests, query strings or user content.
+  if(request.method!=='GET'||u.origin!==self.location.origin||u.search||u.pathname.includes('/api/'))return;
+  u.hash='';
+  if(!allowed.has(u.href))return;
+  e.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    return (await cache.match(u.href))||fetch(request);
+  })());
+});

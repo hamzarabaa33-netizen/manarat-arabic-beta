@@ -1,20 +1,16 @@
 {
-  "name": "المنارة — استوديو المذكرات البيداغوجية (نسخة تجريبية)",
-  "short_name": "المنارة",
-  "description": "نسخة عامة تجريبية من محرر المذكرات. التوليد الذكي يحتاج خادمًا خاصًا مستقلًا.",
+  "name": "مداد — الاستوديو البيداغوجي للأستاذ",
+  "short_name": "مداد",
+  "description": "استوديو الأستاذ للمذكرات والموارد والفروض والتصحيح",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7fa",
-  "theme_color": "#102b46",
+  "background_color": "#070C1E",
+  "theme_color": "#070C1E",
   "icons": [
-    {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    {"src": "docs/brand-2027/clean/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "docs/brand-2027/clean/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }

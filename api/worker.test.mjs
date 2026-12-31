@@ -66,3 +66,24 @@ test("model-backed flow yields only exact grounded questions and explicit audit"
   assert.equal(calls,2);
  }finally{globalThis.fetch=original}
 });
+
+test("grading stays provisional and rejects invented evidence and excess points",async()=>{
+ const original=globalThis.fetch;
+ const input={questions:[{id:"q1",prompt:"ما قيمة التعاون؟",expectedAnswer:"يساعد التعاون على الإنجاز.",maxPoints:2,rubric:[]}],
+  answers:[{questionId:"q1",response:"يساعد التعاون على الإنجاز."}]};
+ globalThis.fetch=async()=>new Response(JSON.stringify({status:"completed",output:[{type:"message",content:[{
+  type:"output_text",text:JSON.stringify({questionResults:[{questionId:"q1",awardedPoints:9,
+   confidence:"high",reason:"مراجعة مقترحة",evidenceQuote:"شاهد غير موجود",criteria:[]}]})}]}]}),{status:200});
+ try{
+  const request=new Request("https://worker.example/grade",{method:"POST",headers:{Origin:origin,
+   "x-manara-token":"owner-secret","content-type":"application/json"},body:JSON.stringify(input)});
+  const response=await app.fetch(request,{OPENAI_API_KEY:"synthetic",TEACHER_ACCESS_TOKEN:"owner-secret"});
+  assert.equal(response.status,200);
+  const result=await response.json();
+  assert.equal(result.teacherApprovalRequired,true);
+  assert.equal(result.questionResults[0].awardedPoints,2);
+  assert.equal(result.questionResults[0].evidenceQuote,"");
+  assert.equal(result.questionResults[0].confidence,"low");
+  assert.equal(result.questionResults[0].needsReview,true);
+ }finally{globalThis.fetch=original}
+});

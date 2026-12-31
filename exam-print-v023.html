@@ -43,9 +43,16 @@ td,th{border:1px solid #333;padding:5px;text-align:right}
  h2,h3{break-after:avoid}
  .source,.question,.writing{orphans:3;widows:3}
 }
+.paper{width:210mm;height:297mm;padding:16mm 14mm 17mm;background:white;box-shadow:0 5px 18px #2343;margin:20px auto;overflow:hidden;position:relative}
+.paper-body{display:flow-root;height:100%;overflow:hidden}
+.paper-body .key-section{break-before:auto}
+@page{size:A4;margin:0}
+@media print{
+ .paper{margin:0;box-shadow:none;break-after:page;break-inside:avoid}
+ .paper:last-child{break-after:auto}
+ #pages{margin:0;max-width:none}
+}
 </style>
-<script>window.PagedConfig={auto:false};</script>
-<script src="https://unpkg.com/pagedjs@0.4.3/dist/paged.polyfill.js" defer></script>
 </head><body>
 <div class="toolbar"><strong>المنارة — معاينة A4</strong><button id="print">طباعة / حفظ PDF</button><a href="exam-lab-v023.html">العودة إلى المحرر</a><span class="message" id="status">تحضير الورقة...</span></div>
 <div id="pages"></div><main id="printContent"></main>
@@ -63,8 +70,8 @@ const printBlock=(parent,b)=>{
  if(b.kind==="title"){parent.append(el("h1",b.text));return}
  if(b.kind==="section"){parent.append(el("h2",b.text));return}
  if(b.kind==="table"&&Array.isArray(b.rows)){
-  const table=el("table");for(const row of b.rows.slice(0,18)){
-   const tr=el("tr");if(Array.isArray(row))for(const cell of row.slice(0,6))tr.append(el("td",String(cell).slice(0,500)));
+  const table=el("table");for(const row of b.rows){
+   const tr=el("tr");if(Array.isArray(row))for(const cell of row)tr.append(el("td",String(cell)));
    table.append(tr);
   }parent.append(table);return;
  }
@@ -76,22 +83,81 @@ const printBlock=(parent,b)=>{
  }
  parent.append(el("p",b.text,b.kind==="paragraph"?"":b.kind));
 };
-for(const b of job.blocks.slice(0,90))printBlock(page,b);
+for(const b of job.blocks)printBlock(page,b);
 if(job.includeCorrection&&Array.isArray(job.correctionBlocks)&&job.correctionBlocks.length){
- const sec=el("section",undefined,"key-section");for(const b of job.correctionBlocks.slice(0,90))printBlock(sec,b);page.append(sec);
+ const sec=el("section",undefined,"key-section");for(const b of job.correctionBlocks)printBlock(sec,b);page.append(sec);
 }
 document.getElementById("print").onclick=()=>window.print();
 async function paginate(){
- if(!window.PagedPolyfill||typeof window.PagedPolyfill.preview!=="function"){
-  status.textContent="معاينة A4 الأساسية جاهزة؛ مكتبة تقسيم الصفحات لم تتوفر، ويمكنك الطباعة بمتصفح Chrome.";return;
- }
  try{
-  await window.PagedPolyfill.preview(page,[],document.getElementById("pages"));
+  const pages=document.getElementById("pages");
+  pages.replaceChildren();
+  const newSheet=()=>{
+   const sheet=el("article",undefined,"paper"),body=el("div",undefined,"paper-body");
+   sheet.append(body);pages.append(sheet);return body;
+  };
+  let body=newSheet();
+  const fits=()=>body.scrollHeight<=body.clientHeight+1;
+  // Split oversized text using DOM ranges so Arabic text and inline markup survive.
+  const splitAt=(node,count)=>{
+   const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+   let n,remaining=count;
+   while((n=walker.nextNode())){
+    if(remaining<=n.length){
+     const a=document.createRange(),b=document.createRange();
+     a.selectNodeContents(node);a.setEnd(n,remaining);
+     b.selectNodeContents(node);b.setStart(n,remaining);
+     const left=node.cloneNode(false),right=node.cloneNode(false);
+     left.append(a.cloneContents());right.append(b.cloneContents());return [left,right];
+    }
+    remaining-=n.length;
+   }
+   return [node.cloneNode(true),null];
+  };
+  const place=(original)=>{
+   let node=original.cloneNode(true);
+   if(node.nodeType!==Node.ELEMENT_NODE)return;
+   if(node.classList.contains("key-section")){
+    if(body.childElementCount)body=newSheet();
+    for(const child of node.children)place(child);
+    return;
+   }
+   while(node){
+    body.append(node);
+    if(fits())return;
+    node.remove();
+    if(body.childElementCount){body=newSheet();continue}
+    const length=node.textContent.length;
+    let lo=1,hi=length-1,best=0;
+    while(lo<=hi){
+     const mid=(lo+hi)>>1,[part]=splitAt(node,mid);
+     body.append(part);const ok=fits();part.remove();
+     if(ok){best=mid;lo=mid+1}else hi=mid-1;
+    }
+    if(!best){body.append(node);body.style.overflow="visible";return}
+    const boundary=node.textContent.slice(0,best).search(/\s+\S*$/);
+    const [part,rest]=splitAt(node,boundary>0?boundary:best);
+    body.append(part);node=rest;
+    if(node&&node.textContent.length)body=newSheet();else return;
+   }
+  };
+  for(const child of page.children)place(child);
   document.body.classList.add("paged-ready");
   status.textContent="صفحات A4 جاهزة. اختر طباعة ثم حفظ PDF. إن لم تطابق الصفحة ورقة Word فصدّرها منفصلة.";
  }catch(e){document.body.classList.remove("paged-ready");document.getElementById("pages").replaceChildren();
   status.textContent="تعذر التقسيم المحسّن. المعاينة الأساسية متاحة للطباعة. "+String(e.message||"").slice(0,80)}
 }
+window.MIDAD_RENDER_PRINT=(job)=>{
+ if(!job||!Array.isArray(job.blocks))return;
+ page.replaceChildren();
+ for(const b of job.blocks)printBlock(page,b);
+ if(job.includeCorrection&&Array.isArray(job.correctionBlocks)){
+  const sec=el("section",undefined,"key-section");
+  for(const b of job.correctionBlocks)printBlock(sec,b);
+  page.append(sec);
+ }
+ paginate();
+};
 window.addEventListener("load",paginate);
 })();
 </script></body></html>
