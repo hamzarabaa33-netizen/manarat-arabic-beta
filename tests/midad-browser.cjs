@@ -21,22 +21,30 @@ async function main(){
     const legacy={data:{level:'الرابعة متوسط'},teacherChoice:{},skills:[],request:'مسودة اختبار قديمة',topic:'',paper:'<h2>مسودة قديمة</h2>',correction:'',output:true,font:'simplified'};
     await page.evaluate(x=>localStorage.setItem('almanara_exam_lab_v023_qa',JSON.stringify(x)),legacy);
     await go('exams');
+    await page.waitForFunction(()=>{const d=document.querySelector('iframe[title="الفروض والاختبارات"]')?.contentDocument;
+      return d?.readyState==='complete'&&d.URL.includes('exam-lab-v026.html')});
     const exam=frame('الفروض والاختبارات');
     await exam.locator('#simpleSample').waitFor();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('midad_exam_lab_v026_qa')).request),'مسودة اختبار قديمة');
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('almanara_exam_lab_v023_qa')).request),'مسودة اختبار قديمة');
     results.push('PASS legacy copy and isolation');
     await exam.locator('#simpleSample').click();
-    await exam.locator('#save').click({force:true});
+    await page.locator('#examArchiveSave').click();
     assert.equal(await exam.locator('#paper .question').count(),7);
     await exam.locator('#simpleRestore').click();
-    await page.locator('#examArchiveSave').click();
     assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('manara_exam_docs_v024')||'[]').length));
     await exam.locator('#aiPrint').click({force:true});
     await page.waitForTimeout(700);
     assert.equal(await page.evaluate(()=>location.hash),'#print');
     await frame('معاينة A4').locator('#printContent').waitFor({state:'attached'});
     await frame('معاينة A4').locator('.paper-body').first().waitFor();
+    try{await page.waitForFunction(()=>document.querySelector('iframe[title="معاينة A4"]')?.contentDocument?.querySelector('#printContent')?.textContent.length>100,null,{timeout:5000})}
+    catch(e){console.log('Print diagnostic',await page.evaluate(()=>{
+      const f=document.querySelector('iframe[title="معاينة A4"]'),d=f?.contentDocument;
+      return {raw:localStorage.getItem('manara_print_job_v023')?.slice(0,500),html:d?.querySelector('#printContent')?.innerHTML.slice(0,500),
+        status:d?.querySelector('#status')?.textContent,fields:document.querySelector('#printFields')?.childElementCount,
+        url:d?.URL,render:typeof f?.contentWindow?.MIDAD_RENDER_PRINT};
+    }));throw e}
     assert.ok((await frame('معاينة A4').locator('#printContent').textContent()).length>100);
     const printField=page.locator('#printFields textarea').first();
     const originalHeading=await printField.inputValue();
@@ -74,6 +82,15 @@ async function main(){
     assert.ok(await page.evaluate(async()=> (await MidadStorage.books.all()).length>0));
     await library.locator('#searchBooks').click();await page.waitForTimeout(300);
     results.push('PASS local TXT indexing and library search');
+    const pdfSource=await context.newPage();
+    await pdfSource.setContent('<html lang="ar" dir="rtl"><body>'+('<p>التعاون في المدرسة يساعد المتعلمين على إنجاز العمل.</p>').repeat(6)+'</body></html>');
+    const samplePdf=await pdfSource.pdf({format:'A4'});await pdfSource.close();
+    await library.locator('#bookFile').setInputFiles({name:'كتاب تدريبي.pdf',mimeType:'application/pdf',buffer:samplePdf});
+    await library.locator('#bookTitle').fill('مرجع PDF تدريبي');
+    await library.locator('#importBook').click();
+    await page.waitForFunction(()=>document.querySelector('iframe[title="المكتبة الرقمية"]')?.contentDocument?.querySelector('#importStatus')?.textContent.includes('تمت فهرسة «مرجع PDF تدريبي»'));
+    assert.ok((await page.evaluate(()=>MidadStorage.books.all())).some(b=>b.title==='مرجع PDF تدريبي'));
+    results.push('PASS local PDF.js indexing');
     await page.route('https://worker.test/**',async r=>{
       const headers={'access-control-allow-origin':url,'access-control-allow-methods':'POST,OPTIONS',
         'access-control-allow-headers':'content-type,x-manara-token'};

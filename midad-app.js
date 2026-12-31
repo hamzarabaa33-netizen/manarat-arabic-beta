@@ -170,7 +170,8 @@
       (job?'<div class="print-layout"><section class="panel print-controls"><h2>تحرير محتوى الورقة</h2><p class="muted">تُحفظ تعديلات المعاينة محليًا مع إبقاء المسودة الأصلية.</p><div id="printFields"></div></section><div id="printFrame"></div></div>':'');
     if($('showPrint')){
       const f=document.createElement('iframe');f.className='frame';f.title='معاينة A4';f.src='exam-print-v023.html';
-      f.addEventListener('load',()=>{embed(f);f.contentWindow.MIDAD_RENDER_PRINT?.(job)});
+      f.style.visibility='hidden';
+      f.addEventListener('load',()=>{embed(f);f.contentWindow.MIDAD_RENDER_PRINT?.(job);f.style.visibility='visible'});
       $('printFrame').append(f);fit(f);$('showPrint').onclick=()=>f.contentWindow.print();
       const holder=$('printFrame'),scale=()=>{f.style.width='794px';f.style.zoom=String(Math.min(1,holder.clientWidth/794||1))};
       const observer=new ResizeObserver(()=>{if(!holder.isConnected){observer.disconnect();return}scale()});
@@ -276,14 +277,16 @@
       $('examArchiveSave').onclick=()=>{
         const d=allFrames.get('exams')?.contentDocument;
         const b=[...(d?.querySelectorAll('#examSuite button')||[])].find(x=>x.textContent.trim()==='حفظ الاختبار الحالي');
-        if(b)b.click();else toast('أنشئ ورقة اختبار أولًا');
+        if(b&&d.getElementById('paper')?.children.length){
+          d.getElementById('save')?.click();b.click();
+        }else toast('أنشئ ورقة اختبار أولًا');
       };
     }
     if(k==='resources')$('native').querySelector('.actions').innerHTML=link('schoolbooks','فهرس كتب القراءة')+link('references','الوثائق التربوية');
     for(const [key,frame] of allFrames)frame.hidden=key!==k;
     if(!f){
-      f=document.createElement('iframe');f.className='frame';f.title=paths[k][0];f.src=paths[k][2];allFrames.set(k,f);
-      f.addEventListener('load',()=>embed(f));fit(f);$('frames').append(f);
+      f=document.createElement('iframe');f.className='frame';f.title=paths[k][0];f.style.visibility='hidden';f.src=paths[k][2];allFrames.set(k,f);
+      f.addEventListener('load',()=>{embed(f);f.style.visibility='visible'});fit(f);$('frames').append(f);
     } else {f.hidden=false;deliver(f)}
     if(k==='memo')memoAssistant();
   }
