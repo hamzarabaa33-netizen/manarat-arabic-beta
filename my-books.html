@@ -58,6 +58,7 @@ mark{background:#ffdf9d}
 .empty{background:#f8fafb;border:1px dashed #cedde2;border-radius:8px;padding:15px;font-size:13px;color:#617786}
 .footer{text-align:center;color:#8394a1;font-size:12px;margin:25px}
 @media(max-width:800px){.shell{display:block}aside{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;align-items:center}aside h1{font-size:22px}aside small{display:none}aside a{margin:0;padding:6px 8px;font-size:12px}main{padding:15px}.panel{padding:16px}.grid{grid-template-columns:1fr}.field.wide{grid-column:auto}}
+#bookList .book[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -116,6 +117,11 @@ mark{background:#ffdf9d}
 <section class="panel">
 <h2>الكتب المفهرسة على هذا الجهاز</h2>
 <div id="bookCount" class="stats"></div>
+<div class="field">
+<label for="bookFilter">تصفية الكتب بالعنوان أو الناشر</label>
+<input id="bookFilter" type="search" autocomplete="off" placeholder="اكتب جزءًا من العنوان أو اسم الناشر">
+</div>
+<div id="bookMatches" role="status" aria-live="polite"></div>
 <div id="bookList" class="books"></div>
 <div class="buttons"><button class="btn gold" id="backup" type="button">تصدير فهرسي JSON</button><label class="btn" for="restoreFile">استيراد نسخة محفوظة</label><input id="restoreFile" type="file" accept=".json,application/json" style="display:none"></div>
 <div class="alert">الحفظ محلي مرتبط بمتصفحك والجهاز؛ قد يزول بمسح بيانات الموقع. احتفظ بنسخة احتياطية من الفهرس وملفات الكتب الأصلية على جهازك.</div>
@@ -231,14 +237,26 @@ mark{background:#ffdf9d}
   }catch(e){status("importStatus","تعذر الاستيراد: "+e.message,true)}
   finally{$("importBook").disabled=false}
  }
+ function filterBooks(){
+   const normalize=value=>value.normalize("NFKC").replace(/[ـً-ْ]/g,"").trim().toLowerCase();
+   const term=normalize($("bookFilter").value);
+   let count=0;
+   for(const card of $("bookList").querySelectorAll(".book")){
+     card.hidden=!normalize(card.dataset.search).includes(term);
+     if(!card.hidden)count++;
+   }
+   $("bookMatches").textContent=term?(count?"الكتب المطابقة: "+count:"لم يُعثر على كتاب مطابق."):"";
+ }
+ $("bookFilter").addEventListener("input",filterBooks);
  async function renderBooks(){
-  const root=$("bookList");root.replaceChildren();
+  const root=$("bookList");root.replaceChildren();$("bookMatches").textContent="";
   try{
    const books=await getAll();$("bookCount").textContent="عدد الكتب المفهرسة: "+books.length+" — محفوظة في هذا المتصفح فقط.";
    if(!books.length){root.append(elem("p","لم تُضف كتبًا بعد. اختر كتابًا نصيًا من ملفات حاسوبك.","empty"));return}
    books.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
    for(const book of books){
     const card=elem("article",undefined,"book");
+    card.dataset.search=[book.title,book.publisher].filter(Boolean).join(" ");
     card.append(elem("h3",book.title),
       elem("p",[book.country,book.year||"الطبعة غير محددة",book.publisher||"الناشر غير محدد"].join(" — ")),
       elem("p",(book.pageNumbersReal?"صفحات PDF":"أقسام نصية")+" مفهرسة: "+book.pages.length+
@@ -251,6 +269,7 @@ mark{background:#ffdf9d}
     };
     actions.append(del);card.append(actions);root.append(card);
    }
+   filterBooks();
   }catch(e){status("importStatus","تعذر قراءة فهرس الكتب المحلي: "+e.message,true)}
  }
  function topic(){return $("querySegment").value==="custom"?$("customTopic").value.trim():$("querySegment").value}

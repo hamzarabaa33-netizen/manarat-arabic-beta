@@ -134,3 +134,9 @@ html[data-theme="dark"] .action.primary {border-color:var(--gold)}
   .stat strong{font-size:24px}.page-heading{margin-bottom:14px}.frame{min-height:75vh}
 }
 @media print {.rail,.topbar,footer,#scrim,#toast {display:none!important}.app-shell{display:block}main#main{padding:0}}
+.splash-screen {display:flex;flex-direction:column;min-height:100svh;background:radial-gradient(ellipse at center,#152344,var(--deep) 72%)}
+.splash-screen .splash {background:transparent;flex:1;min-height:0}
+.splash-screen .splash img {height:calc(100svh - 88px);max-height:980px;min-height:185px}
+.splash-screen .splash-actions {position:static;justify-content:center;align-items:center;flex-wrap:wrap;min-height:88px;padding:10px 12px max(14px,env(safe-area-inset-bottom))}
+.splash-actions .action {min-height:44px}
+.splash-actions .action.primary {background:var(--champ);border-color:var(--champ);color:var(--deep)}

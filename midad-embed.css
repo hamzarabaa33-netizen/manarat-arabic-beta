@@ -69,3 +69,7 @@
   .midad-embedded body {background:white!important;color:black!important}
   .midad-embedded .paper {box-shadow:none!important}
 }
+@media screen {
+  .midad-embedded #selectionArea[hidden] {display:none!important}
+  .midad-embedded #bookMatches:not(:empty) {padding:8px 0;color:var(--md-text)}
+}

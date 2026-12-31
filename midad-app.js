@@ -272,6 +272,24 @@
       $('memoSave').onclick=()=>allFrames.get('memo')?.contentDocument.getElementById('topSaveBtn')?.click();
       $('memoPrint').onclick=()=>allFrames.get('memo')?.contentWindow.print();
     }
+    if(k==='library'){
+      const actions=$('native').querySelector('.actions');
+      for(const [id,label] of [['bookFilter','كتبي المفهرسة'],['querySegment','بحث داخل الكتب'],['bookFile','إضافة كتاب']]){
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='action';
+        button.textContent=label;
+        button.onclick=()=>{
+          const input=f.contentDocument?.getElementById(id);
+          if(!input)return;
+          const section=input.closest('section');
+          input.focus({preventScroll:true});
+          const top=f.getBoundingClientRect().top+section.getBoundingClientRect().top;
+          window.scrollBy(0,top-document.querySelector('.topbar').offsetHeight-12);
+        };
+        actions.append(button);
+      }
+    }
     if(k==='exams'){
       $('native').querySelector('.actions').innerHTML='<button class="action primary" id="examArchiveSave">حفظ في الأرشيف</button>';
       $('examArchiveSave').onclick=()=>{
@@ -288,7 +306,30 @@
       f=document.createElement('iframe');f.className='frame';f.title=paths[k][0];f.style.visibility='hidden';f.src=paths[k][2];allFrames.set(k,f);
       f.addEventListener('load',()=>{embed(f);f.style.visibility='visible'});fit(f);$('frames').append(f);
     } else {f.hidden=false;deliver(f)}
-    if(k==='memo')memoAssistant();
+    if(k==='memo'){
+      memoAssistant();
+      const toggle=document.createElement('button');
+      toggle.type='button';
+      toggle.id='memoFocus';
+      toggle.className='action';
+      const sync=()=>{
+        const panel=f.contentDocument?.getElementById('selectionArea');
+        const focused=!!panel?.hidden;
+        if(f.hidden)return;
+        $('memoAssist').hidden=focused;
+        $('frames').classList.toggle('memo-layout',!focused);
+        toggle.disabled=!panel;
+        toggle.textContent=focused?'إظهار الإعدادات والمساعد':'التركيز على المذكرة';
+        toggle.setAttribute('aria-expanded',String(!focused));
+      };
+      toggle.onclick=()=>{
+        const panel=f.contentDocument?.getElementById('selectionArea');
+        if(panel){panel.hidden=!panel.hidden;sync()}
+      };
+      $('native').querySelector('.actions').append(toggle);
+      sync();
+      if(toggle.disabled)f.addEventListener('load',sync,{once:true});
+    }
   }
   async function go(){
     const next=location.hash.slice(1)||'dashboard';route=paths[next]?next:'dashboard';
