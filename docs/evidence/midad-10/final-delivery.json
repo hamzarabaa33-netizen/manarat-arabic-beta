@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "diskHashes": 326,
+  "archiveEntries": 324,
+  "unpackedLauncher": "PASS",
+  "offlineRoutesAndStorage": "PASS",
+  "browserLiveInference": "PASS",
+  "archives": {
+    "MIDAD-FINAL-10.zip": "8e40393952ac4e67ea8565fbe76281110aa7a2824fd26b5d5d5853e1a57912d0",
+    "MIDAD-LOCAL-ENGINES-10.zip": "c91f85703be2bab65330cc4db25e4182eb790d9dde40892f590216292c10570b"
+  },
+  "previousArchives": {
+    "MIDAD-FINAL-06.zip": "3420489451493a8245a11add7b135b09079d48d9ed10851c19bc800b5672a685",
+    "MIDAD-FINAL-09.zip": "e4ae64f02c72d9f89bd8db060cbd6c1320a0654ce7724caf3b7f28b3a8dac97f"
+  }
+}

@@ -14,7 +14,7 @@ async function main(){
     if(req.url==='/sw.js'){
       res.setHeader('Content-Type','application/javascript');
       res.setHeader('Cache-Control','no-store');
-      res.end(upgrade?worker:worker.replace('2027-09','2027-08'));
+      res.end(upgrade?worker:worker.replace('2027-10','2027-09'));
       return;
     }
     if(req.url!=='/midad-precache.js')return original(req,res);
@@ -34,7 +34,7 @@ async function main(){
     await page.locator('#guidanceRef').fill('مراجعة محلية');
     await page.locator('#generateBtn').click();
     await page.locator('#listeningText summary').waitFor();
-    await page.waitForFunction(async()=>navigator.serviceWorker.controller&&(await caches.keys()).some(k=>k.endsWith('2027-08')));
+    await page.waitForFunction(async()=>navigator.serviceWorker.controller&&(await caches.keys()).some(k=>k.endsWith('2027-09')));
     await page.evaluate(()=>caches.open('other-app').then(()=>true));
     upgrade=true;
     await page.evaluate(async()=>{
@@ -44,7 +44,7 @@ async function main(){
     });
     await page.waitForFunction(async()=>{
       const names=await caches.keys();
-      return names.some(k=>k.endsWith('2027-09'))&&!names.some(k=>k.endsWith('2027-08'));
+      return names.some(k=>k.endsWith('2027-10'))&&!names.some(k=>k.endsWith('2027-09'));
     });
     await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
     await context.setOffline(true);
@@ -56,7 +56,7 @@ async function main(){
     assert.match(await f.locator('#memoTableBody').innerText(),/مراجعة محلية/);
     assert.match(await f.locator('#listeningBody').textContent(),/سند مؤقت/);
     const names=await page.evaluate(()=>caches.keys());
-    assert.ok(names.includes('other-app')&&!names.some(k=>k.endsWith('2027-08')));
+    assert.ok(names.includes('other-app')&&!names.some(k=>k.endsWith('2027-09')));
     console.log('PASS memo offline reload and scoped cache replacement');
   }finally{await browser?.close();server.close()}
 }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>مداد — الاستخراج والمساعد المحلي</title>
+  <link rel="stylesheet" href="midad.css"><link rel="stylesheet" href="local-studio.css">
+</head>
+<body class="local-studio">
+<main>
+  <section class="panel">
+    <h2>استخراج النصوص محليًا</h2>
+    <p>اختر صورة أو ملف PDF. تُقرأ الصفحات النصية مباشرة، وتُستخرج الصفحات المصورة بمحرك Tesseract المحلي. راجع كل صفحة قبل حفظها.</p>
+    <label class="field">الملف <span class="file-picker"><span class="action">اختيار ملف</span><span id="fileName">لم يُختر ملف</span>
+      <input id="ocrFile" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf"></span></label>
+    <label class="field">لغة الصورة <select id="ocrLang"><option value="ara">العربية</option><option value="ara+fra">العربية والفرنسية</option><option value="fra">الفرنسية</option></select></label>
+    <div class="actions"><button class="action primary" id="extract">استخراج</button><button class="action" id="cancel" disabled>إلغاء</button></div>
+    <p id="ocrStatus" role="status" aria-live="polite"></p>
+    <progress id="progress" max="1" value="0"></progress>
+  </section>
+  <section class="panel" id="review" hidden>
+    <h2>مراجعة الصفحات</h2>
+    <div class="actions"><button class="action" id="prev">السابقة</button><strong id="pageNumber"></strong><button class="action" id="next">التالية</button></div>
+    <div class="review-grid"><div><p>الصفحة الأصلية</p><canvas id="original"></canvas></div>
+      <label class="field">النص المستخرج القابل للتصحيح<textarea id="reviewText" rows="12" dir="auto"></textarea></label></div>
+    <label><input id="approved" type="checkbox"> راجعت الصفحة الحالية وأوافق على نصها</label>
+    <label class="field">عنوان المصدر <input id="sourceTitle" maxlength="200"></label>
+    <label class="field">المؤلف أو الجهة إن عُرف <input id="sourceAuthor" maxlength="150"></label>
+    <div class="actions"><button class="action primary" id="saveBook">حفظ الصفحات المراجعة في المكتبة</button>
+      <button class="action" id="saveExcerpt">إضافة الصفحة إلى سنداتي</button>
+      <button class="action" id="toExam">إرسال الصفحة إلى الاختبارات</button>
+      <button class="action" id="toMemo">إرسال الصفحة إلى المذكرة</button></div>
+    <details><summary>إضافة سؤال من إعداد الأستاذ إلى البنك</summary>
+      <label class="field">السؤال <textarea id="bankQuestion" rows="2"></textarea></label>
+      <label class="field">الإجابة المقترحة <textarea id="bankAnswer" rows="2"></textarea></label>
+      <label class="field">المجال <select id="bankDomain"><option>فهم</option><option>لغة</option><option>إدماج</option><option>أخرى</option></select></label>
+      <label class="field">الشاهد من الصفحة <input id="bankQuote"></label>
+      <button class="action" id="saveQuestion">حفظ السؤال والشاهد</button>
+    </details>
+  </section>
+  <section class="panel">
+    <h2>المساعد التربوي المحلي</h2>
+    <p>يحتاج المحرك المحلي الاختياري إلى تشغيله من دليل التثبيت. تبقى الاقتراحات للمراجعة، ويمكن متابعة العمل يدويًا عند غيابه.</p>
+    <label class="field">المهمة <select id="task">
+      <option value="analysis">تحليل السند</option><option value="objectives">أهداف قابلة للقياس</option>
+      <option value="questions">أسئلة متدرجة</option><option value="answers">إجابات بشواهد</option>
+      <option value="lesson">إعداد مذكرة</option><option value="support">الدعم والمعالجة</option>
+      <option value="grading">تصحيح وفق الشبكة</option><option value="summary">تلخيص المورد</option>
+    </select></label>
+    <label class="field">السند أو المورد <textarea id="aiSource" rows="6" maxlength="10000" dir="auto"></textarea></label>
+    <label class="field">المستوى وشبكة الأستاذ أو التعليمات الإضافية <textarea id="aiContext" rows="3" maxlength="2000"></textarea></label>
+    <div class="actions"><button class="action primary" id="ask">اقتراح محلي</button><button class="action" id="stopAI" disabled>إلغاء الطلب</button></div>
+    <p id="aiStatus" role="status" aria-live="polite"></p>
+    <label class="field">مسودة للمراجعة <textarea id="aiResult" rows="8" dir="auto"></textarea></label>
+    <button class="action" id="copyResult">نسخ المسودة</button>
+  </section>
+  <section class="panel">
+    <h2>المراجع ومراجعة القوالب</h2>
+    <p>مراجع الوزارة المتاحة تاريخية أو غير مثبتة الإصدار. راجع توزيعك الفعلي وصفحات كتابك قبل اعتماد القالب.</p>
+    <ul id="referenceList"></ul>
+    <label class="field">الميدان <select id="domainReview"></select></label>
+    <p id="domainAdvice"></p>
+  </section>
+</main>
+<script src="midad-storage.js"></script><script src="midad-pedagogy-10.js"></script><script src="vendor/pdfjs/pdf.min.js"></script>
+<script src="vendor/ocr/tesseract.min.js"></script><script src="local-studio.js"></script>
+</body></html>

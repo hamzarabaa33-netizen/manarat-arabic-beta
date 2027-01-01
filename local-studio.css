@@ -1,0 +1,13 @@
+.local-studio main{max-width:1200px;margin:auto;padding:12px}
+.local-studio .panel{margin:0 0 16px;padding:clamp(14px,3vw,26px)}
+.local-studio .field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.local-studio input,.local-studio select,.local-studio textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%}
+.local-studio textarea{width:100%;resize:vertical}
+.local-studio .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.local-studio canvas{width:100%;height:auto;background:white;border:1px solid var(--line)}
+.local-studio progress{width:100%}.local-studio [hidden]{display:none!important}
+.local-studio .file-picker{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:6px}
+.local-studio .file-picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.local-studio .file-picker:focus-within{outline:3px solid var(--gold)}
+.local-studio #fileName{overflow-wrap:anywhere;min-width:0}
+@media(max-width:650px){.local-studio .review-grid{grid-template-columns:1fr}}

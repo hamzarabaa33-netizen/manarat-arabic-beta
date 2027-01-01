@@ -1,0 +1,38 @@
+[
+  {
+    "case": "image-0",
+    "reference": "القراءة غذاء العقل. يساعد الكتاب على توسيع المعرفة.",
+    "output": "القراءة غذاء العقل. يساعد الكتاب على توسيع المعرفة.",
+    "ms": 1564,
+    "cer": 0,
+    "wer": 0,
+    "undiacritizedCer": 0
+  },
+  {
+    "case": "image-1",
+    "reference": "قَرَأَ الطَّالِبُ النَّصَّ بِتَأَنٍّ، ثُمَّ نَاقَشَ مَعْنَاهُ.",
+    "output": "قَرَا الطّالِبٌ النَصّ يتأنٌّء ثُمّ تاقش مَعْتَاهُ.",
+    "ms": 1186,
+    "cer": 0.2903225806451613,
+    "wer": 1,
+    "undiacritizedCer": 0.1388888888888889
+  },
+  {
+    "case": "image-2",
+    "reference": "في المكتبة 123 كتابًا، وتوجد فيها مصادر متنوعة.",
+    "output": "في المكتبة 123 كتاَاء وتوخد فيها مصادر متتوعة.' ‎١000000000000 ١.‏",
+    "ms": 1483,
+    "cer": 0.5319148936170213,
+    "wer": 0.625,
+    "undiacritizedCer": 0.5217391304347826
+  },
+  {
+    "case": "french",
+    "reference": "La lecture enrichit les connaissances. 123",
+    "output": "La lecture enrichit les connaissances. 123",
+    "ms": 1084,
+    "cer": 0,
+    "wer": 0,
+    "undiacritizedCer": 0
+  }
+]

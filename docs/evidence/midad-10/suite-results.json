@@ -1,0 +1,62 @@
+﻿[
+    {
+        "test":  "node-tests",
+        "exitCode":  0,
+        "seconds":  1.2
+    },
+    {
+        "test":  "upgrade-10",
+        "exitCode":  0,
+        "seconds":  9.5
+    },
+    {
+        "test":  "listening",
+        "exitCode":  0,
+        "seconds":  6.7
+    },
+    {
+        "test":  "text-pdf",
+        "exitCode":  0,
+        "seconds":  7.3
+    },
+    {
+        "test":  "offline-memo",
+        "exitCode":  0,
+        "seconds":  7.1
+    },
+    {
+        "test":  "print",
+        "exitCode":  0,
+        "seconds":  13.2
+    },
+    {
+        "test":  "print-route",
+        "exitCode":  0,
+        "seconds":  37.8
+    },
+    {
+        "test":  "offline",
+        "exitCode":  0,
+        "seconds":  10.1
+    },
+    {
+        "test":  "browser",
+        "exitCode":  0,
+        "seconds":  60.3
+    },
+    {
+        "test":  "responsive",
+        "exitCode":  0,
+        "seconds":  18.1
+    },
+    {
+        "test":  "studio-ui",
+        "exitCode":  0,
+        "seconds":  6.8
+    },
+    {
+        "test":  "pdf-verify",
+        "exitCode":  0,
+        "seconds":  5.1
+    }
+]

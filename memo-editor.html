@@ -265,7 +265,7 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
             <div class="selection-help" id="selectionHelp">المحتويات هنا نموذج محدود؛ التوزيعات الرسمية الكاملة لم تُربط بعد.</div>
             <div id="specialOptions" class="special-options hidden"></div>
             <div class="config-footer">
-              <div class="mode-selector" role="group" aria-label="نمط الإعداد"><button type="button" class="selected" data-mode="reference">◉ وفق المرجعيات</button><button type="button" data-mode="creative">✧ النمط الإبداعي</button></div>
+              <div class="mode-selector" role="group" aria-label="أدوات الإعداد"><button type="button" class="selected" data-mode="reference">◉ وفق المرجعيات</button><button type="button" data-mode="creative">المساعد المحلي</button></div>
               <button type="button" id="generateBtn" class="primary-button"><span>فتح نموذج قابل للتحرير</span><span class="button-arrow">←</span></button>
             </div>
           </section>
@@ -979,7 +979,7 @@ window.ALMANARA_SAMPLE = {
  try{let mine=(window.ALMANARA_CATALOG||JSON.parse(storage.getItem('almanara-v06-catalog')||'[]'));const level=$('levelSelect').value;for(const entry of mine.filter(e=>e.level===level)){if(!items.some(o=>o.value===String(entry.segment)))items.push({value:String(entry.segment),label:'المقطع '+String(entry.segment)+' – وفق توزيعك الخاص'})}}catch(e){}
  let old=$('segmentSelect').value;$('segmentSelect').innerHTML=items.map(x=>`<option value="${x.value}">${x.label}</option>`).join('');$('segmentSelect').value=items.some(x=>x.value===old)?old:(l==='4m'?'3':'1');fillContentOptions();}
  function fillContentOptions(){let level=$('levelSelect').value,seg=$('segmentSelect').value;
- let items=[{value:'custom',label:'محتوى معرفي من اختيار الأستاذ'},{value:'grammar',label:'قواعد اللغة – المقاربة النصية'},{value:'oral',label:'فهم المنطوق – سند الأستاذ'},{value:'integration',label:'إدماج نص / تقييم موارد المقطع'}];
+ let items=[{value:'custom',label:'محتوى معرفي من اختيار الأستاذ'},{value:'grammar',label:'قواعد اللغة – المقاربة النصية'},{value:'oral',label:'فهم المنطوق – سند الأستاذ'},{value:'written_comprehension',label:'فهم المكتوب – قالب مقترح'},{value:'reading_general',label:'القراءة ودراسة النص – قالب مقترح'},{value:'writing',label:'الإنتاج الكتابي – قالب مقترح'},{value:'assessment',label:'التقويم والمعالجة – قالب مقترح'},{value:'project',label:'المشروع التربوي – قالب مقترح'},{value:'integration',label:'الإدماج – قالب مقترح'}];
  if(level==='4m'&&seg==='3')items=[{value:'reading',label:'في مواجهة الكوارث – فهم المكتوب'},...items.slice(1)];
  else if(level==='4m'&&seg==='1')items=[
  {value:'reading_ref',label:'الضحية والمحتال — فهم المكتوب (نموذج الأستاذ)'},
@@ -1003,9 +1003,16 @@ window.ALMANARA_SAMPLE = {
  <input id="guidanceRef" maxlength="240" placeholder="اسم الوثيقة أو الدليل، الطبعة، الصفحة">
  </div>
  <p class="special-hint">القالب الموجّه مسودة للمراجعة. يُحفظ السند كاملًا في المذكرة المحلية، وتظهر إحالة المصدر في ورقة الحصة الموجّهة.</p></div>`;$('listeningPlan').onchange=()=>{$('guidanceFields').hidden=$('listeningPlan').value!=='guided'};$('oralFile').onchange=async(e)=>{let f=e.target.files?.[0];if(!f)return;try{$('sourceText').value=await f.text();showToast('تم إدراج نص السند؛ راجعه قبل المتابعة')}catch(err){showToast('تعذر قراءة الملف','error')}}}
- else if(c==='custom'||c==='integration'){s.innerHTML=`<div class="special-title">محتوى من اختيار الأستاذ</div><p class="special-hint">هذا مدخل يدوي في النسخة التجريبية؛ لا يُنسب إلى أي توزيع رسمي.</p><div class="field"><label for="customTitle">عنوان المحتوى المعرفي</label><input id="customTitle" placeholder="اكتب عنوان الدرس أو المهمة"></div><div class="field" style="margin-top:10px"><label for="sourceText">السند أو وصف المهمة (اختياري)</label><textarea id="sourceText" placeholder="الصق النص أو التعليمات المرجعية هنا..."></textarea></div>`;}}
+ else if(['custom','integration','written_comprehension','reading_general','writing','assessment','project'].includes(c)){s.innerHTML=`<div class="special-title">محتوى من اختيار الأستاذ</div><p class="special-hint">هذا مدخل يدوي في النسخة التجريبية؛ لا يُنسب إلى أي توزيع رسمي.</p><div class="field"><label for="customTitle">عنوان المحتوى المعرفي</label><input id="customTitle" placeholder="اكتب عنوان الدرس أو المهمة"></div><div class="field" style="margin-top:10px"><label for="sourceText">السند أو وصف المهمة (اختياري)</label><textarea id="sourceText" placeholder="الصق النص أو التعليمات المرجعية هنا..."></textarea></div>`;}}
  $('levelSelect').onchange=fillSegmentOptions;$('segmentSelect').onchange=fillContentOptions;$('contentSelect').onchange=renderSpecialOptions;
- document.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>{generationMode=btn.dataset.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('selected',b===btn));showToast(generationMode==='creative'?'النمط الإبداعي اختير؛ الربط بخدمة الذكاء الاصطناعي غير مفعّل بعد':'اختير نمط المرجعيات؛ لا يجري ادّعاء التوثيق دون المصدر','warn')});
+ document.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>{
+   if(btn.dataset.mode==='creative'){
+     if(window.parent!==window){try{window.parent.location.hash='studio';return}catch(e){}}
+     window.open('local-studio.html','_blank','noopener');return;
+   }
+   generationMode='reference';
+   showToast('اختير نمط المرجعيات؛ راجع المصدر قبل الاعتماد','warn');
+ });
  function labelForLevel(v){return $('levelSelect').options[$('levelSelect').selectedIndex]?.textContent||'مستوى غير محدد'}
  function labelForSegment(){return $('segmentSelect').options[$('segmentSelect').selectedIndex]?.textContent||'مقطع غير محدد'}
  function guidedListening(title,citation,guidance){
@@ -1036,7 +1043,7 @@ window.ALMANARA_SAMPLE = {
       ['التلخيص الشفوي','التقويم بالأقران'],['يحافظ على المعنى والترتيب.','يعبّر بلسانه دون نقل حرفي.']]
    ];
  }
- function genericRows(kind,title,source){const excerpt=source?source.trim().slice(0,900):'[لم يُرفق سند؛ يضع الأستاذ نصه أو مصدره هنا قبل الاشتغال]';
+ function genericRows(kind,title,source){const specific=window.MidadTemplates10?.rows(kind,title,source);if(specific)return specific;const excerpt=source?source.trim().slice(0,900):'[لم يُرفق سند؛ يضع الأستاذ نصه أو مصدره هنا قبل الاشتغال]';
  let activity=kind==='grammar'?
  [`عرض السند النصي وقراءته`, `السند المختار: ${excerpt}`,'ملاحظة الشواهد من داخل النص','س [فهم]: حدّد المعنى العام للسند.','ج المنتظر: يحدد الأستاذ إجابة مستندة إلى النص بعد مراجعته.','س [تحليل]: استخرج تراكيب تتضمن الظاهرة المستهدفة، ثم قارن بينها.','ج المنتظر: تُملأ بالشواهد الموجودة فعلًا في السند، ولا تُختلق أمثلة.','استنتاج مرحلي: صياغة حكم الظاهرة على أساس الشواهد الصحيحة.','التثبيت الفوري: تطبيق في سياق جديد مناسب للمقطع.']:
  kind==='oral'?['تهيئة قبل الاستماع: توقّع مضمون السند انطلاقًا من العنوان.',`السند الذي اختاره الأستاذ: ${excerpt}${source.trim().length>900?'… (مقتطف فقط، السند الكامل محفوظ محليًا في المذكرة)':''}`,'الاستماع الأول: تحديد الموضوع العام.','الفهم الحرفي: استرجاع معلومات صريحة من السند.','الفهم الاستنتاجي: تعليل موقف أو تفسير علاقة.', 'الفهم النقدي: تقييم فكرة بناءً على ما سُمِع.','الاستنتاج: تلخيص الرسالة المركزية بألفاظ المتعلمين.','الإنتاج الشفوي: تقديم رأي أو تلخيص شفوي منظم.']:
@@ -1050,7 +1057,7 @@ window.ALMANARA_SAMPLE = {
  const guidance=$('guidanceRef')?.value.trim()||'';
  const guided=content==='oral'&&$('listeningPlan')?.value==='guided';
  let reference=window.ALMANARA_REFERENCES?.[content]||null;let doc=sample?window.ALMANARA_SAMPLE:reference;
- return {version:4,sourceType:sample?'sample':reference?'teacher-reference':'teacher',kind:content,...(content==='oral'?{listeningSource:source,listeningPlan:guided?'guided':'general'}:{}),title:doc?doc.title:'مذكرة بيداغوجية: '+title,level:labelForLevel(level),segment:labelForSegment(),domain:doc?doc.domain:content==='grammar'?'الميدان: ظواهر لغوية':content==='oral'?'الميدان: فهم المنطوق':content==='integration'?'الميدان: إدماج / تقويم':'الميدان: حسب المحتوى',outcome:guided?'الهدف التعلّمي: أن يحدّد المتعلّم موضوع المسموع ويرتّب فكرتين ويعلّل تحديد النمط بقرينة ثم يلخّص شفويًا.':doc?doc.outcome:`الموارد المستهدفة: بناء تعلم «${title}» انطلاقًا من سند موثّق، بأسئلة واستنتاجات قابلة للمراجعة من الأستاذ.`,rows:guided?guidedListening(title,sourceAttr,guidance):doc?cloneRows(doc.rows):genericRows(localEntry?.activity||content,title,source),teacher:settings.teacher,school:settings.school,mode:generationMode,sourceCitation:doc?.source||localEntry?.source||sourceAttr,sourceNote:doc?.sourceNote||'',created:Date.now(),rowsHTML:null,font:settings.font,fontSize:12};}
+ return {version:4,sourceType:sample?'sample':reference?'teacher-reference':'teacher',kind:content,...(content==='oral'?{listeningSource:source,listeningPlan:guided?'guided':'general'}:{}),title:doc?doc.title:'مذكرة بيداغوجية: '+title,level:labelForLevel(level),segment:labelForSegment(),domain:doc?doc.domain:({written_comprehension:'الميدان: فهم المكتوب',reading_general:'الميدان: القراءة ودراسة النص',writing:'الميدان: الإنتاج الكتابي',assessment:'الميدان: التقويم والمعالجة',project:'الميدان: المشاريع'})[content]|| (content==='grammar'?'الميدان: ظواهر لغوية':content==='oral'?'الميدان: فهم المنطوق':content==='integration'?'الميدان: إدماج / تقويم':'الميدان: حسب المحتوى'),outcome:guided?'الهدف التعلّمي: أن يحدّد المتعلّم موضوع المسموع ويرتّب فكرتين ويعلّل تحديد النمط بقرينة ثم يلخّص شفويًا.':doc?doc.outcome:`الموارد المستهدفة: بناء تعلم «${title}» انطلاقًا من سند موثّق، بأسئلة واستنتاجات قابلة للمراجعة من الأستاذ.`,rows:guided?guidedListening(title,sourceAttr,guidance):doc?cloneRows(doc.rows):genericRows(localEntry?.activity||content,title,source),teacher:settings.teacher,school:settings.school,mode:generationMode,sourceCitation:doc?.source||localEntry?.source||sourceAttr,sourceNote:doc?.sourceNote||'',created:Date.now(),rowsHTML:null,font:settings.font,fontSize:12};}
  function isHeading(line,col){if(col!==1)return false;return /^(أول[اىً]|ثاني[اىً]|ثالث[اىً]|رابع[اىً]|خامس[اىً]|سادس[اىً]|القراءة الاستكشافية|الفهم (الحرفي|الاستنتاجي|النقدي|التذوقي|الإبداعي)|تحليل البنية|الاتساق والانسجام|الاستعارة المكنية|الملاحظة|التثبيت الفوري|عرض الشواهد)/.test(line)}
  function renderLines(lines,col){return (lines||[]).map((raw,i)=>{let t=escapeHTML(raw),cl=isHeading(raw,col)?'block-heading':/^★ الفكرة العامة/.test(raw)?'memo-line conclusion general-idea':/^س\s*\[|^س\s*:/.test(raw)?'memo-line question':/^ج\s|^ج المنتظر/.test(raw)?'memo-line answer':/^(استنتاج|✓|★|القاعدة|الفكرة العامة)/.test(raw)?'memo-line conclusion':/^(الجزئية|التعليمة|المهمة)/.test(raw)?'memo-line subhead':'memo-line';return `<div class="${cl}">${t}</div>`}).join('')}
  function renderMemo(){if(!state)return;
@@ -1315,6 +1322,8 @@ window.ALMANARA_SAMPLE = {
 })();
 
 </script>
+<script src="midad-templates-10.js"></script>
 <script src="midad-lesson-stages.js"></script>
+<script src="midad-memo-handoff.js"></script>
 </body>
 </html>

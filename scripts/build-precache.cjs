@@ -2,12 +2,12 @@ const fs=require('node:fs'),path=require('node:path');
 const pages=['./','index.html','memo-editor.html','exam-lab-v026.html','exam-lab-v023.html',
   'exam-print-v023.html','correction-lab-v001.html','my-books.html','sources-library-v02.html',
   'sources-library.html','schoolbooks-v022.html','pedagogical-references-v1.html',
-  'manifest.webmanifest','favicon.svg','midad.css','midad-embed.css','midad-precache.js'];
+  'manifest.webmanifest','favicon.svg','midad.css','midad-embed.css','midad-precache.js','local-studio.html','local-studio.css'];
 const scripts=fs.readdirSync('.').filter(f=>f.endsWith('.js')&&!f.startsWith('sw.'));
 function walk(dir) {
   return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{
     const p=path.posix.join(dir,e.name);
-    return e.isDirectory()?walk(p):/\.(png|jpg|js|bcmap|pfb|ttf)$/i.test(p)?[p]:[];
+    return e.isDirectory()?walk(p):/\.(png|jpg|js|bcmap|pfb|ttf|traineddata)$/i.test(p)?[p]:[];
   });
 }
 const files=[...new Set([...pages,...scripts,...walk('docs/brand-2027/clean'),...walk('vendor')])];

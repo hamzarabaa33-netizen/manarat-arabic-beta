@@ -10,6 +10,7 @@
     schoolbooks:['فهرس كتب القراءة','book','schoolbooks-v022.html'],
     references:['الوثائق التربوية','book','pedagogical-references-v1.html'],
     archive:['الأرشيف والوثائق','archive'], library:['المكتبة الرقمية','folder','my-books.html'],
+    studio:['الاستخراج والمساعد المحلي','spark','local-studio.html'],
     settings:['الإعدادات','settings'], splash:['شاشة البدء','spark']
   };
   const shapes={
@@ -80,7 +81,8 @@
   }
   function theme(value){
     const t=value==='dark'?'dark':'light';document.documentElement.dataset.theme=t;
-    for(const f of allFrames.values())try{f.contentDocument.documentElement.dataset.midadTheme=t}catch{}
+    for(const f of allFrames.values())try{f.contentDocument.documentElement.dataset.midadTheme=t;
+      if(f.title===paths.studio[0])f.contentDocument.documentElement.dataset.theme=t}catch{}
   }
   function profile(){const name=settings().teacher||'الأستاذ';$('teacherName').textContent=name;$('avatar').textContent=name.trim()[0]||'م'}
   function closeNav(){document.body.classList.remove('nav-open');$('menu').setAttribute('aria-expanded','false');$('scrim').hidden=true}
@@ -265,6 +267,7 @@
     try{
       const d=f.contentDocument,w=f.contentWindow;if(!d?.body)return;
       d.documentElement.dataset.midadTheme=document.documentElement.dataset.theme;
+      if(f.title===paths.studio[0])d.documentElement.dataset.theme=document.documentElement.dataset.theme;
       d.documentElement.dataset.midadPage=new URL(f.src).pathname.split('/').pop();
       d.documentElement.classList.add('midad-embedded');
       if(f.title===paths.grade[0])gradeLayout(d);
