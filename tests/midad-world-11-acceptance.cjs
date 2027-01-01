@@ -49,7 +49,7 @@ const server=http.createServer((req,res)=>{
     });
     await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
     const cachesNow=await page.evaluate(()=>caches.keys());
-    assert.ok(cachesNow.some(k=>k.endsWith('2027-11'))&&!cachesNow.some(k=>k.endsWith('2027-10')));
+    assert.ok(cachesNow.some(k=>k.endsWith('2027-11.1'))&&!cachesNow.some(k=>k.endsWith('2027-10')));
     assert.ok(cachesNow.includes('world11-unrelated'));
     await page.reload();await page.locator('#boot').waitFor({state:'hidden'});
     const oldData=await page.evaluate(async()=>({memos:localStorage.getItem('almanara-v02-saves'),

@@ -295,7 +295,7 @@
         if(!paper.children.length){const h=d.createElement('h2');h.textContent='مسودة اختبار من بنك الأسئلة';paper.append(h)}
         const sec=d.createElement('section');sec.className='question';sec.contentEditable='true';const p=d.createElement('p');p.textContent=req.value.q;sec.append(p);sec.dataset.answer=req.value.answer||'';sec.dataset.evidence=req.value.evidence||'';paper.append(sec);out.hidden=false;d.body.classList.add('exam-generated');d.getElementById('save')?.click();toast('أُدرج السؤال في مسودة الاختبار');
       } else if(req.type==='memo'){
-        d.querySelector('[data-nav="saved"]')?.click();
+        d.querySelector('[data-sub="saved-list"]')?.click();
         const btn=[...d.querySelectorAll('[data-load]')].find(b=>b.dataset.load===String(req.value));if(!btn)return;
         const current=f.contentWindow.ALMANARA_GET_STATE?.();
         if(current&&!memos().some(x=>JSON.stringify(x.state)===JSON.stringify(current))){

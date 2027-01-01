@@ -360,6 +360,7 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
   <div class="toast-stack" id="toasts" role="status" aria-live="polite"></div>
   <div class="modal-layer hidden" id="modalLayer"><div class="modal"><div class="modal-icon">!</div><h3 id="modalTitle">تأكيد الإجراء</h3><p id="modalMessage">هل تريد المتابعة؟</p><div class="modal-actions"><button type="button" id="modalCancel">تراجع</button><button type="button" id="modalConfirm">تأكيد</button></div></div></div>
   <script src="midad-local-policy.js"></script>
+  <script src="midad-world-4m.js"></script>
 <script>
 "use strict";
 // نماذج اختبار مختصرة مشتقة من الملفات الأصلية التي قدمها الأستاذ؛ ليست قاعدة توزيع رسمي.
@@ -1074,9 +1075,37 @@ window.ALMANARA_SAMPLE = {
  const guided=content==='oral'&&$('listeningPlan')?.value==='guided';
  const unit=level==='4m'&&segment==='4'&&window.MidadWorld4?.find(m=>m.id===content);
  let reference=unit||window.ALMANARA_REFERENCES?.[content]||null;let doc=sample?window.ALMANARA_SAMPLE:reference;
- return {version:4,sourceType:unit?'world4':sample?'sample':reference?'teacher-reference':'teacher',kind:unit?.oral?'oral':content,...(unit?.oral?{listeningSource:source,unitId:unit.id}:content==='oral'?{listeningSource:source,listeningPlan:guided?'guided':'general'}:{}),title:doc?doc.title:'مذكرة بيداغوجية: '+title,level:labelForLevel(level),segment:labelForSegment(),domain:doc?doc.domain:({written_comprehension:'الميدان: فهم المكتوب',reading_general:'الميدان: القراءة ودراسة النص',writing:'الميدان: الإنتاج الكتابي',assessment:'الميدان: التقويم والمعالجة',project:'الميدان: المشاريع'})[content]|| (content==='grammar'?'الميدان: ظواهر لغوية':content==='oral'?'الميدان: فهم المنطوق':content==='integration'?'الميدان: إدماج / تقويم':'الميدان: حسب المحتوى'),outcome:guided?'الهدف التعلّمي: أن يحدّد المتعلّم موضوع المسموع ويرتّب فكرتين ويعلّل تحديد النمط بقرينة ثم يلخّص شفويًا.':doc?doc.outcome:`الموارد المستهدفة: بناء تعلم «${title}» انطلاقًا من سند موثّق، بأسئلة واستنتاجات قابلة للمراجعة من الأستاذ.`,rows:guided?guidedListening(title,sourceAttr,guidance):doc?cloneRows(doc.rows):genericRows(localEntry?.activity||content,title,source),teacher:unit&&settings.teacher==='الأستاذ'?'................':settings.teacher,school:settings.school,mode:generationMode,sourceCitation:doc?.source||localEntry?.source||sourceAttr,sourceNote:doc?.sourceNote||'',created:Date.now(),rowsHTML:null,font:settings.font,fontSize:12};}
+ return {version:4,selection:{level,segment,content,customTitle,guidance},sourceType:unit?'world4':sample?'sample':reference?'teacher-reference':'teacher',kind:unit?.oral?'oral':content,...(unit?.oral?{listeningSource:source,unitId:unit.id}:content==='oral'?{listeningSource:source,listeningPlan:guided?'guided':'general'}:{}),title:doc?doc.title:'مذكرة بيداغوجية: '+title,level:labelForLevel(level),segment:labelForSegment(),domain:doc?doc.domain:({written_comprehension:'الميدان: فهم المكتوب',reading_general:'الميدان: القراءة ودراسة النص',writing:'الميدان: الإنتاج الكتابي',assessment:'الميدان: التقويم والمعالجة',project:'الميدان: المشاريع'})[content]|| (content==='grammar'?'الميدان: ظواهر لغوية':content==='oral'?'الميدان: فهم المنطوق':content==='integration'?'الميدان: إدماج / تقويم':'الميدان: حسب المحتوى'),outcome:guided?'الهدف التعلّمي: أن يحدّد المتعلّم موضوع المسموع ويرتّب فكرتين ويعلّل تحديد النمط بقرينة ثم يلخّص شفويًا.':doc?doc.outcome:`الموارد المستهدفة: بناء تعلم «${title}» انطلاقًا من سند موثّق، بأسئلة واستنتاجات قابلة للمراجعة من الأستاذ.`,rows:guided?guidedListening(title,sourceAttr,guidance):doc?cloneRows(doc.rows):genericRows(localEntry?.activity||content,title,source),teacher:unit&&settings.teacher==='الأستاذ'?'................':settings.teacher,school:settings.school,mode:generationMode,sourceCitation:doc?.source||localEntry?.source||sourceAttr,sourceNote:doc?.sourceNote||'',created:Date.now(),rowsHTML:null,font:settings.font,fontSize:12};}
  function isHeading(line,col){if(col!==1)return false;return /^(أول[اىً]|ثاني[اىً]|ثالث[اىً]|رابع[اىً]|خامس[اىً]|سادس[اىً]|القراءة الاستكشافية|الفهم (الحرفي|الاستنتاجي|النقدي|التذوقي|الإبداعي)|تحليل البنية|الاتساق والانسجام|الاستعارة المكنية|الملاحظة|التثبيت الفوري|عرض الشواهد)/.test(line)}
  function renderLines(lines,col){return (lines||[]).map((raw,i)=>{let t=escapeHTML(raw),cl=isHeading(raw,col)?'block-heading':/^★ الفكرة العامة/.test(raw)?'memo-line conclusion general-idea':/^س\s*\[|^س\s*:/.test(raw)?'memo-line question':/^ج\s|^ج المنتظر/.test(raw)?'memo-line answer':/^(استنتاج|✓|★|القاعدة|الفكرة العامة)/.test(raw)?'memo-line conclusion':/^(الجزئية|التعليمة|المهمة)/.test(raw)?'memo-line subhead':'memo-line';return `<div class="${cl}">${t}</div>`}).join('')}
+ // Restore selectors without rebuilding the edited document. Older saves use
+ // display labels and store the oral lesson ID separately from its kind.
+ function syncLesson(memo){
+   const pick=(id,value,label)=>{
+     const select=$(id);
+     const option=[...select.options].find(o=>o.value===value)||
+       [...select.options].find(o=>o.textContent===label);
+     if(!option)return false;
+     select.value=option.value;
+     return true;
+   };
+   const saved=memo.selection||{};
+   const world=memo.sourceType==='world4';
+   if(!pick('levelSelect',world?'4m':saved.level,memo.level))return;
+   fillSegmentOptions();
+   if(!pick('segmentSelect',world?'4':saved.segment,memo.segment))return;
+   fillContentOptions();
+   if(!pick('contentSelect',memo.unitId||saved.content||memo.kind))return;
+   renderSpecialOptions();
+   if($('customTitle'))$('customTitle').value=saved.customTitle??(memo.title||'').replace(/^مذكرة بيداغوجية:\s*/,'');
+   if($('sourceAttribution'))$('sourceAttribution').value=memo.sourceCitation||'';
+   if($('sourceText')&&typeof memo.listeningSource==='string')$('sourceText').value=memo.listeningSource;
+   if($('listeningPlan')){
+     $('listeningPlan').value=memo.listeningPlan==='guided'?'guided':'general';
+     $('listeningPlan').onchange();
+     $('guidanceRef').value=saved.guidance||'';
+   }
+ }
  function renderMemo(){if(!state)return;
  const spoken=state.kind==='oral'&&typeof state.listeningSource==='string'?state.listeningSource:'';
  $('listeningText').hidden=!spoken;
@@ -1113,13 +1142,13 @@ window.ALMANARA_SAMPLE = {
  $('topSaveBtn').onclick=()=>{if(!state)return;persistDraft();const items=getSaved(),id=crypto.randomUUID?.()||String(Date.now());if(items.some(x=>JSON.stringify(x.state)===JSON.stringify(state))){showToast('هذه النسخة محفوظة مسبقًا');return}items.unshift({id,date:Date.now(),state:JSON.parse(JSON.stringify(state))});try{storage.setItem(SAVE_KEY,JSON.stringify(items));showToast(storagePersistent?'حُفظت نسخة مستقلة في «مذكراتي المحفوظة»':'حُفظت نسخة مؤقتة لهذه الجلسة فقط؛ نزّل Word للاحتفاظ بها',storagePersistent?'success':'warn')}catch(e){showToast('امتلأت مساحة حفظ المتصفح؛ صدّر Word','error')}};
  function getSaved(){try{return JSON.parse(storage.getItem(SAVE_KEY)||'[]')}catch(e){return []}}
  function renderSaved(){let items=getSaved();$('savedItems').innerHTML=items.length?items.map(x=>`<div class="saved-card" data-save-id="${escapeHTML(x.id)}"><h3>${escapeHTML(x.state?.title||'مذكرة')}</h3><p>${escapeHTML(x.state?.level||'')} · ${new Date(x.date).toLocaleString('ar-DZ')}</p><div class="saved-actions"><button type="button" data-load="${escapeHTML(x.id)}">فتح وتحرير</button><button class="danger" type="button" data-remove="${escapeHTML(x.id)}">حذف</button></div></div>`).join(''):'<div class="empty-state"><div style="font-size:31px;margin-bottom:10px">▤</div>لا توجد نسخ مستقلة بعد. استخدم «حفظ نسخة» داخل المحرر.</div>';
- $('savedItems').querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{let x=getSaved().find(a=>a.id===b.dataset.load);if(x){state=JSON.parse(JSON.stringify(x.state));renderMemo();persistDraft();expandOnly('editor');switchView('editor');scrollToTarget('memoArea');showToast('تم فتح النسخة المحفوظة')}});
+ $('savedItems').querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{let x=getSaved().find(a=>a.id===b.dataset.load);if(x){state=JSON.parse(JSON.stringify(x.state));syncLesson(state);renderMemo();persistDraft();expandOnly('editor');switchView('editor');scrollToTarget('memoArea');showToast('تم فتح النسخة المحفوظة')}});
  $('savedItems').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>confirmAction('حذف المذكرة؟','سيُحذف هذا الحفظ المحلي نهائيًا ولن يُحذف أي ملف Word صدّرته.',()=>{storage.setItem(SAVE_KEY,JSON.stringify(getSaved().filter(x=>x.id!==b.dataset.remove)));renderSaved();showToast('تم حذف النسخة المحلية')}));}
  $('settingsSave').onclick=()=>{let teacher=$('teacherSetting').value.trim(),school=$('schoolSetting').value.trim(),font=$('defaultFontSetting').value;storage.setItem(SETTINGS_KEY,JSON.stringify({teacher,school,font}));if(state){state.teacher=teacher;state.school=school;state.font=font;renderMemo();persistDraft()}showToast('حُفظت إعدادات الأستاذ محليًا')};
  window.addEventListener('beforeunload',()=>{if(state&&dirty)persistDraft()});
  window.ALMANARA_GET_STATE=()=>{captureEditor();return state};
  window.ALMANARA_CLEAN_STATE=()=>{captureEditor();let clean=JSON.parse(JSON.stringify(state));clean.rows=clean.rows.map((r,ri)=>r.map((c,ci)=>(document.querySelector(`[data-row="${ri}"][data-col="${ci}"]`)?.innerText||'').split(/\n+/).map(x=>x.trim()).filter(Boolean)));clean.rowsHTML=null;return clean};
- window.ALMANARA_APPLY_STATE=(incoming)=>{if(!incoming||incoming.rows?.length!==3||incoming.rows.some(row=>row.length!==4))throw new Error('شكل المذكرة غير صالح');if(state)document.getElementById('topSaveBtn').click();state={...incoming,rowsHTML:null,teacher:getSettings().teacher,school:getSettings().school,font:getSettings().font||'Simplified Arabic',fontSize:12,created:Date.now()};renderMemo();persistDraft();expandOnly('editor');switchView('editor');scrollToTarget('memoArea')};
+ window.ALMANARA_APPLY_STATE=(incoming)=>{if(!incoming||incoming.rows?.length!==3||incoming.rows.some(row=>row.length!==4))throw new Error('شكل المذكرة غير صالح');if(state)document.getElementById('topSaveBtn').click();state={...incoming,rowsHTML:null,teacher:getSettings().teacher,school:getSettings().school,font:getSettings().font||'Simplified Arabic',fontSize:12,created:Date.now()};syncLesson(state);renderMemo();persistDraft();expandOnly('editor');switchView('editor');scrollToTarget('memoArea')};
  window.ALMANARA_OPEN_SMART=()=>{expandOnly('smart');switchView('smart')};
  window.ALMANARA_IMPORT_CATALOG_REFRESH=()=>{fillSegmentOptions()};
  window.ALMANARA_TOAST=showToast;
@@ -1129,7 +1158,9 @@ window.ALMANARA_SAMPLE = {
  }
  function init(){archiveOldDraftOnce();const s=getSettings();$('teacherSetting').value=s.teacher;$('schoolSetting').value=s.school;$('defaultFontSetting').value=s.font;fillSegmentOptions();
  try{let v=JSON.parse(storage.getItem(KEY)||'null');if(v?.rows?.length===3)state=v}catch(err){}
- if(!state)state=buildState();renderMemo();if(!storagePersistent){$('saveState').textContent='● حفظ مؤقت — صدّر Word';showToast('هذه المعاينة لا تسمح بالتخزين الدائم؛ نزّل ملف Word للاحتفاظ بعملك','warn')}scheduleSidebar();if(innerWidth<=870){app.classList.add('side-hidden');clearTimeout(sidebarTimeout)}
+ if(state)syncLesson(state);
+ else state=buildState();
+ renderMemo();if(!storagePersistent){$('saveState').textContent='● حفظ مؤقت — صدّر Word';showToast('هذه المعاينة لا تسمح بالتخزين الدائم؛ نزّل ملف Word للاحتفاظ بعملك','warn')}scheduleSidebar();if(innerWidth<=870){app.classList.add('side-hidden');clearTimeout(sidebarTimeout)}
  $('exportWord').onclick=()=>window.ALMANARA_EXPORT.docx(window.ALMANARA_GET_STATE());$('exportPdf').onclick=()=>window.ALMANARA_EXPORT.pdf(window.ALMANARA_GET_STATE());$('exportPng').onclick=()=>window.ALMANARA_EXPORT.png(window.ALMANARA_GET_STATE());}
  init();
  // A local Windows shortcut can open a specific lesson without changing storage keys.
@@ -1140,7 +1171,11 @@ window.ALMANARA_SAMPLE = {
    if(requested&&window.MidadWorld4?.some(x=>x.id===requested)){
      $('levelSelect').value='4m';fillSegmentOptions();
      $('segmentSelect').value='4';fillContentOptions();
-     $('contentSelect').value=requested;renderSpecialOptions();generate();
+     if((state.unitId||state.selection?.content||state.kind)===requested)syncLesson(state);
+     else{
+       $('contentSelect').value=requested;renderSpecialOptions();generate();
+       if((state.unitId||state.selection?.content||state.kind)!==requested)syncLesson(state);
+     }
      const url=new URL(host.location.href);url.searchParams.delete('midadLesson');url.searchParams.delete('midadReady');
      host.history.replaceState(host.history.state,'',url);
    }
@@ -1363,7 +1398,6 @@ window.ALMANARA_SAMPLE = {
 })();
 
 </script>
-<script src="midad-world-4m.js"></script>
 <script src="midad-templates-10.js"></script>
 <script src="midad-lesson-stages.js"></script>
 <script src="midad-memo-handoff.js"></script>
