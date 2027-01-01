@@ -2,7 +2,7 @@
 importScripts('./midad-precache.js');
 // Cache names include the registration scope to isolate apps sharing a GitHub Pages origin.
 const PREFIX='midad-cache-'+encodeURIComponent(self.registration.scope)+'-';
-const CACHE=PREFIX+'2027-07';
+const CACHE=PREFIX+'2027-08';
 const urls=MIDAD_FILES.map(p=>new URL(p,self.registration.scope).href);
 const allowed=new Set(urls);
 async function prepare() {
