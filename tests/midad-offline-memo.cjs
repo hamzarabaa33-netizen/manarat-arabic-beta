@@ -6,7 +6,7 @@ async function main(){
   const {server,url}=await serve();
   let browser;
   const original=server.listeners('request')[0];
-  const files=['docs/brand-2027/clean/symbol-gold.png','docs/brand-2027/clean/icon-192.png','./','index.html','memo-editor.html','midad-app.js','midad-storage.js','midad-local-policy.js','midad-lesson-stages.js','midad.css','midad-embed.css'];
+  const files=['docs/brand-2027/clean/symbol-gold.png','docs/brand-2027/clean/icon-192.png','./','index.html','memo-editor.html','midad-app.js','midad-storage.js','midad-local-policy.js','midad-lesson-stages.js','midad-templates-10.js','midad-world-4m.js','midad-memo-handoff.js','midad.css','midad-embed.css'];
   server.removeListener('request',original);
   let upgrade=false;
   const worker=require('node:fs').readFileSync(require.resolve('../sw.js'),'utf8');
@@ -14,7 +14,7 @@ async function main(){
     if(req.url==='/sw.js'){
       res.setHeader('Content-Type','application/javascript');
       res.setHeader('Cache-Control','no-store');
-      res.end(upgrade?worker:worker.replace('2027-10','2027-09'));
+      res.end(upgrade?worker:worker.replace('2027-11','2027-10'));
       return;
     }
     if(req.url!=='/midad-precache.js')return original(req,res);
@@ -34,7 +34,7 @@ async function main(){
     await page.locator('#guidanceRef').fill('مراجعة محلية');
     await page.locator('#generateBtn').click();
     await page.locator('#listeningText summary').waitFor();
-    await page.waitForFunction(async()=>navigator.serviceWorker.controller&&(await caches.keys()).some(k=>k.endsWith('2027-09')));
+    await page.waitForFunction(async()=>navigator.serviceWorker.controller&&(await caches.keys()).some(k=>k.endsWith('2027-10')));
     await page.evaluate(()=>caches.open('other-app').then(()=>true));
     upgrade=true;
     await page.evaluate(async()=>{
@@ -44,7 +44,7 @@ async function main(){
     });
     await page.waitForFunction(async()=>{
       const names=await caches.keys();
-      return names.some(k=>k.endsWith('2027-10'))&&!names.some(k=>k.endsWith('2027-09'));
+      return names.some(k=>k.endsWith('2027-11'))&&!names.some(k=>k.endsWith('2027-10'));
     });
     await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
     await context.setOffline(true);
@@ -55,8 +55,14 @@ async function main(){
     await f.locator('#listeningText summary').waitFor();
     assert.match(await f.locator('#memoTableBody').innerText(),/مراجعة محلية/);
     assert.match(await f.locator('#listeningBody').textContent(),/سند مؤقت/);
+    await f.locator('#levelSelect').selectOption('4m');
+    await f.locator('#segmentSelect').selectOption('4');
+    await f.locator('#contentSelect').selectOption('world4-4');
+    await f.locator('#generateBtn').click();
+    assert.match(await f.locator('#docTitle').innerText(),/الجملة الواقعة/);
+    assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('almanara-v02-saves')).some(x=>x.state.listeningSource.includes('سند مؤقت'))));
     const names=await page.evaluate(()=>caches.keys());
-    assert.ok(names.includes('other-app')&&!names.some(k=>k.endsWith('2027-09')));
+    assert.ok(names.includes('other-app')&&!names.some(k=>k.endsWith('2027-10')));
     console.log('PASS memo offline reload and scoped cache replacement');
   }finally{await browser?.close();server.close()}
 }

@@ -31,6 +31,7 @@ self.MIDAD_FILES=[
   "midad-pedagogy-10.js",
   "midad-storage.js",
   "midad-templates-10.js",
+  "midad-world-4m.js",
   "pedagogy-core-v023.js",
   "pedagogy-core-v1.js",
   "schoolbook-archive-v022.js",

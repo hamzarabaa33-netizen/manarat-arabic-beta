@@ -42,7 +42,7 @@ const server=http.createServer((req,res)=>{
     });
     await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
     const keys=await page.evaluate(()=>caches.keys());
-    assert.ok(keys.some(k=>k.endsWith('2027-10'))&&!keys.some(k=>k.endsWith('2027-09'))&&keys.includes('unrelated-cache'));
+    assert.ok(keys.some(k=>k.endsWith('2027-11'))&&!keys.some(k=>k.endsWith('2027-09'))&&keys.includes('unrelated-cache'));
     await page.reload();await page.locator('#boot').waitFor({state:'hidden'});
     const checked=await page.evaluate(async()=>{
       const backup=await MidadStorage.backup(localStorage);

@@ -975,7 +975,7 @@ window.ALMANARA_SAMPLE = {
  }));
  $('returnEditor').onclick=()=>{expandOnly('editor');switchView('editor');scrollToTarget('memoArea')};
  const fallbackSegments=Array.from({length:8},(_,i)=>({value:String(i+1),label:`المقطع ${['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'][i]} – يتطلب توثيق التوزيع`}));
- function fillSegmentOptions(){let l=$('levelSelect').value;let items=l==='4m'?[{value:'1',label:'المقطع الأول – قضايا اجتماعية (نماذج الأستاذ)'},{value:'2',label:'المقطع الثاني – توزيع الأستاذ'},{value:'3',label:'المقطع الثالث – التضامن الإنساني'},...fallbackSegments.slice(3)]:fallbackSegments;
+ function fillSegmentOptions(){let l=$('levelSelect').value;let items=l==='4m'?[{value:'1',label:'المقطع الأول – قضايا اجتماعية (نماذج الأستاذ)'},{value:'2',label:'المقطع الثاني – توزيع الأستاذ'},{value:'3',label:'المقطع الثالث – التضامن الإنساني'},{value:'4',label:'المقطع الرابع – شعوب العالم'},...fallbackSegments.slice(4)]:fallbackSegments;
  try{let mine=(window.ALMANARA_CATALOG||JSON.parse(storage.getItem('almanara-v06-catalog')||'[]'));const level=$('levelSelect').value;for(const entry of mine.filter(e=>e.level===level)){if(!items.some(o=>o.value===String(entry.segment)))items.push({value:String(entry.segment),label:'المقطع '+String(entry.segment)+' – وفق توزيعك الخاص'})}}catch(e){}
  let old=$('segmentSelect').value;$('segmentSelect').innerHTML=items.map(x=>`<option value="${x.value}">${x.label}</option>`).join('');$('segmentSelect').value=items.some(x=>x.value===old)?old:(l==='4m'?'3':'1');fillContentOptions();}
  function fillContentOptions(){let level=$('levelSelect').value,seg=$('segmentSelect').value;
@@ -989,9 +989,25 @@ window.ALMANARA_SAMPLE = {
  ...items];
  else if(level==='4m'&&seg==='2')items=[{value:'grammar',label:'الممنوع من الصرف – حسب توزيع الأستاذ'},...items.filter(x=>x.value!=='grammar')];
  try{let mine=(window.ALMANARA_CATALOG||JSON.parse(storage.getItem('almanara-v06-catalog')||'[]'));for(const entry of mine.filter(e=>e.level===level&&String(e.segment)===seg))items.push({value:'usercat::'+entry.id,label:entry.title+' – توزيع الأستاذ الخاص'})}catch(e){}
+ if(level==='4m'&&seg==='4'&&window.MidadWorld4){
+   items=[...window.MidadWorld4.map(m=>({value:m.id,label:m.label})),...items];
+ }
  let old=$('contentSelect').value;$('contentSelect').innerHTML=items.map(x=>`<option value="${x.value}">${x.label}</option>`).join('');$('contentSelect').value=items.some(x=>x.value===old)?old:items[0].value;renderSpecialOptions();
- $('selectionHelp').textContent=level==='4m'&&seg==='1'?'يتوفر هنا أربعة نماذج اختبار مختصرة مستمدة من مذكرات الأستاذ المرفوعة. ليست تصديقًا مستقلًا للتوزيع أو لنص الكتاب.':level==='4m'&&seg==='3'?'يتوفر نموذج «في مواجهة الكوارث»؛ بقية المسارات قوالب أولية وليست توزيعات وزارية مدققة.':'هذه المستويات والمقاطع ظاهرة للاختبار فقط؛ لا تُولّد تلقائيًا أسماء دروس رسمية غير موثقة.';}
+ $('selectionHelp').textContent=level==='4m'&&seg==='4'&&window.MidadWorld4?'شعوب العالم · 19 مذكرة محلية. الرقم الأوّل للأسبوع المقترح. اختر الحصّة ثم افتح النموذج.':level==='4m'&&seg==='1'?'يتوفر هنا أربعة نماذج اختبار مختصرة مستمدة من مذكرات الأستاذ المرفوعة. ليست تصديقًا مستقلًا للتوزيع أو لنص الكتاب.':level==='4m'&&seg==='3'?'يتوفر نموذج «في مواجهة الكوارث»؛ بقية المسارات قوالب أولية وليست توزيعات وزارية مدققة.':'هذه المستويات والمقاطع ظاهرة للاختبار فقط؛ لا تُولّد تلقائيًا أسماء دروس رسمية غير موثقة.';}
  function renderSpecialOptions(){let c=$('contentSelect').value,s=$('specialOptions');s.classList.toggle('hidden',c==='reading');
+ const unit=window.MidadWorld4?.find(m=>m.id===c);
+ if(unit){
+   s.innerHTML='<div class="special-title"></div><p class="special-hint"></p>';
+   s.firstChild.textContent=unit.title+' · ص '+unit.pages;
+   s.lastChild.textContent=unit.outcome+' المدة المقترحة 60 دقيقة. راجع المرجع والتوزيع قبل الاعتماد.';
+   if(unit.oral&&unit.week!=='4'){
+     const label=document.createElement('label'), input=document.createElement('textarea');
+     label.htmlFor=input.id='sourceText';
+     label.textContent='نص الإلقاء من نسخة الأستاذ (اختياري، يُحفظ محليًا خارج ورقة الطباعة)';
+     s.append(label,input);
+   }
+   return;
+ }
  if(c.startsWith('usercat::')){let entry=null;try{entry=(window.ALMANARA_CATALOG||JSON.parse(storage.getItem('almanara-v06-catalog')||'[]')).find(x=>'usercat::'+x.id===c)}catch(e){}s.classList.remove('hidden');s.innerHTML='<div class="special-title">من توزيعك الخاص</div><p class="special-hint">'+escapeHTML(entry?.source||'لم تُضف وثيقة مصدر')+'</p><p class="special-hint">هذا مدخل معتمد منك لا يُعد توثيقًا وزاريًا. يمكنك تحرير نموذجه أو استعمال إعادة البناء الذكية.</p>';return;}
  if(c.endsWith('_ref')){const model=window.ALMANARA_REFERENCES?.[c];s.classList.remove('hidden');s.innerHTML=`<div class="special-title">نموذج اختباري من مذكرات الأستاذ</div><p class="special-hint"><b>المصدر:</b> ${escapeHTML(model?.source||'مذكرة الأستاذ')}</p><p class="special-hint">${escapeHTML(model?.sourceNote||'راجع النص قبل اعتماده.')}</p>`;return;}
  if(c==='grammar'){s.innerHTML=`<div class="special-title">✓ المقاربة النصية إلزامية في دروس القواعد</div><p class="special-hint">أدخل سندًا نصيًا حقيقيًا من اختيارك أو مصدر موثّق. لن تُنسب إلى النص أمثلة لم ترد فيه.</p><div class="field"><label for="customTitle">اسم الظاهرة اللغوية</label><input id="customTitle" placeholder="مثال: التوكيد / البدل / الممنوع من الصرف" value="${$('levelSelect').value==='4m'&&$('segmentSelect').value==='2'?'الممنوع من الصرف':''}"></div><div class="field" style="margin-top:10px"><label for="sourceText">السند النصي (إلزامي لإعداد الشواهد)</label><textarea id="sourceText" placeholder="الصق النص الأصلي هنا، مع اسم المصدر عند توفره..."></textarea></div><div class="field" style="margin-top:10px"><label for="sourceAttribution">مصدر السند</label><input id="sourceAttribution" placeholder="الكتاب / المؤلف / الرابط / المرجع"></div>`;}
@@ -1056,8 +1072,9 @@ window.ALMANARA_SAMPLE = {
  if(content==='grammar'&&!source){showToast('لتطبيق المقاربة النصية أدرج سندًا حقيقيًا قبل إعداد درس القواعد','warn');$('sourceText')?.focus();return null}if(content==='oral'&&!source){showToast('أدخل سند فهم المنطوق الذي تستعمله أولًا','warn');$('sourceText')?.focus();return null}
  const guidance=$('guidanceRef')?.value.trim()||'';
  const guided=content==='oral'&&$('listeningPlan')?.value==='guided';
- let reference=window.ALMANARA_REFERENCES?.[content]||null;let doc=sample?window.ALMANARA_SAMPLE:reference;
- return {version:4,sourceType:sample?'sample':reference?'teacher-reference':'teacher',kind:content,...(content==='oral'?{listeningSource:source,listeningPlan:guided?'guided':'general'}:{}),title:doc?doc.title:'مذكرة بيداغوجية: '+title,level:labelForLevel(level),segment:labelForSegment(),domain:doc?doc.domain:({written_comprehension:'الميدان: فهم المكتوب',reading_general:'الميدان: القراءة ودراسة النص',writing:'الميدان: الإنتاج الكتابي',assessment:'الميدان: التقويم والمعالجة',project:'الميدان: المشاريع'})[content]|| (content==='grammar'?'الميدان: ظواهر لغوية':content==='oral'?'الميدان: فهم المنطوق':content==='integration'?'الميدان: إدماج / تقويم':'الميدان: حسب المحتوى'),outcome:guided?'الهدف التعلّمي: أن يحدّد المتعلّم موضوع المسموع ويرتّب فكرتين ويعلّل تحديد النمط بقرينة ثم يلخّص شفويًا.':doc?doc.outcome:`الموارد المستهدفة: بناء تعلم «${title}» انطلاقًا من سند موثّق، بأسئلة واستنتاجات قابلة للمراجعة من الأستاذ.`,rows:guided?guidedListening(title,sourceAttr,guidance):doc?cloneRows(doc.rows):genericRows(localEntry?.activity||content,title,source),teacher:settings.teacher,school:settings.school,mode:generationMode,sourceCitation:doc?.source||localEntry?.source||sourceAttr,sourceNote:doc?.sourceNote||'',created:Date.now(),rowsHTML:null,font:settings.font,fontSize:12};}
+ const unit=level==='4m'&&segment==='4'&&window.MidadWorld4?.find(m=>m.id===content);
+ let reference=unit||window.ALMANARA_REFERENCES?.[content]||null;let doc=sample?window.ALMANARA_SAMPLE:reference;
+ return {version:4,sourceType:unit?'world4':sample?'sample':reference?'teacher-reference':'teacher',kind:unit?.oral?'oral':content,...(unit?.oral?{listeningSource:source,unitId:unit.id}:content==='oral'?{listeningSource:source,listeningPlan:guided?'guided':'general'}:{}),title:doc?doc.title:'مذكرة بيداغوجية: '+title,level:labelForLevel(level),segment:labelForSegment(),domain:doc?doc.domain:({written_comprehension:'الميدان: فهم المكتوب',reading_general:'الميدان: القراءة ودراسة النص',writing:'الميدان: الإنتاج الكتابي',assessment:'الميدان: التقويم والمعالجة',project:'الميدان: المشاريع'})[content]|| (content==='grammar'?'الميدان: ظواهر لغوية':content==='oral'?'الميدان: فهم المنطوق':content==='integration'?'الميدان: إدماج / تقويم':'الميدان: حسب المحتوى'),outcome:guided?'الهدف التعلّمي: أن يحدّد المتعلّم موضوع المسموع ويرتّب فكرتين ويعلّل تحديد النمط بقرينة ثم يلخّص شفويًا.':doc?doc.outcome:`الموارد المستهدفة: بناء تعلم «${title}» انطلاقًا من سند موثّق، بأسئلة واستنتاجات قابلة للمراجعة من الأستاذ.`,rows:guided?guidedListening(title,sourceAttr,guidance):doc?cloneRows(doc.rows):genericRows(localEntry?.activity||content,title,source),teacher:unit&&settings.teacher==='الأستاذ'?'................':settings.teacher,school:settings.school,mode:generationMode,sourceCitation:doc?.source||localEntry?.source||sourceAttr,sourceNote:doc?.sourceNote||'',created:Date.now(),rowsHTML:null,font:settings.font,fontSize:12};}
  function isHeading(line,col){if(col!==1)return false;return /^(أول[اىً]|ثاني[اىً]|ثالث[اىً]|رابع[اىً]|خامس[اىً]|سادس[اىً]|القراءة الاستكشافية|الفهم (الحرفي|الاستنتاجي|النقدي|التذوقي|الإبداعي)|تحليل البنية|الاتساق والانسجام|الاستعارة المكنية|الملاحظة|التثبيت الفوري|عرض الشواهد)/.test(line)}
  function renderLines(lines,col){return (lines||[]).map((raw,i)=>{let t=escapeHTML(raw),cl=isHeading(raw,col)?'block-heading':/^★ الفكرة العامة/.test(raw)?'memo-line conclusion general-idea':/^س\s*\[|^س\s*:/.test(raw)?'memo-line question':/^ج\s|^ج المنتظر/.test(raw)?'memo-line answer':/^(استنتاج|✓|★|القاعدة|الفكرة العامة)/.test(raw)?'memo-line conclusion':/^(الجزئية|التعليمة|المهمة)/.test(raw)?'memo-line subhead':'memo-line';return `<div class="${cl}">${t}</div>`}).join('')}
  function renderMemo(){if(!state)return;
@@ -1074,7 +1091,18 @@ window.ALMANARA_SAMPLE = {
  function attachEditorEvents(){document.querySelectorAll('.editable-cell').forEach(el=>{el.addEventListener('input',queueSave);el.addEventListener('focus',()=>lastEditable=el);el.addEventListener('paste',e=>{e.preventDefault();let text=e.clipboardData.getData('text/plain');document.execCommand('insertText',false,text)})});['docTeacher','docSchool','docTitle','docOutcome'].forEach(k=>$(k).oninput=queueSave)}
  function applyDocStyle(){let paper=$('paper');paper.style.setProperty('--doc-font',`"${$('fontSelect').value}",Arial,sans-serif`);paper.style.setProperty('--doc-font-size',`${Math.round(Number($('fontSizeSelect').value)*1.25)}px`)}
  function setEditable(v){editEnabled=v;document.querySelectorAll('.editable-cell').forEach(el=>el.setAttribute('contenteditable',String(v)));['docTeacher','docSchool','docTitle','docOutcome'].forEach(k=>$(k).setAttribute('contenteditable',String(v)));$('toggleEditorBtn').innerHTML=v?'✎ <span>تحرير</span>':'◉ <span>معاينة</span>';}
- function generate(){let next=buildState();if(!next)return;let doIt=()=>{state=next;dirty=false;renderMemo();persistDraft();showToast(state.sourceType==='sample'||state.sourceType==='teacher-reference'?'فُتح نموذج مرجعي مختصر من ملفات الأستاذ؛ راجع الشواهد قبل الاعتماد':'تم تجهيز قالب قابل للتحرير؛ يحتاج مراجعة الأستاذ','warn');$('memoArea').scrollIntoView({behavior:'smooth',block:'start'})};if(dirty)confirmAction('استبدال التعديلات؟','سيُستبدل العمل غير المحفوظ في المحرر بقالب جديد. يمكنك حفظ نسخة قبل المتابعة.',doIt);else doIt()}
+ function generate(){let next=buildState();if(!next)return;let doIt=()=>{
+ if(state&&(next.sourceType==='world4'||state.sourceType==='world4')){
+   captureEditor();
+   const saved=getSaved();
+   if(!saved.some(x=>JSON.stringify(x.state)===JSON.stringify(state))){
+     try{
+       saved.unshift({id:crypto.randomUUID?.()||String(Date.now()),date:Date.now(),state:JSON.parse(JSON.stringify(state))});
+       storage.setItem(SAVE_KEY,JSON.stringify(saved));
+     }catch{showToast('تعذّر حفظ العمل السابق. صدّره قبل فتح مذكرة أخرى.','error');return}
+   }
+ }
+ clearTimeout(saveTimer);state=next;dirty=false;renderMemo();persistDraft();showToast(state.sourceType==='sample'||state.sourceType==='teacher-reference'?'فُتح نموذج مرجعي مختصر من ملفات الأستاذ؛ راجع الشواهد قبل الاعتماد':'تم تجهيز قالب قابل للتحرير؛ يحتاج مراجعة الأستاذ','warn');$('memoArea').scrollIntoView({behavior:'smooth',block:'start'})};if(dirty)confirmAction('استبدال التعديلات؟','سيُستبدل العمل غير المحفوظ في المحرر بقالب جديد. يمكنك حفظ نسخة قبل المتابعة.',doIt);else doIt()}
  $('generateBtn').onclick=generate;
  $('toggleEditorBtn').onclick=()=>{setEditable(!editEnabled);showToast(editEnabled?'تم تفعيل التحرير داخل خلايا الجدول':'أنت في وضع المعاينة')};$('previewBtn').onclick=()=>{$('toggleEditorBtn').click()};
  $('fontSelect').onchange=()=>{applyDocStyle();queueSave()};$('fontSizeSelect').onchange=()=>{applyDocStyle();queueSave()};
@@ -1322,6 +1350,7 @@ window.ALMANARA_SAMPLE = {
 })();
 
 </script>
+<script src="midad-world-4m.js"></script>
 <script src="midad-templates-10.js"></script>
 <script src="midad-lesson-stages.js"></script>
 <script src="midad-memo-handoff.js"></script>
