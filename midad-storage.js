@@ -101,13 +101,23 @@
     return true;
   }
   // Merge only missing keys and book IDs. Existing work wins on collisions.
-  async function restore(file, storage, bookStore = books, log = journal) {
+  async function planRestore(file, storage, bookStore = books, log = journal) {
     const data = await validate(file);
     if (await log.get()) throw Error('توجد عملية استعادة معلقة. استرجع الحالة السابقة أولًا.');
     const changes = Object.entries(data.local).filter(([k]) => storage.getItem(k) === null);
     const oldBooks = await bookStore.all();
     const ids = new Set(oldBooks.map(b => b.id));
     const newBooks = data.books.filter(b => { if (ids.has(b.id)) return false; ids.add(b.id); return true; });
+    return {changes, oldBooks, newBooks};
+  }
+  async function restore(file, storage, bookStore = books, log = journal, approve) {
+    const {changes, oldBooks, newBooks} = await planRestore(file, storage, bookStore, log);
+    if (approve && !approve({
+      keys: changes.length, books: newBooks.length,
+      skippedKeys: Object.keys(file.data.local).length - changes.length,
+      skippedBooks: file.data.books.length - newBooks.length
+    })) return null;
+    if (!changes.length && !newBooks.length) return {keys:0, books:0};
     const before = { local: Object.fromEntries(changes.map(([k]) => [k, null])), books: oldBooks };
     await log.put({ before });
     try {

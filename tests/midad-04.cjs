@@ -12,7 +12,17 @@ async function main(){
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('dialog',d=>d.accept());
-    for(const route of ['memo','library','splash']){
+    await page.goto(url+'/');
+    await page.evaluate(()=>{
+      localStorage.setItem('manara_exam_bank_v024',JSON.stringify([
+        {id:'a',q:'ما نوع النص المدروس؟',answer:'سَرْدي',domain:'فهم'},
+        {id:'b',q:'استخرج فعلًا من الفقرة.'}
+      ]));
+      localStorage.setItem('almanara-v02-saves',JSON.stringify([
+        {id:'c',state:{title:'التّعاوُن'},date:new Date().toISOString()}
+      ]));
+    });
+    for(const route of ['bank','archive','memo','library','splash']){
       await page.goto(url+'/#'+route);
       await page.locator('#boot').waitFor({state:'hidden'});
       const frame=page.frameLocator('iframe.frame:not([hidden])');
@@ -28,7 +38,23 @@ async function main(){
         for(const theme of ['light','dark']){
           if(await page.locator('html').getAttribute('data-theme')!==theme)
             await page.evaluate(()=>document.querySelector('#themeToggle').click());
-          if(route==='memo'){
+          if(route==='bank'||route==='archive'){
+            const isBank=route==='bank';
+            const field=page.locator('#'+route+'Search');
+            const count=page.locator('#'+route+'Count');
+            await field.fill(isBank?'سردي':'التعاون');
+            assert.match(await count.innerText(),/ 1 من /);
+            await field.fill('لا تطابق');
+            assert.match(await count.innerText(),/ 0 من /);
+            if(!isBank)assert.match(await page.locator('#archiveRows').innerText(),/تطابق البحث/);
+            await page.getByRole('button',{name:'مسح الفلاتر'}).click();
+            assert.equal(await field.inputValue(),'');
+            if(isBank){
+              await page.selectOption('#bankDomain','أخرى');
+              assert.equal(await page.locator('#bankList article').count(),1);
+              await page.getByRole('button',{name:'مسح الفلاتر'}).click();
+            }
+          }else if(route==='memo'){
             const panel=frame.locator('#selectionArea'), paper=frame.locator('#paper');
             await panel.waitFor();
             const before=await paper.boundingBox();
@@ -40,6 +66,7 @@ async function main(){
             await panel.waitFor();
           }else if(route==='library'){
             await page.getByRole('button',{name:'كتبي المفهرسة',exact:true}).click();
+            assert.ok(await frame.locator('#catalogPanel').evaluate(el=>el.offsetTop<document.getElementById('addPanel').offsetTop));
             const input=frame.locator('#bookFilter');
             assert.ok(await input.evaluate(el=>el===document.activeElement));
             for(const [term,count] of [['كتاب',1],['الاختبار',1],['غير موجود',0],['',1]]){

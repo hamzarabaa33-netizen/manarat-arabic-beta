@@ -104,21 +104,50 @@
       '<div class="dashboard-grid"><section class="panel"><h2>آخر الوثائق المحفوظة</h2>'+rows(recent().slice(0,6))+'<div class="actions" style="margin-top:12px">'+link('archive','عرض الأرشيف')+'</div></section>'+
       '<section class="panel"><h2>وصول سريع</h2><a class="quick-link" href="#library">المكتبة الرقمية <span class="badge">'+bookCount+'</span></a><a class="quick-link" href="#resources">المصادر والموارد ←</a><a class="quick-link" href="#print">معاينة الطباعة ←</a><a class="quick-link" href="#settings">إعدادات الأستاذ ←</a></section></div>';
   }
+  function searchable(value){
+    return String(value).normalize('NFKC').replace(/[ـً-ْ]/g,'').trim().toLowerCase();
+  }
+  function bindSearch(prefix,selectId,render){
+    const field=$(prefix+'Search'), select=$(selectId);
+    field.type='search';
+    field.setAttribute('aria-label',field.placeholder);
+    select.setAttribute('aria-label',select.options[0].text);
+    const clear=document.createElement('button'), count=document.createElement('span');
+    clear.className='action';
+    clear.textContent='مسح الفلاتر';
+    count.className='badge';
+    count.setAttribute('role','status');
+    count.id=prefix+'Count';
+    field.parentElement.append(clear,count);
+    const refresh=()=>{
+      clear.disabled=!field.value&&!select.value;
+      render();
+    };
+    clear.onclick=()=>{field.value='';select.value='';refresh();field.focus()};
+    field.oninput=select.onchange=refresh;
+    refresh();
+  }
   function archive(){
     $('native').innerHTML=heading('الوثائق المحفوظة والأرشيف','ابحث في النسخ المحلية وافتح الوثائق السابقة.')+
       '<section class="panel"><div class="filters"><input id="archiveSearch" placeholder="البحث في الوثائق"><select id="archiveType"><option value="">كل الأنواع</option><option value="memo">المذكرات</option><option value="exam">الفروض والاختبارات</option><option value="grade">محاضر التصحيح</option></select></div><div id="archiveRows"></div></section>';
-    const render=()=>{const q=$('archiveSearch').value.trim().toLowerCase(),t=$('archiveType').value;
-      $('archiveRows').innerHTML=rows(recent().filter(x=>(!t||x.type===t)&&[x.title,x.level].join(' ').toLowerCase().includes(q)))};
-    $('archiveSearch').oninput=render;$('archiveType').onchange=render;render();
+    bindSearch('archive','archiveType',()=>{
+      const q=searchable($('archiveSearch').value),t=$('archiveType').value;
+      const all=recent();
+      const matches=all.filter(x=>(!t||x.type===t)&&searchable([x.title,x.level].join(' ')).includes(q));
+      $('archiveCount').textContent='الوثائق المطابقة '+matches.length+' من '+all.length;
+      $('archiveRows').innerHTML=all.length&&!matches.length?'<div class="empty">لا توجد وثائق تطابق البحث. جرّب مسح الفلاتر.</div>':rows(matches);
+    });
   }
   function bankPage(){
     $('native').innerHTML=heading('بنك الأسئلة','أسئلة الأستاذ المحفوظة مع الشواهد والإجابات.',
       '<button class="action" id="bankExport">تصدير البنك</button><button class="action" id="bankImport">استيراد</button><button class="action primary" id="bankAdd">إضافة سؤال</button>')+
-      '<div class="filters"><input id="bankSearch" placeholder="البحث في السؤال أو المورد"><select id="bankDomain"><option value="">كل المجالات</option><option>فهم</option><option>لغة</option><option>إدماج</option><option>أخرى</option></select></div><div class="tiles" id="bankList"></div>';
-    const render=()=>{const q=$('bankSearch').value.toLowerCase(),d=$('bankDomain').value;
-      const xs=bank().filter(x=>(!d||x.domain===d)&&[x.q,x.skill,x.sourceTitle].join(' ').toLowerCase().includes(q));
+      '<div class="filters"><input id="bankSearch" placeholder="السؤال أو الإجابة أو المورد"><select id="bankDomain"><option value="">كل المجالات</option><option>فهم</option><option>لغة</option><option>إدماج</option><option>أخرى</option></select></div><div class="tiles" id="bankList"></div>';
+    const render=()=>{const q=searchable($('bankSearch').value),d=$('bankDomain').value;
+      const all=bank();
+      const xs=all.filter(x=>(!d||(x.domain||'أخرى')===d)&&searchable([x.q,x.skill,x.sourceTitle,x.answer].join(' ')).includes(q));
+      $('bankCount').textContent='الأسئلة المطابقة '+xs.length+' من '+all.length;
       $('bankList').innerHTML=xs.length?xs.map(x=>'<article class="tile"><span class="badge">'+esc(x.domain||'أخرى')+'</span><h3>'+esc(x.q)+'</h3><p>'+esc(x.answer||'لا توجد إجابة مسجلة')+'</p><p>'+esc([x.skill,x.sourceTitle].filter(Boolean).join(' · '))+'</p><div class="actions"><button class="btn" data-bank="insert" data-id="'+esc(x.id)+'">إدراج في اختبار</button><button class="btn" data-bank="edit" data-id="'+esc(x.id)+'">تعديل</button><button class="btn" data-bank="delete" data-id="'+esc(x.id)+'">حذف</button></div></article>').join(''):'<div class="empty">لا توجد أسئلة مطابقة.</div>';};
-    $('bankSearch').oninput=render;$('bankDomain').onchange=render;
+    bindSearch('bank','bankDomain',render);
     $('bankAdd').onclick=()=>editQuestion();
     $('bankExport').onclick=()=>download('midad-question-bank.json',{format:'midad-bank-v1',questions:bank()});
     $('bankImport').onclick=()=>fileInput(async data=>{
@@ -132,7 +161,6 @@
       if(b.dataset.bank==='edit')editQuestion(x);
       if(b.dataset.bank==='delete'&&confirm('حذف السؤال من البنك؟')){if(save(bankKey,bank().filter(y=>y.id!==x.id)))render()}
       if(b.dataset.bank==='insert'){frameRequest={type:'question',value:x};location.hash='exams';if(route==='exams')deliver(allFrames.get('exams'))}};
-    render();
   }
   function editQuestion(x={}){
     modal(x.id?'تعديل السؤال':'إضافة سؤال','<form id="questionForm"><div class="field"><label for="qText">نص السؤال</label><textarea id="qText" required minlength="8"></textarea></div><div class="field"><label for="qAnswer">الإجابة المقترحة</label><textarea id="qAnswer"></textarea></div><div class="field"><label for="qDomain">المجال</label><select id="qDomain"><option>فهم</option><option>لغة</option><option>إدماج</option><option>أخرى</option></select></div><div class="field"><label for="qSource">المصدر</label><input id="qSource"></div><div class="field"><label for="qEvidence">الشاهد</label><input id="qEvidence"></div><button class="action primary">حفظ السؤال</button></form>');
@@ -155,7 +183,15 @@
     $('settingsForm').onsubmit=e=>{e.preventDefault();if(save('almanara-v02-settings',{...s,teacher:$('teacher').value,school:$('school').value,font:$('font').value,subject:$('subject').value,directorate:$('directorate').value})){profile();toast('حُفظت الإعدادات')}};
     $('toggleSettings').onclick=()=>$('themeToggle').click();
     $('backup').onclick=async()=>{try{download('midad-backup.json',await S.backup(localStorage));toast('أُعدت النسخة الاحتياطية')}catch(e){toast(e.message)}};
-    $('restore').onclick=()=>fileInput(async data=>{await S.validate(data);if(confirm('استيراد البيانات المفقودة بعد التحقق من البصمة؟')){const r=await S.restore(data,localStorage);profile();toast('استُعيدت '+r.keys+' مفاتيح و'+r.books+' كتب')}});
+    $('restore').onclick=()=>fileInput(async data=>{
+      const r=await S.restore(data,localStorage,S.books,S.journal,plan=>{
+        if(!plan.keys&&!plan.books){toast('لا توجد بيانات جديدة للاستعادة');return false}
+        return confirm('ستُضاف مفاتيح تخزين: '+plan.keys+'، وفهارس كتب: '+plan.books+
+          '\nسيُتجاهل من النسخة مفاتيح: '+plan.skippedKeys+'، وفهارس: '+plan.skippedBooks+
+          '\nيُحتفظ بالمفاتيح الموجودة كاملة دون دمج السجلات داخلها. هل تتابع؟');
+      });
+      if(r){await refreshBooks();profile();toast('استُعيدت '+r.keys+' مفاتيح و'+r.books+' كتب')}
+    });
     $('recover').onclick=async()=>{try{toast(await S.recover(localStorage)?'استُعيدت الحالة السابقة':'لا توجد عملية معلقة')}catch(e){toast(e.message)}};
     $('offlinePrepare').onclick=async()=>{try{const reg=await navigator.serviceWorker.ready;const channel=new MessageChannel();channel.port1.onmessage=e=>toast(e.data.ok?'اكتملت تهيئة الملفات':'تعذر تهيئة بعض الملفات');reg.active.postMessage({type:'PRECACHE'},[channel.port2])}catch{toast('التخزين المؤقت غير متاح')}};
   }

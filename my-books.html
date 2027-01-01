@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<title>المنارة — مكتبتي المدرسية الشخصية V0.15</title>
+<title>مداد — المكتبة الرقمية</title>
 <style>
 :root{--navy:#102b46;--gold:#c49a53;--ink:#213f54;--line:#d7e2e9}
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:15px/1.9 Tahoma,Arial,sans-serif}
@@ -63,7 +63,7 @@ mark{background:#ffdf9d}
 </head>
 <body>
 <div class="shell">
-<aside><div><h1>المنارة</h1><small>خزانة الأستاذ المعرفية</small></div>
+<aside><div><h1>مداد</h1><small>خزانة الأستاذ المعرفية</small></div>
 <a class="active" href="my-books.html">▣ مكتبتي الشخصية</a>
 <a href="exam-lab-v023.html">▤ مهندس الاختبارات</a>
 <a href="schoolbooks-v022.html">▦ كتب القراءة القديمة</a>
@@ -71,8 +71,20 @@ mark{background:#ffdf9d}
 </aside>
 <main>
 <div class="top"><div><h1>مكتبتي المدرسية الشخصية</h1><p class="subtitle">استيراد كتاب مرة واحدة، ثم البحث داخل صفحاته كلما أعددت اختبارًا.</p></div><span class="version">V0.15 — تجربة محلية</span></div>
-<div class="intro">ملفاتك لا تُرفع إلى GitHub أو إلى خادم المنارة. يستخرج المتصفح النص القابل للتحديد ويحفظ <b>النص المفهرس</b> وبيانات الكتاب في قاعدة بيانات محلية على هذا الجهاز. لا تُحفظ نسخة PDF الأصلية، ويمكنك حذف الفهرس وقتما شئت. تُقرأ ملفات PDF النصية بمكتبة محلية متاحة دون اتصال بعد تهيئة الملفات.</div>
+<div class="intro">ملفاتك لا تُرفع إلى GitHub أو إلى خادم مداد. يستخرج المتصفح النص القابل للتحديد ويحفظ <b>النص المفهرس</b> وبيانات الكتاب في قاعدة بيانات محلية على هذا الجهاز. لا تُحفظ نسخة PDF الأصلية، ويمكنك حذف الفهرس وقتما شئت. تُقرأ ملفات PDF النصية بمكتبة محلية متاحة دون اتصال بعد تهيئة الملفات.</div>
 
+<section class="panel" id="catalogPanel">
+<h2>الكتب المفهرسة على هذا الجهاز</h2>
+<div id="bookCount" class="stats"></div>
+<div class="field">
+<label for="bookFilter">تصفية الكتب بالعنوان أو الناشر</label>
+<input id="bookFilter" type="search" autocomplete="off" placeholder="اكتب جزءًا من العنوان أو اسم الناشر">
+</div>
+<div id="bookMatches" role="status" aria-live="polite"></div>
+<div id="bookList" class="books"></div>
+<div class="buttons"><button class="btn gold" id="backup" type="button">تصدير فهرسي JSON</button><label class="btn" for="restoreFile">استيراد نسخة محفوظة</label><input id="restoreFile" type="file" accept=".json,application/json" style="display:none"></div>
+<div class="alert">الحفظ محلي مرتبط بمتصفحك والجهاز؛ قد يزول بمسح بيانات الموقع. احتفظ بنسخة احتياطية من الفهرس وملفات الكتب الأصلية على جهازك.</div>
+</section>
 <section class="panel" id="addPanel">
 <h2>01 — أضف كتابًا من حاسوبك</h2>
 <p class="small">اختر ملف PDF يحتوي على نص قابل للتحديد أو ملف TXT. إذا كان الكتاب صور صفحات ممسوحة ضوئيًا، فقد لا نجد نصًا للبحث؛ هذا الإصدار لا يحتوي OCR.</p>
@@ -114,19 +126,7 @@ mark{background:#ffdf9d}
 <div id="reviewStatus" class="status" role="status"></div>
 </section>
 
-<section class="panel">
-<h2>الكتب المفهرسة على هذا الجهاز</h2>
-<div id="bookCount" class="stats"></div>
-<div class="field">
-<label for="bookFilter">تصفية الكتب بالعنوان أو الناشر</label>
-<input id="bookFilter" type="search" autocomplete="off" placeholder="اكتب جزءًا من العنوان أو اسم الناشر">
-</div>
-<div id="bookMatches" role="status" aria-live="polite"></div>
-<div id="bookList" class="books"></div>
-<div class="buttons"><button class="btn gold" id="backup" type="button">تصدير فهرسي JSON</button><label class="btn" for="restoreFile">استيراد نسخة محفوظة</label><input id="restoreFile" type="file" accept=".json,application/json" style="display:none"></div>
-<div class="alert">الحفظ محلي مرتبط بمتصفحك والجهاز؛ قد يزول بمسح بيانات الموقع. احتفظ بنسخة احتياطية من الفهرس وملفات الكتب الأصلية على جهازك.</div>
-</section>
-<p class="footer">منارة اللغة العربية — من إعداد الأستاذ بن مزوز حمزة · مكتبة خاصة قيد الاختبار</p>
+<p class="footer">مداد — من إعداد الأستاذ بن مزوز حمزة · مكتبة خاصة قيد الاختبار</p>
 </main></div>
 <script src="book-search-core.js"></script>
 <script>
@@ -309,7 +309,7 @@ mark{background:#ffdf9d}
   $("reviewAuthor").value="";
   $("reviewText").value=candidate.text;
   $("review").hidden=false;
-  status("reviewStatus","راجع النص وحدّد عنوانه ومؤلفه الأصلي؛ لا تفترض المنارة أنه هو مؤلف الكتاب.");
+  status("reviewStatus","راجع النص وحدّد عنوانه ومؤلفه الأصلي؛ لا يفترض مداد أنه هو مؤلف الكتاب.");
   $("review").scrollIntoView({behavior:"smooth",block:"start"});
  }
  function send(){
@@ -330,7 +330,7 @@ mark{background:#ffdf9d}
  function exportBackup(){
   getAll().then(books=>{
    const blob=new Blob([JSON.stringify({schema:"manara-book-index-v1",exportedAt:new Date().toISOString(),books})],{type:"application/json"});
-   const url=URL.createObjectURL(blob),a=elem("a");a.href=url;a.download="مكتبتي-المنارة-فهرس.json";
+   const url=URL.createObjectURL(blob),a=elem("a");a.href=url;a.download="مكتبتي-مداد-فهرس.json";
    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
    status("importStatus","طُلب تصدير نسخة من الفهرس النصي؛ تأكد من وجودها في التنزيلات.")
   }).catch(e=>status("importStatus","تعذر التصدير: "+e.message,true))
@@ -340,7 +340,7 @@ mark{background:#ffdf9d}
   try{
    if(file.size>90*1024*1024)throw Error("ملف النسخة الاحتياطية كبير جدًا");
    const object=JSON.parse(await file.text());
-   if(object.schema!=="manara-book-index-v1"||!Array.isArray(object.books))throw Error("هذا ليس ملف فهرس منارة مدعومًا");
+   if(object.schema!=="manara-book-index-v1"||!Array.isArray(object.books))throw Error("هذا ليس ملف فهرس مداد مدعومًا");
    let count=0;
    for(const book of object.books){
     if(!book||typeof book.id!=="string"||typeof book.title!=="string"||!Array.isArray(book.pages))continue;

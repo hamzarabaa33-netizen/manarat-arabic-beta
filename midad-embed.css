@@ -73,3 +73,18 @@
   .midad-embedded #selectionArea[hidden] {display:none!important}
   .midad-embedded #bookMatches:not(:empty) {padding:8px 0;color:var(--md-text)}
 }
+@media screen {
+  .midad-embedded #catalogPanel {margin-top:0}
+  .midad-embedded #bookList {grid-template-columns:minmax(0,1fr);gap:0}
+  .midad-embedded #bookList .book {
+    display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:center;gap:12px;
+    border:0;border-bottom:1px solid var(--md-line);border-radius:0;
+    color:var(--md-text);background:var(--md-surface);overflow-wrap:anywhere
+  }
+  .midad-embedded #bookList .book>* {margin:0;min-width:0}
+  .midad-embedded #bookList .book p {color:var(--md-muted)}
+  .midad-embedded #selectionArea .selector-grid {gap:10px}
+}
+@media screen and (max-width:760px) {
+  .midad-embedded #bookList .book {grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0}
+}

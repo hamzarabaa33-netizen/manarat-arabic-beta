@@ -65,3 +65,22 @@ test('interrupted import can be recovered on next launch', async () => {
   assert.equal(s.getItem('manara_exam_docs_v024'),null);
   assert.deepEqual(await b.books.all(),[{id:'original'}]);
 });
+
+test('restore preview counts collisions, cancellation leaves both stores untouched',async()=>{
+  const target=new Store({'midad-existing':'local'});
+  const {books,log}=stores([{id:'a'}]);
+  const file=await S.backup(new Store({'midad-existing':'old','midad-new':'new'}),
+    stores([{id:'a'},{id:'b'},{id:'b'}]).books);
+  const result=await S.restore(file,target,books,log,plan=>{
+    assert.deepEqual(plan,{keys:1,books:1,skippedKeys:1,skippedBooks:2});
+    return false;
+  });
+  assert.equal(result,null);
+  assert.equal(target.length,1);
+  assert.equal(target.getItem('midad-existing'),'local');
+  assert.deepEqual(await books.all(),[{id:'a'}]);
+  assert.equal(await log.get(),null);
+  assert.deepEqual(await S.restore(file,target,books,log,()=>true),{keys:1,books:1});
+  assert.equal(target.getItem('midad-existing'),'local');
+  assert.deepEqual(await books.all(),[{id:'a'},{id:'b'}]);
+});

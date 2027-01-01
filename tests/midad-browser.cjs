@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');
 const {serve}=require('./local-server.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const out=path.resolve('docs/evidence/midad-03');
+const out=path.resolve(process.env.MIDAD_EVIDENCE_DIR || 'docs/evidence/midad-03');
 const results=[];
 async function main(){
   const {server,url}=await serve();
