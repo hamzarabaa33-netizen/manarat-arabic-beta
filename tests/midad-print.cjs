@@ -10,8 +10,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
     await memo.locator('[data-row="0"][data-col="1"]').fill(('يقرأ المتعلم النص ويحدد الفكرة الأساسية ويعلل اختياره بالشواهد. ').repeat(180));
     await page.waitForTimeout(800);
     async function exportFile(id){
-      const download=page.waitForEvent('download',{timeout:120000});await memo.locator('#'+id).click();
-      const file=await download;return fs.readFileSync(await file.path());
+      const [file]=await Promise.all([
+        page.waitForEvent('download',{timeout:120000}),memo.locator('#'+id).click()
+      ]);
+      return fs.readFileSync(await file.path());
     }
     const docx=await exportFile('exportWord');
     assert.equal(docx.subarray(0,2).toString(),'PK');

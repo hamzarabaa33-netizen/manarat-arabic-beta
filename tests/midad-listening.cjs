@@ -20,13 +20,16 @@ async function main(){
     await f.locator('#sourceText').fill(source);
     assert.equal(await f.locator('#listeningPlan').inputValue(),'general');
     assert.ok(await f.locator('#guidanceRef').isHidden());
+    await f.locator('#generateBtn').click();
+    assert.match(await f.locator('#memoTableBody').innerText(),/الاستماع الأول/);
+    assert.equal(await f.locator('#listeningBody').textContent(),source);
     await f.locator('#listeningPlan').selectOption('guided');
     await f.locator('#guidanceRef').fill('دليل تجريبي ص 12');
     await f.locator('#generateBtn').click();
     const table=f.locator('#memoTableBody');
     assert.equal(await table.locator('tr').count(),3);
     const txt=await table.innerText();
-    for(const t of ['قبل الاستماع','أثناء الاستماع','بعد الاستماع','مصدر تجريبي','س [تحليل]','دليل تجريبي ص 12','النمط الغالب','دعم ج','دعم د'])assert.ok(txt.includes(t),t);
+    for(const t of ['قبل الاستماع','أثناء الاستماع','بعد الاستماع','5 دقائق','40 دقيقة','15 دقيقة','مصدر تجريبي','س [تحليل]','دليل تجريبي ص 12','النمط الغالب','دعم ج','دعم د'])assert.ok(txt.includes(t),t);
     assert.doesNotMatch(txt,/تثبيت|القراءة الموجّهة/);
     await f.locator('#listeningText summary').click();
     assert.equal(await f.locator('#listeningBody').textContent(),source);

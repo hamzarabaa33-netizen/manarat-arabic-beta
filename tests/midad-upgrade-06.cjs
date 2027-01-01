@@ -59,7 +59,9 @@ async function main(){
       assert.ok(saved.exam.includes('فرض اختبار قديم'));
       assert.equal(saved.books.filter(x=>x.id==='synthetic-old').length,1);
     }
-    await upgrade(1,'2027-06');await upgrade(2,'2027-07');
+    const currentCache=fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const CACHE=PREFIX\+'([^']+)'/)?.[1];
+    if(!currentCache)throw Error('Current cache version not found');
+    await upgrade(1,'2027-06');await upgrade(2,currentCache);
     const checks=await page.evaluate(async()=>{
       const backup=await MidadStorage.backup(localStorage);
       backup.data.local['midad-synthetic-new']='new';
@@ -96,7 +98,7 @@ async function main(){
         });
     }
     await tab.close();
-    console.log('PASS 2027-05 → 2027-06 → 2027-07, stores, cancellation, deduplication, interrupted recovery, offline routes');
+    console.log('PASS 2027-05 → 2027-06 → '+currentCache+', stores, cancellation, deduplication, interrupted recovery, offline routes');
   }finally{await browser.close();server.close()}
 }
 main().catch(e=>{console.error(e);server.close();process.exitCode=1});

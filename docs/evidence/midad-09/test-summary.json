@@ -1,0 +1,25 @@
+{
+  "scope": "Local isolated MIDAD 09 acceptance",
+  "node": {"passed": 16, "failed": 0},
+  "upgrade": {
+    "status": "PASS",
+    "source": "Verified MIDAD-FINAL-06 delivery",
+    "cacheFrom": "2027-07",
+    "cacheTo": "2027-09",
+    "localStorage": "PASS",
+    "indexedDB": "PASS",
+    "restoreCancellation": "PASS",
+    "deduplication": "PASS",
+    "offline": "PASS"
+  },
+  "listening": {"status": "PASS", "stagesMinutes": [5, 40, 15], "reference": "optional", "saveReload": "PASS"},
+  "word": {"status": "PASS", "version": "16.0", "pages": 1, "tables": 1, "editable": true},
+  "pdf": {"status": "PASS", "pages": 1, "rasterWidth": 2480, "rasterHeight": 3508},
+  "a4": {"status": "PASS", "longPreviewPages": 7, "repeatedTransitions": 12},
+  "browser": {"status": "PASS", "widths": [360, 390, 412, 768, 1024, 1440], "themes": ["light", "dark"]},
+  "physicalPrint": "BLOCKED",
+  "ocr": "DEFERRED",
+  "liveAI": "DEFERRED",
+  "pedagogicalAcceptance": "DEFERRED",
+  "commercialRelease": "DEFERRED"
+}

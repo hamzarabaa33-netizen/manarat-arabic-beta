@@ -6,6 +6,7 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $InputDirectory).Path.TrimEnd('\')
 $output = [IO.Path]::GetFullPath($OutputZip)
 if (Test-Path -LiteralPath $output) { throw 'Output archive already exists.' }
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $stream = [IO.File]::Open($output, [IO.FileMode]::CreateNew)
 try {
