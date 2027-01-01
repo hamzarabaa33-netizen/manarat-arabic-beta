@@ -1,0 +1,21 @@
+{
+  "oldCaches": [
+    "midad-cache-[local-scope]-2027-04"
+  ],
+  "restore": {
+    "checksumRejected": true,
+    "localRestored": true,
+    "books": 1
+  },
+  "newCaches": [
+    "unrelated-app-test",
+    "midad-cache-[local-scope]-2027-05"
+  ],
+  "dataUnchanged": true,
+  "a4": {
+    "pages": 7,
+    "noClipping": true,
+    "lastParagraph": true
+  },
+  "offlineRestart": "PASS: 9 routes, localStorage and IndexedDB retained"
+}
