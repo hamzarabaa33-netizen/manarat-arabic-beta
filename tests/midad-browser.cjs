@@ -56,6 +56,10 @@ async function main(){
     results.push('PASS exam sample, save, restore, A4');
     await go('memo');const memo=frame('محرر المذكرات');
     await memo.locator('#generateBtn').click();await page.locator('#memoSave').click();
+    await memo.locator('#lessonStages > summary').click();
+    await memo.locator('#lessonStageCards textarea').first().fill('نشاط تجريبي يراجعه الأستاذ.');
+    assert.ok((await memo.locator('[data-row="0"][data-col="1"]').innerText()).includes('نشاط تجريبي'));
+    await memo.locator('#lessonStages > summary').click();
     assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('almanara-v02-saves')||'[]').length));
     const downloadPromise=page.waitForEvent('download');
     await memo.locator('#exportWord').click({force:true});
@@ -91,7 +95,7 @@ async function main(){
     await page.waitForFunction(()=>document.querySelector('iframe[title="المكتبة الرقمية"]')?.contentDocument?.querySelector('#importStatus')?.textContent.includes('تمت فهرسة «مرجع PDF تدريبي»'));
     assert.ok((await page.evaluate(()=>MidadStorage.books.all())).some(b=>b.title==='مرجع PDF تدريبي'));
     results.push('PASS local PDF.js indexing');
-    await page.route('https://worker.test/**',async r=>{
+    await page.route('http://127.0.0.1:9876/**',async r=>{
       const headers={'access-control-allow-origin':url,'access-control-allow-methods':'POST,OPTIONS',
         'access-control-allow-headers':'content-type,x-manara-token'};
       if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers});
@@ -101,7 +105,7 @@ async function main(){
     });
     await go('grade');const grade=frame('التصحيح الذكي');
     await grade.locator('#midadGradeSetup > summary').click();
-    await grade.locator('#endpoint').fill('https://worker.test');
+    await grade.locator('#endpoint').fill('http://127.0.0.1:9876');
     await grade.locator('#teacherToken').fill('synthetic-test-token');
     await grade.locator('#q1-prompt').fill('ما قيمة التعاون؟');
     await grade.locator('#q1-expected').fill('التعاون يساعد على إنجاز العمل.');
@@ -115,6 +119,11 @@ async function main(){
     await grade.locator('.review-check').check();
     await grade.getByRole('button',{name:'اعتماد تصحيح هذا التلميذ'}).click();
     assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('midad-correction-records-v1')||'[]').length));
+    await grade.getByRole('button',{name:'تصحيح يدوي'}).click();
+    await grade.locator('.review-check').check();
+    assert.equal(await grade.getByRole('button',{name:'اعتماد تصحيح هذا التلميذ'}).isDisabled(),true);
+    await grade.getByLabel('العلامة النهائية للسؤال 1').fill('2');
+    await grade.getByRole('button',{name:'اعتماد تصحيح هذا التلميذ'}).click();
     results.push('PASS mocked grading, mandatory teacher approval and archive');
     await go('settings');
     await page.locator('#teacher').fill('أستاذ الاختبار');await page.locator('#settingsForm button').click();

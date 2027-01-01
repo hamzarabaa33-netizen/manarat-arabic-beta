@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b46">
-  <meta name="description" content="المنارة — النسخة التجريبية لمحرر المذكرات البيداغوجية (الواجهة العامة فقط)">
-  <title>المنارة | مهندس المذكرات البيداغوجية</title>
+  <meta name="description" content="مداد — النسخة التجريبية لمحرر المذكرات البيداغوجية (الواجهة العامة فقط)">
+  <title>مداد | مهندس المذكرات البيداغوجية</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <style>
@@ -35,7 +35,7 @@
 /* V0.3: visible general idea, conclusions and levels inside the same learning cell */
 .memo-table .memo-line.general-idea{background:#eef4ef;border-right:3px solid #497761;color:#1d4d39;padding:5px 7px;font-weight:800;margin:4px 0}
 
-/* قالب الإخراج المدرسي: مستلهم من المذكرات الأصلية المرفوعة للأستاذ بن مزوز حمزة.
+/* قالب الإخراج المدرسي: مستلهم من المذكرات الأصلية المرفوعة للأستاذ الأستاذ.
    الهوية البصرية للواجهة تبقى كحلية وذهبية؛ الورقة نفسها بسيطة ومدرسية. */
 .paper{max-width:875px;min-width:800px;padding:17px 20px 18px;color:#121212;font-family:var(--doc-font);line-height:1.45;border-color:#9d9d9d}
 .document-nation{display:none}
@@ -60,7 +60,7 @@
 .memo-table .memo-line.subhead{color:#111;font-weight:700}
 .paper-footer{border-top:1px solid #aaa;margin-top:6px;font-size:9px;color:#555}
 @media print{.paper{width:21cm;min-width:0;max-width:none;padding:0;border:0;box-shadow:none}}
-/* منصة المنارة V0.6: أدوات إعادة البناء والمعاينة، دون المساس بخطوط الورقة المدرسية */
+/* منصة مداد V0.6: أدوات إعادة البناء والمعاينة، دون المساس بخطوط الورقة المدرسية */
 .smart-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .smart-card{margin:0;min-width:0}
 .smart-card h2{font-size:19px;margin:0 0 4px;color:#17354b}
@@ -118,7 +118,7 @@
 
 </style>
   <style>
-/* المنارة — طبقة التصميم V0.5 | هوية الاستوديو، مع إبقاء ورقة الأستاذ بسيطة */
+/* مداد — طبقة التصميم V0.5 | هوية الاستوديو، مع إبقاء ورقة الأستاذ بسيطة */
 :root{--navy:#102b46;--navy2:#173e58;--navy3:#266075;--gold:#b89256;--gold2:#e3c68e;--teal:#15787c;--ink:#172b41;--sub:#6a7d90;--line:#dce6ec;--bg:#f1f5f7;--shadow:0 16px 46px rgba(15,46,70,.062);font-family:"Noto Kufi Arabic","Tajawal","Segoe UI",Tahoma,Arial,sans-serif}
 body{background:#eff3f5;color:#172b41}
 body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradient(circle at 72% -10%,rgba(184,146,86,.095),transparent 34%),linear-gradient(135deg,#f3f6f7 0%,#eef3f6 80%);pointer-events:none}
@@ -179,11 +179,11 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
     <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
       <div class="sidebar-brand">
         <span class="lighthouse-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="#d7b570" stroke-width="1.4"/><path d="M20 40h13l-3-24h-7L20 40zm1-24h11l-6-6-5 6" fill="none" stroke="#e5c581" stroke-linejoin="round" stroke-width="2.2"/><path d="M11 20l9 3M41 20l-9 3M11 31l9-5M41 31l-9-5" stroke="#e5c581" stroke-width="1.8" stroke-linecap="round"/><path d="M18 42h17" stroke="#e5c581" stroke-width="2.3"/></svg></span>
-        <div class="brand-words"><strong>المنارة</strong><small>مهندس المذكرات الذكي</small></div>
+        <div class="brand-words"><strong>مداد</strong><small>مهندس المذكرات الذكي</small></div>
         <button class="icon-button sidebar-collapse" id="sidebarCollapse" aria-label="طي الشريط" title="طي الشريط">‹</button>
       </div>
       <div class="side-meta"><span class="status-pin"></span><span>إصدار V0.7 – مساحة المؤسس الخاصة</span></div>
-      <nav class="side-nav" aria-label="أقسام المنارة">
+      <nav class="side-nav" aria-label="أقسام مداد">
         <div class="side-heading">مساحة العمل</div>
         <a class="nav-root" href="schoolbooks-v022.html" style="text-decoration:none;background:#ffffff18" aria-label="الباحث التربوي في مصادر النصوص"><span class="nav-ico" aria-hidden="true">▣</span><span class="nav-copy">كتب القراءة القديمة — دون تحميل</span><span class="chevron" aria-hidden="true">↗</span></a>
         <a class="nav-root" href="sources-library-v02.html" style="text-decoration:none" aria-label="خزانة الكتب المدرسية التاريخية والعربية"><span class="nav-ico" aria-hidden="true">▣</span><span class="nav-copy">مكتبة الكتب المدرسية</span><span class="chevron" aria-hidden="true">↗</span></a>
@@ -225,7 +225,7 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
       </nav>
       <div class="side-bottom">
         <button type="button" id="pinSidebar" class="pin-button" aria-pressed="false"><span>♧</span><span class="nav-copy" id="pinText">تثبيت الشريط مفتوحًا</span></button>
-        <div class="side-credit">منارة اللغة العربية<br><span>الأستاذ بن مزوز حمزة</span></div>
+        <div class="side-credit">مداد<br><span>الأستاذ</span></div>
       </div>
     </aside>
     <button class="sidebar-tab" id="sidebarTab" title="إظهار القائمة" aria-label="إظهار القائمة">☰</button>
@@ -234,9 +234,9 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
     <div class="workspace">
       <header class="topbar">
         <div class="topbar-title">
-          <span class="topbar-logo" aria-label="شعار المنارة"><svg width="28" height="28" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="23" stroke="#C59B55" stroke-width="1.5"/><path d="M18 42h16M21 39l2-21h6l2 21M20 18h12l-6-8-6 8" stroke="#E7C685" stroke-width="2" stroke-linejoin="round"/><path d="M10 23l12 2M42 23l-12 2M12 34l9-5M40 34l-9-5" stroke="#E7C685" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="topbar-logo" aria-label="شعار مداد"><svg width="28" height="28" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="23" stroke="#C59B55" stroke-width="1.5"/><path d="M18 42h16M21 39l2-21h6l2 21M20 18h12l-6-8-6 8" stroke="#E7C685" stroke-width="2" stroke-linejoin="round"/><path d="M10 23l12 2M42 23l-12 2M12 34l9-5M40 34l-9-5" stroke="#E7C685" stroke-width="2" stroke-linecap="round"/></svg></span>
           <button class="mobile-menu" id="mobileMenu" title="القائمة">☰</button>
-          <span class="crumb">المنارة</span><span class="crumb-divider">/</span><strong id="topbarView">إعداد مذكرة جديدة</strong>
+          <span class="crumb">مداد</span><span class="crumb-divider">/</span><strong id="topbarView">إعداد مذكرة جديدة</strong>
           <span class="phase-label"><span class="phase-dot"></span> تطوير V0.7</span>
         </div>
         <div class="topbar-actions"><a class="head-btn prominent" href="exam-lab-v023.html" style="text-decoration:none" aria-label="مختبر الفروض والاختبارات">▤ <span>الفروض والاختبارات</span></a><span class="save-state" id="saveState">● الحفظ المحلي مفعّل</span><button class="head-btn" id="toggleEditorBtn" title="تمكين/إيقاف تحرير الخلايا">✎ <span>تحرير</span></button><button class="head-btn prominent" id="topSaveBtn">▣ <span>حفظ نسخة</span></button></div>
@@ -245,7 +245,7 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
       <main class="main-body">
         <section class="page-view" id="viewEditor">
           <div class="hero">
-            <div class="hero-inner"><div class="hero-kicker"><span></span> استوديو المنارة · إعداد المذكرات البيداغوجية</div><h1>من الدرس إلى مذكرة جاهزة<br><em>بثلاثة اختيارات فقط.</em></h1><p>المرجعيات تضبط المحتوى، وأنت تراجع وتحرّر وتطبع. النماذج المرجعية متاحة محليًا؛ وإعادة البناء الذكية تُفعّل عند اتصال الخادم الآمن.</p></div>
+            <div class="hero-inner"><div class="hero-kicker"><span></span> استوديو مداد · إعداد المذكرات البيداغوجية</div><h1>من الدرس إلى مذكرة جاهزة<br><em>بثلاثة اختيارات فقط.</em></h1><p>المرجعيات تضبط المحتوى، وأنت تراجع وتحرّر وتطبع. النماذج المرجعية متاحة محليًا؛ وإعادة البناء الذكية تُفعّل عند اتصال الخادم الآمن.</p></div>
             <div class="hero-shape" aria-hidden="true"><div class="gold-ring"></div><div class="hero-page"><div></div><div></div><div></div><div></div></div></div>
           </div>
 
@@ -271,13 +271,18 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
               <div class="toolbar-cluster"><button type="button" id="boldBtn" title="خط عريض (في الخلية الحالية)"><b>ع</b></button><button type="button" id="addParagraphBtn" title="إضافة عنوان داخل الخلية">+ عنوان</button><label class="toolbar-label">الخط <select id="fontSelect"><option value="Simplified Arabic">Simplified Arabic</option><option value="Arial">Arial</option><option value="Tahoma">Tahoma</option></select></label><label class="toolbar-label">الحجم <select id="fontSizeSelect"><option value="12">12</option><option value="13" selected>13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></label></div>
               <div class="toolbar-cluster"><button type="button" id="undoBtn" title="التراجع عن آخر تعديل">↶</button><button type="button" id="resetBtn" title="استعادة النموذج">↻ إعادة النموذج</button><button type="button" id="previewBtn" title="تبديل وضع التحرير/المعاينة">◉ معاينة</button><button type="button" id="focusBtn" class="focus-tool" aria-pressed="false" title="توسيع مساحة المذكرة وإخفاء الخطوات العلوية">⛶ <span>وضع التركيز</span></button></div>
             </div>
+            <details id="lessonStages" class="lesson-stages">
+              <summary>تحرير مراحل الدرس في بطاقات</summary>
+              <p>تُحدّث البطاقات خلايا أنشطة التعليم والتعلم في الجدول مباشرة.</p>
+              <div id="lessonStageCards"></div>
+            </details>
             <div class="document-shell"><div class="paper reference-template" id="paper">
-              <div class="document-top"><div class="document-nation">الجمهورية الجزائرية الديمقراطية الشعبية<br><span>وزارة التربية الوطنية</span></div><div class="document-right"><span id="docSchool" contenteditable="true" spellcheck="false">المؤسسة: ....................................</span><span id="docTeacher" contenteditable="true" spellcheck="false">الأستاذ: بن مزوز حمزة</span></div></div>
+              <div class="document-top"><div class="document-nation">الجمهورية الجزائرية الديمقراطية الشعبية<br><span>وزارة التربية الوطنية</span></div><div class="document-right"><span id="docSchool" contenteditable="true" spellcheck="false">المؤسسة: ....................................</span><span id="docTeacher" contenteditable="true" spellcheck="false">الأستاذ: الأستاذ</span></div></div>
               <div class="document-masthead"><span class="mini-line"></span><h2 id="docTitle" contenteditable="true" spellcheck="false">مذكرة فهم المكتوب: في مواجهة الكوارث</h2><span class="mini-line"></span></div>
               <div class="doc-meta"><span id="metaLevel">الرابعة متوسط</span><span id="metaSegment">المقطع الثالث: التضامن الإنساني</span><span id="metaDomain">الميدان: فهم المكتوب</span><span>المدة: 60 دقيقة</span></div>
               <div class="doc-outcome" id="docOutcome" contenteditable="true">الكفاءة المستهدفة: يقرأ النص قراءة واعية، ويستدل على مضمونه، ويحلّل بنيته التفسيرية، ويستثمر مكتسباته النصية والبلاغية في إنتاج دالّ.</div>
               <div class="doc-table-scroll"><table id="memoTable" class="memo-table" dir="rtl"><colgroup><col style="width:9%"><col style="width:71%"><col style="width:9%"><col style="width:11%"></colgroup><thead><tr><th>الوضعيات</th><th>سيرورة أنشطة التعليم والتعلم (الأستاذ والمتعلم)</th><th>الاستراتيجيات</th><th>التقويم</th></tr></thead><tbody id="memoTableBody"></tbody></table></div>
-              <div class="paper-footer"><span>من إعداد الأستاذ: بن مزوز حمزة</span><span>المنارة – نموذج مختصر قابل للتعديل</span></div>
+              <div class="paper-footer"><span>من إعداد الأستاذ: الأستاذ</span><span>مداد – نموذج مختصر قابل للتعديل</span></div>
             </div></div>
             <div class="editor-bottom"><span>الحفظ تلقائي على هذا المتصفح — لا تُرسل معلوماتك إلى خادم</span><span id="wordCount">—</span></div>
           </section>
@@ -291,7 +296,7 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
               <div class="smart-step"><span>01</span><div><h2>المذكرة الأصلية</h2><p>Word / PDF نصي / TXT أو صورة واضحة؛ أو الصق النص مباشرة.</p></div></div>
               <label for="originalMemoFile" class="smart-label">ملف المذكرة القديمة</label>
               <input type="file" id="originalMemoFile" accept=".docx,.pdf,.txt,.md,.png,.jpg,.jpeg,.webp">
-              <div class="smart-inline"><label><input type="checkbox" id="consentUpload"> أوافق على إرسال الملف إلى خادم المنارة لاستخراج النص، عند الضغط على «قراءة الملف».</label></div>
+              <div class="smart-inline"><label><input type="checkbox" id="consentUpload"> أوافق على إرسال الملف إلى خادم مداد لاستخراج النص، عند الضغط على «قراءة الملف».</label></div>
               <button type="button" id="extractSourceBtn" class="soft-action">قراءة الملف المختار</button>
               <label class="smart-label" for="originalMemoText">المعرفة والأنشطة في المذكرة الأصلية</label>
               <textarea id="originalMemoText" rows="8" placeholder="الصق نص المذكرة التقليدية أو اقرأ ملف Word/PDF هنا..."></textarea>
@@ -306,7 +311,7 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
             <div class="settings-card smart-card" id="rebuildMemoArea">
               <div class="smart-step"><span>03</span><div><h2>المحرك الذكي والتدقيق</h2><p>إعداد مسودة، نقدها، إصلاحها، ثم فحصها بقواعد واضحة.</p></div></div>
               <div class="engine-status" id="engineStatus">لم يتم اختبار الاتصال بالخادم بعد.</div>
-              <details class="engine-settings"><summary>إعداد اتصال المحرك (مرة واحدة)</summary><div class="field"><label for="apiServerUrl">رابط الخادم الآمن</label><input id="apiServerUrl" placeholder="https://your-server.example — اتركه فارغًا عند التشغيل المحلي"></div><div class="field"><label for="apiAccessToken">رمز وصول المحرك (إن فُعّل على الخادم)</label><input id="apiAccessToken" type="password" autocomplete="off" placeholder="لا يُحفظ رمز الوصول داخل ملفات المشروع"></div><p class="smart-hint">لا تدخل مفتاح OpenAI هنا؛ يوضع فقط في متغيرات البيئة على الخادم.</p><button type="button" id="checkEngineBtn" class="soft-action">فحص الاتصال</button></details>
+              <details class="engine-settings"><summary>إعداد اتصال المحرك (مرة واحدة)</summary><div class="field"><label for="apiServerUrl">رابط الخادم الآمن</label><input id="apiServerUrl" placeholder="http://127.0.0.1:8000 — اتركه فارغًا عند التشغيل المحلي"></div><div class="field"><label for="apiAccessToken">رمز وصول المحرك (إن فُعّل على الخادم)</label><input id="apiAccessToken" type="password" autocomplete="off" placeholder="لا يُحفظ رمز الوصول داخل ملفات المشروع"></div><p class="smart-hint">لا تدخل مفتاح OpenAI هنا؛ يوضع فقط في متغيرات البيئة على الخادم.</p><button type="button" id="checkEngineBtn" class="soft-action">فحص الاتصال</button></details>
               <div class="smart-inline"><label><input type="checkbox" id="consentAI"> أوافق على إرسال نصي المذكرة والسند إلى خدمة الذكاء الاصطناعي المتصلة بالخادم لإعادة بنائهما.</label></div>
               <div class="smart-action-row"><button type="button" id="rebuildSmartBtn" class="primary-button">✧ إعادة البناء والتدقيق</button><button type="button" id="auditCurrentBtn" class="soft-action">فحص المذكرة المفتوحة</button></div>
               <div id="smartProgress" class="smart-progress" role="status" aria-live="polite">اختر مذكرة وسندًا للبدء.</div>
@@ -323,10 +328,10 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
         </section>
 
         <section class="page-view hidden" id="viewSaved"><div class="simple-heading"><span class="eyebrow">مذكراتي</span><h1>المذكرات المحفوظة</h1><p>نسخ محفوظة داخل هذا المتصفح فقط. احفظ نسخة Word خارج المتصفح للاحتفاظ الدائم بها.</p></div><div id="savedItems" class="saved-grid"></div></section>
-        <section class="page-view hidden" id="viewTemplates"><div class="simple-heading"><span class="eyebrow">قوالب الطباعة</span><h1>القالب المدرسي المرجعي — من مذكرات بن مزوز حمزة</h1><p>أربعة نماذج تربوية مختلفة مستمدة من مذكرات الأستاذ: فهم المكتوب، والقواعد، وفهم المنطوق، والإدماج. يحافظ القالب على ثلاثة صفوف تعليمية، وتتغيّر مراحل الأنشطة وفق طبيعة الميدان.</p></div><div class="settings-card"><div class="template-preview"><div>الوضعيات</div><div class="wide">سيرورة الأنشطة</div><div>الاستراتيجيات</div><div>التقويم</div></div><p>لا يُفرض منطق الفهم القرائي على القواعد أو الإدماج؛ يختار النظام قالب الميدان من نماذج الاختبار المتاحة، وتبقى جميع خلايا المذكرة قابلة للتحرير.</p><button class="primary-button" type="button" id="returnEditor">فتح المحرر ←</button></div></section>
+        <section class="page-view hidden" id="viewTemplates"><div class="simple-heading"><span class="eyebrow">قوالب الطباعة</span><h1>القالب المدرسي المرجعي — من مذكرات الأستاذ</h1><p>أربعة نماذج تربوية مختلفة مستمدة من مذكرات الأستاذ: فهم المكتوب، والقواعد، وفهم المنطوق، والإدماج. يحافظ القالب على ثلاثة صفوف تعليمية، وتتغيّر مراحل الأنشطة وفق طبيعة الميدان.</p></div><div class="settings-card"><div class="template-preview"><div>الوضعيات</div><div class="wide">سيرورة الأنشطة</div><div>الاستراتيجيات</div><div>التقويم</div></div><p>لا يُفرض منطق الفهم القرائي على القواعد أو الإدماج؛ يختار النظام قالب الميدان من نماذج الاختبار المتاحة، وتبقى جميع خلايا المذكرة قابلة للتحرير.</p><button class="primary-button" type="button" id="returnEditor">فتح المحرر ←</button></div></section>
         <section class="page-view hidden" id="viewReferences"><div class="simple-heading"><span class="eyebrow">المرجعيات التربوية</span><h1>مكتبة الوثائق والتوزيعات</h1><p>مكان الربط الموثّق بالمناهج والوثائق المرافقة والمخططات السنوية ودليل الأستاذ.</p></div><div class="info-panel"><strong id="referenceDistributions">ما المتوفر الآن؟</strong><p>خمسة نماذج اختبار: «في مواجهة الكوارث» وأربعة أمثلة مختصرة مستمدة من مذكرات الأستاذ؛ لا مكتبة وزارية كاملة. اختيار المستويات الأخرى لا يعني أن محتواها تم التحقق منه أو إدراجه.</p><strong id="referenceSources">ما الذي يتطلبه الإصدار القادم؟</strong><p>تحميل النصوص الأصلية للمراجع، استخراج التوزيعات حسب المستوى والمادة والسنة، وإسناد مصدر واضح لكل مورد قبل استعماله تلقائيًا في التوليد.</p><div class="settings-card smart-card" id="personalCatalogPanel" style="margin-top:16px"><h2>توزيعي الفعلي – خاص بالأستاذ</h2><p>استورد قائمة محتوياتك بصيغة JSON حتى تظهر تلقائيًا في اختيارات المستوى ثم المقطع ثم المحتوى. تُحفظ محليًا ولا توصف بأنها توزيع وزاري.</p><label class="smart-label" for="catalogFile">ملف توزيع خاص JSON</label><input type="file" id="catalogFile" accept=".json,application/json"><div class="smart-action-row"><button id="importCatalogBtn" type="button" class="soft-action">استيراد القائمة</button><button id="downloadCatalogExampleBtn" type="button" class="soft-action">تحميل نموذج ملف التوزيع</button></div><div id="catalogList" class="smart-hint">لم يتم إدراج توزيع خاص بعد.</div></div><section class="settings-card smart-card founder-card" id="founderLibraryPanel" aria-labelledby="founderLibraryTitle">
    <div class="smart-step"><span>★</span><div><h2 id="founderLibraryTitle">مكتبتي الخاصة — نسخة المؤسس</h2><p>مقتطفات مرجعية وتفضيلات شخصية، محفوظة في قاعدة بيانات الخادم المحلي فقط، لا في GitHub Pages.</p></div></div>
-   <div class="founder-status" id="founderStatus" role="status" aria-live="polite">افتح محرك المنارة المحلي للاستفادة من المكتبة الخاصة.</div>
+   <div class="founder-status" id="founderStatus" role="status" aria-live="polite">افتح محرك مداد المحلي للاستفادة من المكتبة الخاصة.</div>
    <div class="founder-panel-grid">
      <div class="founder-field"><label for="founderRefTitle">عنوان المذكرة أو المرجع</label><input id="founderRefTitle" maxlength="160" placeholder="مثل: مذكرة فهم المكتوب – قضايا اجتماعية"></div>
      <div class="founder-field"><label for="founderRefType">نوع المرجع</label><select id="founderRefType"><option value="memo">مذكرة للاستفادة المعرفية</option><option value="support">سند نصي أصلي</option><option value="distribution">توزيع الأستاذ الخاص</option><option value="curriculum">وثيقة تربوية تحتاج توثيقًا</option><option value="note">ملاحظات تربوية</option></select></div>
@@ -340,14 +345,15 @@ body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradi
    <div id="founderReferencesList" class="founder-references-list" aria-live="polite"></div>
 </section>
 </div></section>
-        <section class="page-view hidden" id="viewSettings"><div class="simple-heading"><span class="eyebrow">إعدادات الأستاذ</span><h1>بياناتك وتفضيلاتك</h1><p>تُحفظ محليًا دون حساب. ويمكن مزامنتها يدويًا إلى قاعدة بيانات محركك الشخصي عند تشغيله.</p></div><div class="settings-card"><div class="field"><label for="teacherSetting">اسم الأستاذ</label><input id="teacherSetting" value="بن مزوز حمزة"></div><div class="field"><label for="schoolSetting">اسم المؤسسة</label><input id="schoolSetting" placeholder="اكتب اسم المؤسسة"></div><div class="field"><label for="defaultFontSetting">الخط الافتراضي</label><select id="defaultFontSetting"><option value="Simplified Arabic">Simplified Arabic</option><option value="Arial">Arial</option><option value="Tahoma">Tahoma</option></select></div><button id="settingsSave" class="primary-button" type="button">حفظ الإعدادات على هذا الجهاز ←</button><div class="smart-action-row"><button type="button" id="founderSavePreferences" class="soft-action">حفظ الإعدادات في مساحتي الخاصة</button><button type="button" id="founderLoadPreferences" class="soft-action">استرجاع إعداداتي من الخادم</button></div><div class="data-alert">تنبيه: بيانات المذكرات تحفظ محليًا في متصفحك. حذف بيانات المتصفح قد يؤدي إلى فقدانها؛ صدّر نسخة Word للاحتفاظ بها.</div></div></section>
+        <section class="page-view hidden" id="viewSettings"><div class="simple-heading"><span class="eyebrow">إعدادات الأستاذ</span><h1>بياناتك وتفضيلاتك</h1><p>تُحفظ محليًا دون حساب. ويمكن مزامنتها يدويًا إلى قاعدة بيانات محركك الشخصي عند تشغيله.</p></div><div class="settings-card"><div class="field"><label for="teacherSetting">اسم الأستاذ</label><input id="teacherSetting" value="الأستاذ"></div><div class="field"><label for="schoolSetting">اسم المؤسسة</label><input id="schoolSetting" placeholder="اكتب اسم المؤسسة"></div><div class="field"><label for="defaultFontSetting">الخط الافتراضي</label><select id="defaultFontSetting"><option value="Simplified Arabic">Simplified Arabic</option><option value="Arial">Arial</option><option value="Tahoma">Tahoma</option></select></div><button id="settingsSave" class="primary-button" type="button">حفظ الإعدادات على هذا الجهاز ←</button><div class="smart-action-row"><button type="button" id="founderSavePreferences" class="soft-action">حفظ الإعدادات في مساحتي الخاصة</button><button type="button" id="founderLoadPreferences" class="soft-action">استرجاع إعداداتي من الخادم</button></div><div class="data-alert">تنبيه: بيانات المذكرات تحفظ محليًا في متصفحك. حذف بيانات المتصفح قد يؤدي إلى فقدانها؛ صدّر نسخة Word للاحتفاظ بها.</div></div></section>
       </main>
-      <footer class="workspace-footer">المنارة · استوديو الأستاذ الشخصي (V0.7) — <span>التحرير والتنسيق بقرار الأستاذ</span><span>© 2026</span></footer>
+      <footer class="workspace-footer">مداد · استوديو الأستاذ الشخصي (V0.7) — <span>التحرير والتنسيق بقرار الأستاذ</span><span>© 2026</span></footer>
     </div>
   </div>
   <div class="toast-stack" id="toasts" role="status" aria-live="polite"></div>
   <div class="modal-layer hidden" id="modalLayer"><div class="modal"><div class="modal-icon">!</div><h3 id="modalTitle">تأكيد الإجراء</h3><p id="modalMessage">هل تريد المتابعة؟</p><div class="modal-actions"><button type="button" id="modalCancel">تراجع</button><button type="button" id="modalConfirm">تأكيد</button></div></div></div>
-  <script>
+  <script src="midad-local-policy.js"></script>
+<script>
 "use strict";
 // نماذج اختبار مختصرة مشتقة من الملفات الأصلية التي قدمها الأستاذ؛ ليست قاعدة توزيع رسمي.
 window.ALMANARA_REFERENCES = {
@@ -834,9 +840,9 @@ window.ALMANARA_SAMPLE = {
  function zipBytes(files){let chunks=[],central=[],offset=0;for(const f of files){let name=utf(f.name),data=f.data instanceof Uint8Array?f.data:new Uint8Array(f.data),checksum=crc(data);let head=new Uint8Array(30+name.length),v=new DataView(head.buffer);u32(v,0x04034b50,0);u16(v,20,4);u16(v,0x800,6);u16(v,0,8);u16(v,0,10);u16(v,0,12);u32(v,checksum,14);u32(v,data.length,18);u32(v,data.length,22);u16(v,name.length,26);u16(v,0,28);head.set(name,30);chunks.push(head,data);
  let cent=new Uint8Array(46+name.length),vc=new DataView(cent.buffer);u32(vc,0x02014b50,0);u16(vc,20,4);u16(vc,20,6);u16(vc,0x800,8);u16(vc,0,10);u16(vc,0,12);u16(vc,0,14);u32(vc,checksum,16);u32(vc,data.length,20);u32(vc,data.length,24);u16(vc,name.length,28);u16(vc,0,30);u16(vc,0,32);u16(vc,0,34);u16(vc,0,36);u32(vc,0,38);u32(vc,offset,42);cent.set(name,46);central.push(cent);offset+=head.length+data.length}
  let dirSize=central.reduce((n,a)=>n+a.length,0),end=new Uint8Array(22),ve=new DataView(end.buffer);u32(ve,0x06054b50,0);u16(ve,0,4);u16(ve,0,6);u16(ve,files.length,8);u16(ve,files.length,10);u32(ve,dirSize,12);u32(ve,offset,16);u16(ve,0,20);return new Blob([...chunks,...central,end],{type:mimeZip});}
- function basename(state){return ('المنارة - '+(state.title||'مذكرة').replace(/^مذكرة بيداغوجية:\s*/,'')).replace(/[\\/:*?"<>|]/g,'-').slice(0,75)}
+ function basename(state){return ('مداد - '+(state.title||'مذكرة').replace(/^مذكرة بيداغوجية:\s*/,'')).replace(/[\\/:*?"<>|]/g,'-').slice(0,75)}
  function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000)}
- function docx(state){try{let files=[{name:'[Content_Types].xml',data:utf(`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`)},{name:'_rels/.rels',data:utf(`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`)},{name:'word/document.xml',data:utf(buildWordXml(state))},{name:'word/styles.xml',data:utf(`<?xml version="1.0" encoding="UTF-8"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${xml(state.font||'Arial')}" w:hAnsi="${xml(state.font||'Arial')}" w:cs="${xml(state.font||'Arial')}"/><w:sz w:val="22"/><w:rtl/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`)},{name:'docProps/core.xml',data:utf(`<?xml version="1.0" encoding="UTF-8"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xml(state.title)}</dc:title><dc:creator>${xml(state.teacher)}</dc:creator><dc:description>المنارة - مذكرة تربوية قابلة للتحرير</dc:description></cp:coreProperties>`) }];let blob=zipBytes(files);download(new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),basename(state)+'.docx');toast('تم إنشاء ملف Word قابل للتحرير في الجداول والنصوص')}catch(e){console.error(e);toast('تعذر إنشاء Word: '+e.message,'error')}}
+ function docx(state){try{let files=[{name:'[Content_Types].xml',data:utf(`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`)},{name:'_rels/.rels',data:utf(`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`)},{name:'word/document.xml',data:utf(buildWordXml(state))},{name:'word/styles.xml',data:utf(`<?xml version="1.0" encoding="UTF-8"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${xml(state.font||'Arial')}" w:hAnsi="${xml(state.font||'Arial')}" w:cs="${xml(state.font||'Arial')}"/><w:sz w:val="22"/><w:rtl/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`)},{name:'docProps/core.xml',data:utf(`<?xml version="1.0" encoding="UTF-8"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xml(state.title)}</dc:title><dc:creator>${xml(state.teacher)}</dc:creator><dc:description>مداد - مذكرة تربوية قابلة للتحرير</dc:description></cp:coreProperties>`) }];let blob=zipBytes(files);download(new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),basename(state)+'.docx');toast('تم إنشاء ملف Word قابل للتحرير في الجداول والنصوص')}catch(e){console.error(e);toast('تعذر إنشاء Word: '+e.message,'error')}}
  const CW=1240,CH=1754,LEFT=38,RIGHT=1202,LINE=29,HEAD_Y=223,HEAD_H=47,BOTTOM=1668;const widths=[105,826,104,129];
  function fontSpec(style,fontBase,baseSize=13){let base=Math.round(baseSize*1.54);return `${style==='heading'||style==='question'||style==='conclusion'?'bold ':''}${style==='heading'?base+3:style==='question'?base+1:base}px "${fontBase||'Tahoma'}", Tahoma,Arial,sans-serif`}
  function textColor(style){return style==='heading'?'#101010':style==='conclusion'?'#121212':style==='answer'?'#262626':'#1b1b1b'}
@@ -848,11 +854,28 @@ window.ALMANARA_SAMPLE = {
  let x=RIGHT;g.fillStyle='#f0f0f0';g.fillRect(LEFT,HEAD_Y,RIGHT-LEFT,HEAD_H);const heads=['الوضعيات','سيرورة أنشطة التعليم والتعلم (الأستاذ والمتعلم)','الاستراتيجيات','التقويم'];g.fillStyle='#20303a';g.font='bold 21px Tahoma';heads.forEach((h,i)=>{let center=x-widths[i]/2;g.textAlign='center';g.fillText(h,center,HEAD_Y+31);x-=widths[i];g.strokeStyle='#8ca6b6';g.lineWidth=1;g.beginPath();g.moveTo(x,HEAD_Y);g.lineTo(x,HEAD_Y+HEAD_H);g.stroke()});}
  function footer(g,state,p,total){g.strokeStyle='#bacbd6';g.lineWidth=1;g.beginPath();g.moveTo(LEFT,CH-58);g.lineTo(RIGHT,CH-58);g.stroke();g.font='17px Tahoma';g.fillStyle='#667d8d';g.textAlign='right';g.fillText(`من إعداد الأستاذ: ${state.teacher||''}`,RIGHT,CH-23);g.textAlign='left';g.fillText(`${p} من ${total}`,LEFT,CH-23)}
  function drawRow(g,cellSlices,y,height,ri,continuation,font,size){let x=RIGHT;for(let ci=0;ci<4;ci++){let w=widths[ci],L=x-w;g.fillStyle='#ffffff';g.fillRect(L,y,w,height);g.strokeStyle='#859ba8';g.lineWidth=1.3;g.strokeRect(L,y,w,height);let lines=cellSlices[ci];g.textAlign='right';let cy=y+28;for(let li=0;li<lines.length;li++){let item=lines[li];if(item.style==='empty'){cy+=LINE;continue}if(item.style==='heading'){g.fillStyle='#e5dfec';g.fillRect(L+4,cy-19,w-8,28)}else if(item.style==='conclusion'){g.fillStyle='#f9e5d7';g.fillRect(L+4,cy-19,w-8,28)}g.fillStyle=textColor(item.style);g.font=fontSpec(item.style,font,size);if(ci===0){g.textAlign='center';g.fillText(item.text,L+w/2,cy)}else{g.textAlign='right';g.fillText(item.text,x-12,cy)}cy+=LINE}x=L}}
- function createCanvases(state){const scratch=document.createElement('canvas');scratch.width=1;scratch.height=1;let sg=scratch.getContext('2d');let rows=state.rows.map((r,ri)=>r.map((c,ci)=>layoutCell(sg,getBlocks(state,ri,ci),widths[ci],state.font||'Tahoma',state.fontSize||13)));
- let pages=[],pg=null,g=null,y=0;
- function newPage(){pg=document.createElement('canvas');pg.width=CW;pg.height=CH;g=ctxBase(pg);header(g,state,pages.length);pages.push(pg);y=HEAD_Y+HEAD_H}
- newPage();for(let ri=0;ri<rows.length;ri++){let offsets=[0,0,0,0],max=Math.max(...rows[ri].map(x=>x.length)),first=true;while(Math.max(...offsets.map((o,i)=>rows[ri][i].length-o))>0||first){let free=Math.floor((BOTTOM-y-18)/LINE);if(free<2){newPage();free=Math.floor((BOTTOM-y-18)/LINE)}let need=Math.max(...offsets.map((o,i)=>rows[ri][i].length-o));let n=Math.max(1,Math.min(free,need));let slices=rows[ri].map((all,i)=>all.slice(offsets[i],offsets[i]+n));let h=Math.max(55,n*LINE+17);drawRow(g,slices,y,h,ri,!first,state.font||'Tahoma',state.fontSize||13);y+=h;for(let ci=0;ci<4;ci++)offsets[ci]+=n;first=false;if(Math.max(...offsets.map((o,i)=>rows[ri][i].length-o))>0)newPage()}}
- pages.forEach((p,i)=>footer(p.getContext('2d'),state,i+1,pages.length));return pages;}
+ function createCanvases(state,scale=1,consume){
+ const scratch=document.createElement('canvas');scratch.width=1;scratch.height=1;const sg=scratch.getContext('2d');
+ const rows=state.rows.map((r,ri)=>r.map((c,ci)=>layoutCell(sg,getBlocks(state,ri,ci),widths[ci],state.font||'Tahoma',state.fontSize||13)));
+ const plans=[[]];let y=HEAD_Y+HEAD_H;
+ for(let ri=0;ri<rows.length;ri++){
+  let offsets=[0,0,0,0],first=true;
+  while(Math.max(...offsets.map((o,i)=>rows[ri][i].length-o))>0||first){
+   let free=Math.floor((BOTTOM-y-18)/LINE);if(free<2){plans.push([]);y=HEAD_Y+HEAD_H;free=Math.floor((BOTTOM-y-18)/LINE)}
+   const need=Math.max(...offsets.map((o,i)=>rows[ri][i].length-o)),n=Math.max(1,Math.min(free,need));
+   const slices=rows[ri].map((all,i)=>all.slice(offsets[i],offsets[i]+n)),h=Math.max(55,n*LINE+17);
+   plans[plans.length-1].push({slices,y,h,ri,continuation:!first});y+=h;offsets=offsets.map(o=>o+n);first=false;
+   if(Math.max(...offsets.map((o,i)=>rows[ri][i].length-o))>0){plans.push([]);y=HEAD_Y+HEAD_H}
+  }
+ }
+ const pages=[];
+ plans.forEach((plan,index)=>{
+  const canvas=document.createElement('canvas');canvas.width=CW*scale;canvas.height=CH*scale;
+  const g=ctxBase(canvas);g.scale(scale,scale);g.fillStyle='#fff';g.fillRect(0,0,CW,CH);header(g,state,index);
+  for(const p of plan)drawRow(g,p.slices,p.y,p.h,p.ri,p.continuation,state.font||'Tahoma',state.fontSize||13);
+  footer(g,state,index+1,plans.length);if(consume){consume(canvas);canvas.width=canvas.height=0}else pages.push(canvas);
+ });return pages;
+ }
  function canvasBlob(canvas,type='image/png',quality){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('تعذر إنشاء الصورة')),type,quality))}
  async function png(state){try{toast('يجري تجهيز صفحات الصورة محليًا على جهازك');let canvases=createCanvases(state),files=[];for(let i=0;i<canvases.length;i++)files.push({name:`${basename(state)} - الصفحة ${String(i+1).padStart(2,'0')}.png`,data:new Uint8Array(await (await canvasBlob(canvases[i])).arrayBuffer())});let blob=zipBytes(files);download(blob,basename(state)+' - صور PNG.zip');toast(`تم تجهيز ${files.length} صفحة PNG داخل ملف ZIP`)}catch(e){console.error(e);toast('تعذر تصدير الصور: '+e.message,'error')}}
  function concatBytes(parts){let len=parts.reduce((n,b)=>n+b.length,0),a=new Uint8Array(len),pos=0;for(const b of parts){a.set(b,pos);pos+=b.length}return a}
@@ -860,9 +883,9 @@ window.ALMANARA_SAMPLE = {
  function pdfBlob(canvases){let parts=[utf('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n')],offs=[0],len=parts[0].length,N=2+canvases.length*3;
  function push(b){parts.push(b);len+=b.length}function obj(id,arr){offs[id]=len;push(utf(`${id} 0 obj\n`));arr.forEach(push);push(utf('\nendobj\n'))}
  obj(1,[utf('<< /Type /Catalog /Pages 2 0 R >>')]);obj(2,[utf(`<< /Type /Pages /Kids [${canvases.map((_,i)=>3+3*i+' 0 R').join(' ')}] /Count ${canvases.length} >>`)]);
- for(let i=0;i<canvases.length;i++){let p=3+i*3,im=p+1,ct=p+2,jpeg=jpegBytes(canvases[i]);obj(p,[utf(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Img${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`)]);obj(im,[utf(`<< /Type /XObject /Subtype /Image /Width ${CW} /Height ${CH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`),jpeg,utf('\nendstream')]);let cmd=`q 595 0 0 842 0 0 cm /Img${i} Do Q`;obj(ct,[utf(`<< /Length ${utf(cmd).length} >>\nstream\n${cmd}\nendstream`)])}
+ for(let i=0;i<canvases.length;i++){let p=3+i*3,im=p+1,ct=p+2,jpeg=canvases[i].data;obj(p,[utf(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Img${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`)]);obj(im,[utf(`<< /Type /XObject /Subtype /Image /Width ${canvases[i].width} /Height ${canvases[i].height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`),jpeg,utf('\nendstream')]);let cmd=`q 595 0 0 842 0 0 cm /Img${i} Do Q`;obj(ct,[utf(`<< /Length ${utf(cmd).length} >>\nstream\n${cmd}\nendstream`)])}
  let offset=len;push(utf(`xref\n0 ${N+1}\n0000000000 65535 f \n`));for(let i=1;i<=N;i++)push(utf(String(offs[i]).padStart(10,'0')+' 00000 n \n'));push(utf(`trailer\n<< /Size ${N+1} /Root 1 0 R >>\nstartxref\n${offset}\n%%EOF`));return new Blob(parts,{type:'application/pdf'});}
- async function pdf(state){try{toast('يجري إعداد PDF محليًا من صفحات المذكرة');let pages=createCanvases(state),blob=pdfBlob(pages);download(blob,basename(state)+'.pdf');toast(`تم إنشاء PDF من ${pages.length} صفحة`)}catch(e){console.error(e);toast('تعذر إنشاء PDF: '+e.message,'error')}}
+ async function pdf(state){try{toast('يجري إعداد PDF محليًا من صفحات المذكرة');let pages=[];createCanvases(state,2,canvas=>{pages.push({width:canvas.width,height:canvas.height,data:jpegBytes(canvas)})});let blob=pdfBlob(pages);download(blob,basename(state)+'.pdf');toast(`تم إنشاء PDF من ${pages.length} صفحة`)}catch(e){console.error(e);toast('تعذر إنشاء PDF: '+e.message,'error')}}
  window.ALMANARA_EXPORT={docx,pdf,png,_zipBytes:zipBytes,_createCanvases:createCanvases};
 })();
 
@@ -881,7 +904,7 @@ window.ALMANARA_SAMPLE = {
  const app=$('app'),sid=$('sidebar');
  let sidebarPinned=false, sidebarTimeout=null, editEnabled=true, currentView='editor', generationMode='reference';
  let state=null, dirty=false, saveTimer=null, lastEditable=null;
- const OLD_SETTINGS_KEY='almanara-v01-settings';const fallbackSettings={teacher:'بن مزوز حمزة',school:'',font:'Simplified Arabic'};
+ const OLD_SETTINGS_KEY='almanara-v01-settings';const fallbackSettings={teacher:'الأستاذ',school:'',font:'Simplified Arabic'};
  function escapeHTML(str){return String(str??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
  function getSettings(){try{return {...fallbackSettings,...JSON.parse(storage.getItem(SETTINGS_KEY)||storage.getItem(OLD_SETTINGS_KEY)||'{}')}}catch(e){return {...fallbackSettings}}}
  function showToast(msg,type='success'){let t=document.createElement('div');t.className='toast'+(type==='error'?' error':type==='warn'?' warn':'');t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.remove(),5200);}
@@ -1031,32 +1054,32 @@ window.ALMANARA_SAMPLE = {
 </script>
   <script>
 "use strict";
-/* المنارة: واجهة إعادة الهندسة البيداغوجية. الاتصال الخارجي اختياري، ولا يُحفظ أي مفتاح API في الصفحة. */
+/* مداد: واجهة إعادة الهندسة البيداغوجية. الاتصال الخارجي اختياري، ولا يُحفظ أي مفتاح API في الصفحة. */
 (()=>{
  const $=id=>document.getElementById(id);if(!$('viewSmart'))return;
  const ephemeralStore=new Map();const local={get(k){try{return localStorage.getItem(k)??ephemeralStore.get(k)??null}catch(e){return ephemeralStore.get(k)??null}},set(k,v){ephemeralStore.set(k,String(v));try{localStorage.setItem(k,v)}catch(e){}}};
  let pending=null, lastAudit=null, exporting=false;
  const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const message=(str,kind='info')=>{$('smartProgress').textContent=str;$('smartProgress').dataset.kind=kind};
- const apiBase=()=>{let raw=$('apiServerUrl').value.trim().replace(/\/+$/,'');return raw||location.origin};
+ const apiBase=()=>{let raw=$('apiServerUrl').value.trim().replace(/\/+$/,'');const endpoint=raw||location.origin;if(!MidadLocalPolicy.isLocalEndpoint(endpoint))throw Error('يلزم عنوان محلي للمحرك.');return endpoint};
  const apiUrl=path=>apiBase()+'/api/'+path;
  const headers=()=>{const h={};const token=$('apiAccessToken').value.trim();if(token)h['X-Almanara-Token']=token;return h};
  const api=async(path,body,upload=false)=>{
    const h=headers();if(!upload)h['Content-Type']='application/json';
    let res;
-   try{res=await fetch(apiUrl(path),{method:'POST',headers:h,body:upload?body:JSON.stringify(body),signal:AbortSignal.timeout(190000)})}
-   catch(e){throw new Error('تعذر الوصول إلى خادم المنارة. افتح المنصة على الخادم المحلي أو ضع رابط API متصلًا. '+e.message)}
+ try{res=await fetch(apiUrl(path),{method:'POST',redirect:'error',headers:h,body:upload?body:JSON.stringify(body),signal:AbortSignal.timeout(190000)})}
+   catch(e){throw new Error('تعذر الوصول إلى خادم مداد. افتح المنصة على الخادم المحلي أو ضع رابط API متصلًا. '+e.message)}
    let data;try{data=await res.json()}catch(e){throw new Error('الرد ليس JSON؛ قد تكون تستخدم GitHub Pages دون محرك خلفي متصل.')}
    if(!res.ok)throw new Error(typeof data.detail==='string'?data.detail:'خطأ HTTP '+res.status);
    return data;
  };
  async function checkStatus(){
    $('engineStatus').textContent='يجري فحص الاتصال...';
-   try{const res=await fetch(apiUrl('status'),{signal:AbortSignal.timeout(8000)});if(!res.ok)throw new Error('HTTP '+res.status);const o=await res.json();if(!o.ok)throw new Error('الخادم ليس محرك المنارة');$('engineStatus').textContent=o.ai_connected?'● المحرك متصل؛ التوليد الذكي متاح عند إدخال السند والموافقة على الإرسال.':'● خادم الاستخراج والتدقيق متصل، لكن التوليد الذكي غير مفعّل: يلزم ضبط OPENAI_API_KEY على الخادم.';$('engineStatus').dataset.state=o.ai_connected?'ready':'partial';return o}
+   try{const res=await fetch(apiUrl('status'),{signal:AbortSignal.timeout(8000)});if(!res.ok)throw new Error('HTTP '+res.status);const o=await res.json();if(!o.ok)throw new Error('الخادم ليس محرك مداد');$('engineStatus').textContent=o.ai_connected?'● المحرك متصل؛ التوليد الذكي متاح عند إدخال السند والموافقة على الإرسال.':'● خادم الاستخراج والتدقيق متصل، لكن التوليد الذكي غير مفعّل: يلزم ضبط OPENAI_API_KEY على الخادم.';$('engineStatus').dataset.state=o.ai_connected?'ready':'partial';return o}
    catch(err){$('engineStatus').textContent='○ الاتصال غير متاح؛ يمكنك تحرير المذكرات والقوالب محليًا. لم يتم تشغيل التوليد الذكي.';$('engineStatus').dataset.state='offline';return null}
  }
  $('apiServerUrl').value=local.get('almanara-v06-api-url')||'';
- $('apiServerUrl').onchange=()=>{const url=$('apiServerUrl').value.trim();if(url && !/^https:\/\//.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(url)){message('يُقبل HTTPS للخادم الخارجي، أو HTTP على localhost فقط.','error');return}local.set('almanara-v06-api-url',url)};
+ $('apiServerUrl').onchange=()=>{const url=$('apiServerUrl').value.trim();if(url&&!MidadLocalPolicy.isLocalEndpoint(url)){message('يُقبل عنوان محلي فقط على localhost أو 127.0.0.1.','error');return}local.set('almanara-v06-api-url',url)};
  $('checkEngineBtn').onclick=()=>checkStatus();
  $('extractSourceBtn').onclick=async()=>{
    const file=$('originalMemoFile').files?.[0];if(!file){message('اختر ملف مذكرة أولًا أو الصق النص مباشرة.','error');return}
@@ -1114,7 +1137,7 @@ window.ALMANARA_SAMPLE = {
    try{window.ALMANARA_APPLY_STATE({title:m.title,level:document.getElementById('levelSelect').selectedOptions[0]?.textContent||'',segment:document.getElementById('segmentSelect').selectedOptions[0]?.textContent||'',domain:m.domain,outcome:m.outcome,rows:m.rows,sourceCitation:m.sourceCitation,sourceNote:m.sourceNote,sourceType:'ai-rebuild',mode:'ai-critique',version:6});window.ALMANARA_TOAST?.('نُقلت المسودة إلى المحرر مع حفظ نسخة من المذكرة السابقة','warn')}
    catch(e){message(e.message,'error')}
  };
- $('downloadAuditBtn').onclick=()=>{if(!pending)return;const data=JSON.stringify({audit:pending.audit,comparison:pending.comparison,uncertainties:pending.uncertainties, evidence:pending.evidence,created:new Date().toISOString()},null,2);const blob=new Blob([data],{type:'application/json;charset=utf-8'});const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='المنارة-تقرير-التدقيق.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)};
+ $('downloadAuditBtn').onclick=()=>{if(!pending)return;const data=JSON.stringify({audit:pending.audit,comparison:pending.comparison,uncertainties:pending.uncertainties, evidence:pending.evidence,created:new Date().toISOString()},null,2);const blob=new Blob([data],{type:'application/json;charset=utf-8'});const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='مداد-تقرير-التدقيق.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)};
  // استيراد توزيع الأستاذ إلى اختيارات الدروس دون تزوير صفته الرسمية.
  const CATALOG_KEY='almanara-v06-catalog'; try{window.ALMANARA_CATALOG=JSON.parse(local.get(CATALOG_KEY)||'[]')}catch(e){window.ALMANARA_CATALOG=[]}
  function catalogList(){let items=[];try{items=JSON.parse(local.get(CATALOG_KEY)||'[]')}catch(e){}
@@ -1129,7 +1152,7 @@ window.ALMANARA_SAMPLE = {
 </script>
   <script>
 "use strict";
-/* المنارة V0.7: واجهة مساحتك الخاصة. الحسابات المتعددة غير مفعّلة.
+/* مداد V0.7: واجهة مساحتك الخاصة. الحسابات المتعددة غير مفعّلة.
    جميع المراجع نصوص يلصقها الأستاذ بإرادته ولا تُعد مصادر رسمية متحققة.
    الوصول إلى API برمز محفوظ في حقل الجلسة الحالي فقط، لا في localStorage. */
 (()=>{
@@ -1137,14 +1160,14 @@ window.ALMANARA_SAMPLE = {
   if(!$('founderLibraryPanel'))return;
   const state={items:[]};
   const status=(text,type='info')=>{const el=$('founderStatus');el.textContent=text;el.dataset.kind=type};
-  const base=()=>($('apiServerUrl')?.value.trim().replace(/\/+$/,'')||location.origin);
+  const base=()=>{const endpoint=$('apiServerUrl')?.value.trim().replace(/\/+$/,'')||location.origin;if(!MidadLocalPolicy.isLocalEndpoint(endpoint))throw Error('يلزم عنوان محلي للمحرك.');return endpoint};
   const url=path=>base()+'/api/'+path;
   const auth=()=>{let token=$('apiAccessToken')?.value.trim()||'';return token?{'X-Almanara-Token':token}:{}};
   async function call(path,method='GET',data){
     const headers=auth();if(data)headers['Content-Type']='application/json';
     let r;
-    try{r=await fetch(url(path),{method,headers,body:data?JSON.stringify(data):undefined,cache:'no-store',signal:AbortSignal.timeout(16000)})}
-    catch(e){throw new Error('تعذر اتصال مساحة الأستاذ بالخادم؛ افتح المنارة من http://127.0.0.1:8000 أو اضبط رابط المحرك الآمن.')}
+    try{r=await fetch(url(path),{method,redirect:'error',headers,body:data?JSON.stringify(data):undefined,cache:'no-store',signal:AbortSignal.timeout(16000)})}
+    catch(e){throw new Error('تعذر اتصال مساحة الأستاذ بالخادم؛ افتح مداد من http://127.0.0.1:8000 أو اضبط رابط المحرك الآمن.')}
     let reply={};try{reply=await r.json()}catch(e){throw new Error('وصلت استجابة غير صالحة من المحرك؛ ربما الصفحة منشورة على GitHub Pages دون خادم.')}
     if(!r.ok)throw new Error(reply.detail||'تعذر الطلب: HTTP '+r.status);
     return reply;
@@ -1209,7 +1232,7 @@ window.ALMANARA_SAMPLE = {
   };
   $('founderBackup').onclick=async()=>{
     try{const data=await call('workspace/backup');const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
-      const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='المنارة-نسخة-مكتبة-المؤسس-خاصة.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='مداد-نسخة-مكتبة-المؤسس-خاصة.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
       status('طُلب تنزيل النسخة الاحتياطية؛ تأكد من وجود الملف في التنزيلات، واحتفظ به في مكان آمن.','success')
     }catch(e){status(e.message,'error')}
   };
@@ -1243,5 +1266,6 @@ window.ALMANARA_SAMPLE = {
 })();
 
 </script>
+<script src="midad-lesson-stages.js"></script>
 </body>
 </html>

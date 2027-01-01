@@ -22,17 +22,17 @@ function cleanedExcerpt(full,max=2200){
 }
 function config(){
  const endpoint=rawInput("aiEndpoint").replace(/\/+$/g,"");
- if(!endpoint||!/^https:\/\/[\w.-]+(?::\d+)?(?:\/[\w/-]*)?$/i.test(endpoint))return {error:"لم يُربط خادم الذكاء الاصطناعي بعد؛ أدخل رابط Worker الآمن في الإعدادات."};
+ if(!window.MidadLocalPolicy.isLocalEndpoint(endpoint))return {error:"أدخل عنوان Worker محليًا على localhost في الإعدادات."};
  const token=rawInput("aiTeacherToken");
  if(token.length<8)return {error:"أدخل رمز دخول الأستاذ المخصص للخادم. لا تضع مفتاح OpenAI هنا."};
  return {endpoint,token};
 }
 async function health(){
  const endpoint=rawInput("aiEndpoint").replace(/\/+$/g,"");
- if(!/^https:\/\/[\w.-]+/i.test(endpoint)){setStatus("أدخل رابط Worker آمنًا يبدأ بـhttps://",true);return}
+ if(!window.MidadLocalPolicy.isLocalEndpoint(endpoint)){setStatus("أدخل عنوان Worker محليًا على localhost.",true);return}
  setStatus("التحقق من حالة الخدمة...");
  try{
-  const response=await fetch(endpoint+"/health",{cache:"no-store"});
+ const response=await fetch(endpoint+"/health",{cache:"no-store",redirect:"error"});
   const result=await response.json();
   setStatus(result.ok&&result.configured?"خادم توليد الاختبارات متصل ومهيأ.":"الخادم معروف لكن مفاتيح التشغيل لم تُفعّل بعد.",!result.configured);
  }catch{setStatus("لم أتمكن من الوصول إلى الخادم. تأكد من نشر Worker ورابطه.",true)}
@@ -138,7 +138,7 @@ async function generateAI(){
  const controller=new AbortController(),kill=setTimeout(()=>controller.abort(),API_TIMEOUT);
  try{
   localStorage.setItem(STORAGE_ENDPOINT,cfg.endpoint);localStorage.setItem(STORAGE_RESOURCES,rawInput("aiTaughtResources"));
-  const res=await fetch(cfg.endpoint+"/generate",{method:"POST",signal:controller.signal,headers:{
+  const res=await fetch(cfg.endpoint+"/generate",{method:"POST",redirect:"error",signal:controller.signal,headers:{
     "content-type":"application/json","x-manara-token":cfg.token},body:JSON.stringify(body)});
   const ans=await res.json();if(!res.ok)throw Error(ans.error||"فشل توليد الاختبار.");
   if(!Array.isArray(ans.questions)||!ans.questions.length)throw Error("لم تُنتج أسئلة ذات شواهد صحيحة. راجع السند والموارد ثم أعد المحاولة.");
@@ -156,7 +156,7 @@ function setup(){
  $("aiPrint").onclick=exportPrint;
  $("aiPrintTop").onclick=exportPrint;
  const print=$("print");if(print)print.title="الطباعة القديمة ما زالت متاحة، واستخدم زر A4 للمحرك المتخصص.";
- setStatus(endpoint.value?"الخادم محدد؛ يمكنك فحص الاتصال ثم إنشاء اختبار ذكي.":"تم تجهيز محرك التوليد، لكنه يحتاج نشر الخادم الآمن لمرة واحدة. زر المسودة المحلية يعمل دون اتصال.");
+ setStatus(endpoint.value?"يمكن فحص عنوان المحرك المحلي المحدد.":"يمكنك إنشاء مسودة محلية دون اتصال. يتطلب المحرك الاختياري خدمة على الجهاز.");
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup);else setup();
 window.ManaraV023={cleanedExcerpt,toBlocks};

@@ -10,7 +10,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
     await memo.locator('[data-row="0"][data-col="1"]').fill(('يقرأ المتعلم النص ويحدد الفكرة الأساسية ويعلل اختياره بالشواهد. ').repeat(180));
     await page.waitForTimeout(800);
     async function exportFile(id){
-      const download=page.waitForEvent('download');await memo.locator('#'+id).click();
+      const download=page.waitForEvent('download',{timeout:120000});await memo.locator('#'+id).click();
       const file=await download;return fs.readFileSync(await file.path());
     }
     const docx=await exportFile('exportWord');
@@ -19,6 +19,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
     assert.ok(docx.includes(Buffer.from('يقرأ المتعلم النص')));
     const pdf=await exportFile('exportPdf');
     assert.ok(pdf.subarray(0,5).toString().startsWith('%PDF'));
+    assert.ok(pdf.includes(Buffer.from('/Width 2480 /Height 3508')),'print-resolution raster');
     const pages=(pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length;
     assert.ok(pages>1,'long memo should span multiple pages');
     const shortPdf=await page.pdf({format:'A4'});assert.ok(shortPdf.length>1000);

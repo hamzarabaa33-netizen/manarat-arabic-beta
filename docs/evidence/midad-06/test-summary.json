@@ -1,0 +1,22 @@
+{
+  "scope": "MIDAD 06 local isolated synthetic tests",
+  "nodeTests": {"status": "PASS", "passed": 16, "failed": 0},
+  "browser": {
+    "status": "PASS",
+    "widths": [360, 390, 412, 768, 1024, 1440],
+    "themes": ["light", "dark"],
+    "unhandledPageErrors": 0,
+    "externalModel": "mocked only"
+  },
+  "upgrade": {"status": "PASS", "cacheVersions": ["2027-05", "2027-06", "2027-07"], "restoreCancellation": "PASS", "deduplication": "PASS", "interruptedRecovery": "PASS"},
+  "word": {"status": "PASS", "shortPages": 1, "longPages": 3, "editable": true},
+  "pdf": {"status": "PASS", "rasterWidth": 2480, "rasterHeight": 3508, "longMemoPages": 3, "a4PreviewPages": 7},
+  "printTransitions": {"status": "PASS", "repetitions": 12},
+  "localWorker": {"status": "PASS", "liveModel": "DEFERRED"},
+  "windowsLauncher": {"status": "PASS", "packagedOfflineSmoke": "PASS", "privatePaths": "REJECTED"},
+  "physicalPrint": "BLOCKED",
+  "ocr": "DEFERRED",
+  "pedagogicalAcceptance": "DEFERRED",
+  "commercialRelease": "DEFERRED",
+  "screenshotPrivacy": "Personal attribution masked in the two splash screenshots only."
+}

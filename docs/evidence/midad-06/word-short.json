@@ -1,0 +1,10 @@
+﻿{
+    "status":  "PASS",
+    "application":  "Microsoft Word",
+    "version":  "16.0",
+    "pages":  1,
+    "tables":  1,
+    "arabicText":  true,
+    "editable":  true,
+    "physicalPrint":  "BLOCKED"
+}

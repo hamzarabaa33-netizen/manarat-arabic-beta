@@ -22,6 +22,8 @@ self.MIDAD_FILES=[
   "exam-tools-v024.js",
   "intelligent-ui-v023.js",
   "midad-app.js",
+  "midad-lesson-stages.js",
+  "midad-local-policy.js",
   "midad-storage.js",
   "pedagogy-core-v023.js",
   "pedagogy-core-v1.js",

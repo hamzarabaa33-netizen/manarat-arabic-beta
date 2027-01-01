@@ -232,8 +232,25 @@
     $('native').innerHTML='<div class="splash-screen"><div class="splash"><img src="docs/brand-2027/clean/splash.jpg" alt="شاشة بدء مداد"></div><div class="splash-actions">'+link('dashboard','فتح لوحة القيادة',true)+link('settings','الإعدادات')+'</div></div>';
   }
   const internal={'memo-editor.html':'memo','index.html':'dashboard','exam-lab-v026.html':'exams','exam-lab-v023.html':'exams','exam-lab-v024.html':'exams','correction-lab-v001.html':'grade','my-books.html':'library','sources-library.html':'resources','sources-library-v02.html':'resources','schoolbooks-v022.html':'schoolbooks','pedagogical-references-v1.html':'references','exam-print-v023.html':'print'};
-  function fit(f){const resize=()=>{try{const d=f.contentDocument;if(d?.body)f.style.height=Math.max(650,d.body.scrollHeight)+'px'}catch{}};
-    f.addEventListener('load',()=>{resize();try{new ResizeObserver(resize).observe(f.contentDocument.body)}catch{}});setTimeout(resize,300)}
+  function fit(f){
+    let observer,scheduled=false;
+    const resize=()=>{
+      if(scheduled)return;scheduled=true;
+      requestAnimationFrame(()=>{
+        scheduled=false;
+        try{
+          const body=f.contentDocument?.body;if(!body||f.hidden)return;
+          const height=Math.min(100000,Math.max(650,Math.ceil(body.getBoundingClientRect().height)));
+          if(f.style.height!==height+'px')f.style.height=height+'px';
+        }catch{}
+      });
+    };
+    f.addEventListener('load',()=>{
+      observer?.disconnect();resize();
+      try{observer=new ResizeObserver(resize);observer.observe(f.contentDocument.body)}catch{}
+    });
+    setTimeout(resize,300);
+  }
   function gradeLayout(d){
     const main=d.querySelector('main'),panels=[...main.querySelectorAll(':scope > section.panel')];
     if(panels.length!==4||d.getElementById('midadGradeSetup'))return;

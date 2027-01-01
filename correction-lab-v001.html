@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<title>المنارة | مساعد تصحيح الفروض والاختبارات</title>
+<title>مداد | مساعد تصحيح الفروض والاختبارات</title>
 <style>
 :root{--navy:#102b46;--gold:#c59b55;--teal:#227c7b;--ink:#223c50;--muted:#71818e;--line:#dfe6ec;--bg:#f4f7fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 Tahoma,Arial,sans-serif}
@@ -53,7 +53,7 @@ small{color:var(--muted)}
 <body>
 <div class="layout">
 <aside>
-<div><h1>المنارة</h1><p>رفيق الأستاذ اليومي</p></div>
+<div><h1>مداد</h1><p>رفيق الأستاذ اليومي</p></div>
 <a href="index.html">✎ إعداد المذكرات</a>
 <a href="exam-lab-v023.html">▤ هندسة الاختبارات</a>
 <a class="active" href="correction-lab-v001.html">✓ تصحيح الفروض</a>
@@ -66,15 +66,15 @@ small{color:var(--muted)}
 
 <section class="panel no-print">
 <h2>1. ربط محرك التصحيح</h2>
-<p class="hint">يستخدم محرك المنارة الآمن. يلزم نشر Worker وتحديثه ليدعم المسار /grade؛ إعداد الاتصال وحده لا يفعّل التصحيح.</p>
+<p class="hint">يتيح المحول المرفق فحص Worker محليًا دون مفاتيح. يبقى التصحيح اليدوي متاحًا دون خدمة.</p>
 <details id="settings" open>
 <summary>إعداد الاتصال</summary>
 <div class="fields" style="margin-top:10px">
-<div class="field wide"><label for="endpoint">رابط خادم المنارة (Worker)</label><input id="endpoint" type="url" placeholder="https://manara-ai-exams.example.workers.dev" autocomplete="url"></div>
+<div class="field wide"><label for="endpoint">رابط خادم مداد (Worker)</label><input id="endpoint" type="url" placeholder="http://127.0.0.1:8787" autocomplete="url"></div>
 <div class="field wide"><label for="teacherToken">رمز دخول الأستاذ</label><input id="teacherToken" type="password" autocomplete="off" placeholder="أدخل الرمز المخصص للخادم؛ لا تضع مفتاح OpenAI هنا"></div>
 </div>
 <div class="actions"><button id="checkServer" type="button">اختبار الاتصال</button></div>
-<div id="connectionStatus" class="status" role="status">أدخل رابط Worker ورمز الأستاذ بعد نشر الخدمة.</div>
+<div id="connectionStatus" class="status" role="status">أدخل عنوان المحرك المحلي ورمز الخدمة إن كانت مهيأة.</div>
 </details>
 </section>
 
@@ -103,6 +103,7 @@ small{color:var(--muted)}
 </section>
 </main>
 </div>
+<script src="midad-local-policy.js"></script>
 <script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
@@ -147,7 +148,12 @@ function addStudent(){
  const answers=node("div","answer-grid");card.append(answers);
  const actions=node("div","actions");const grade=node("button","primary","✧ اقتراح التصحيح");grade.type="button";grade.addEventListener("click",()=>gradeStudent(card,grade));
  const remove=node("button","","حذف البطاقة");remove.type="button";remove.addEventListener("click",()=>{card.remove();$("result-"+card.dataset.student)?.remove()});
- actions.append(grade,remove);card.append(actions);
+ const manual=node("button","","تصحيح يدوي");manual.type="button";manual.addEventListener("click",()=>{
+  const err=requiredInputs();if(err){alert(err);return}
+  renderResult(card,code.value.trim()||card.dataset.code,getQuestions(),{manual:true,questionResults:[]});
+  status($(card.dataset.student+"-status"),"أدخل العلامات بنفسك ثم أكد مراجعة كل سؤال.","ok")
+ });
+ actions.append(grade,manual,remove);card.append(actions);
  const st=node("div","status","أدخل الإجابات ثم اطلب اقتراح التصحيح.");st.id=card.dataset.student+"-status";card.append(st);
  $("students").append(card);refreshStudentAnswers()
 }
@@ -163,19 +169,19 @@ function requiredInputs(){
 function setEndpoint(v){try{$("endpoint").value=localStorage.getItem("manara_grade_endpoint_v001")||""}catch{}}
 function cfg(){
  const endpoint=$("endpoint").value.trim().replace(/\/+$/,"");const token=$("teacherToken").value.trim();
- if(!/^https:\/\/[\w.-]+(?::\d+)?(?:\/[\w/-]*)?$/i.test(endpoint))return {error:"أدخل رابط Worker آمنًا يبدأ بـ https://"};
+ if(!MidadLocalPolicy.isLocalEndpoint(endpoint))return {error:"أدخل عنوان Worker محليًا فقط."};
  if(token.length<8)return {error:"أدخل رمز دخول الأستاذ المخصص للخادم."};
  return {endpoint,token}
 }
 $("checkServer").addEventListener("click",async()=>{
- const endpoint=$("endpoint").value.trim().replace(/\/+$/,"");if(!/^https:\/\/[\w.-]+/i.test(endpoint)){status($("connectionStatus"),"أدخل رابط Worker يبدأ بـ https://","error");return}
+ const endpoint=$("endpoint").value.trim().replace(/\/+$/,"");if(!MidadLocalPolicy.isLocalEndpoint(endpoint)){status($("connectionStatus"),"أدخل عنوان Worker محليًا فقط.","error");return}
  status($("connectionStatus"),"يجري فحص الخدمة...");
- try{const r=await fetch(endpoint+"/health",{cache:"no-store"});const x=await r.json();if(x.ok&&x.configured)status($("connectionStatus"),"الخادم متصل. تحقق من نشر مسار التصحيح /grade قبل استخدامه.","ok");else status($("connectionStatus"),"الخادم لم يُفعّل بعد؛ يحتاج الأسرار المطلوبة.","error");localStorage.setItem("manara_grade_endpoint_v001",endpoint)}
- catch{status($("connectionStatus"),"تعذر الاتصال. انشر Worker وتحقق من الرابط وإعداد CORS.","error")}
+ try{const r=await fetch(endpoint+"/health",{cache:"no-store",redirect:"error"});const x=await r.json();if(x.ok&&x.configured)status($("connectionStatus"),"الخادم متصل. تحقق من مسار التصحيح /grade.","ok");else status($("connectionStatus"),"الخادم لم يُفعّل بعد.","error");localStorage.setItem("manara_grade_endpoint_v001",endpoint)}
+ catch{status($("connectionStatus"),"تعذر الاتصال بالمحرك المحلي. تحقق من تشغيله وعنوانه.","error")}
 });
 function renderResult(card,studentCode,qs,reply){
  const id="result-"+card.dataset.student;let box=$(id);if(!box){box=node("article","student-card");box.id=id;$("results").prepend(box)}box.replaceChildren();
- const head=node("div","result-head");head.append(node("h3","","اقتراح التصحيح — "+studentCode),node("span","provisional","اقتراح آلي غير معتمد"));box.append(head);
+ const head=node("div","result-head");head.append(node("h3","",(reply.manual?"تصحيح يدوي — ":"اقتراح التصحيح — ")+studentCode),node("span","provisional",reply.manual?"بانتظار مراجعة الأستاذ":"اقتراح آلي غير معتمد"));box.append(head);
  const intro=node("p","hint","اقرأ التعليل والشاهد، وعدّل النقاط إن لزم، ثم فعّل تأكيد المراجعة لكل سؤال.");box.append(intro);
  const totals=node("p","score-pill","");totals.id=id+"-total";box.append(totals);
  const rows=[];
@@ -183,10 +189,12 @@ function renderResult(card,studentCode,qs,reply){
   const r=(reply.questionResults||[]).find(x=>x.questionId===q.id)||{awardedPoints:0,confidence:"low",reason:"لم يصل اقتراح لهذا السؤال.",evidenceQuote:"",criteria:[]};
   const row=node("section","result-question");row.dataset.qid=q.id;
   const h=node("div","result-row");const body=node("div","");body.append(node("h3","","السؤال "+q.id.slice(1)));
-  body.append(node("p","","اقتراح العلامة: "+r.awardedPoints+" / "+q.maxPoints+" — الثقة: "+({high:"مرتفعة",medium:"متوسطة",low:"منخفضة"}[r.confidence]||"منخفضة")));
-  body.append(node("p","",r.reason||"لا يوجد تعليل."));
+  if(!reply.manual){
+   body.append(node("p","","اقتراح العلامة: "+r.awardedPoints+" / "+q.maxPoints+" — الثقة: "+({high:"مرتفعة",medium:"متوسطة",low:"منخفضة"}[r.confidence]||"منخفضة")));
+   body.append(node("p","",r.reason||"لا يوجد تعليل."));
+  }
   if(r.evidenceQuote)body.append(node("blockquote","evidence","الشاهد من الإجابة: «"+r.evidenceQuote+"»"));
-  const score=document.createElement("input");score.type="number";score.min="0";score.max=String(q.maxPoints);score.step="0.1";score.value=String(r.awardedPoints??0);score.setAttribute("aria-label","العلامة النهائية للسؤال "+q.id.slice(1));
+  const score=document.createElement("input");score.type="number";score.min="0";score.max=String(q.maxPoints);score.step="0.1";score.value=reply.manual?"":String(r.awardedPoints??0);score.required=true;score.setAttribute("aria-label","العلامة النهائية للسؤال "+q.id.slice(1));
   const scoreWrap=field("علامة الأستاذ / "+q.maxPoints,score);
   h.append(body,scoreWrap);row.append(h);
   if(r.criteria?.length){const list=node("ul","rubric-list");for(const c of r.criteria){const rubric=q.rubric.find(x=>x.id===c.criterionId);if(rubric)list.append(node("li","",rubric.text+": "+c.awardedPoints+" / "+rubric.maxPoints+" — "+c.reason))}row.append(list)}
@@ -198,7 +206,7 @@ function renderResult(card,studentCode,qs,reply){
  const approval=node("div","status","لم يُعتمد التصحيح بعد.");box.append(approval);
  function updateTotals(){
   let earned=0,max=0,all=true;
-  for(const x of rows){const n=Number(x.score.value);max+=x.q.maxPoints;if(Number.isFinite(n))earned+=Math.max(0,Math.min(x.q.maxPoints,n));else all=false;if(!x.confirm.checked||x.score.validationMessage)all=false}
+  for(const x of rows){const n=Number(x.score.value);max+=x.q.maxPoints;if(x.score.value!==""&&Number.isFinite(n))earned+=Math.max(0,Math.min(x.q.maxPoints,n));else all=false;if(!x.confirm.checked||!x.score.validity.valid)all=false}
   const scale=Number($("markOutOf").value);totals.textContent="المجموع بعد مراجعتك: "+earned.toFixed(2).replace(/\.?0+$/,"")+" / "+max+" — العلامة المحوّلة: "+(max?((earned/max)*scale).toFixed(2):"0")+" / "+scale;
   approve.disabled=!all;
  }
@@ -229,7 +237,7 @@ async function gradeStudent(card,button){
  if(answers.some(a=>a.response.length>2200)){status($(card.dataset.student+"-status"),"إجابة طويلة جدًا؛ اختصرها إلى 2200 حرف لكل سؤال.","error");return}
  const token=cfgv.token;button.disabled=true;status($(card.dataset.student+"-status"),"يجري اقتراح التصحيح. راجع الإجابات بنفسك عند ظهور النتيجة...");
  try{
-  const response=await fetch(cfgv.endpoint+"/grade",{method:"POST",headers:{"content-type":"application/json","x-manara-token":token},body:JSON.stringify({questions:qs,answers}),signal:AbortSignal.timeout(60000)});
+  const response=await fetch(cfgv.endpoint+"/grade",{method:"POST",redirect:"error",headers:{"content-type":"application/json","x-manara-token":token},body:JSON.stringify({questions:qs,answers}),signal:AbortSignal.timeout(60000)});
   let data={};try{data=await response.json()}catch{}
   if(!response.ok)throw Error(data.error||"تعذر طلب التصحيح ("+response.status+").");
   renderResult(card,card.querySelector("input[aria-label='رمز محلي للتلميذ']").value.trim()||card.dataset.code,qs,data);

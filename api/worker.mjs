@@ -3,6 +3,14 @@
  * Env secrets: OPENAI_API_KEY, TEACHER_ACCESS_TOKEN. CORS only trusted site.
  */
 const ORIGIN="https://hamzarabaa33-netizen.github.io";
+function allowedOrigin(origin){
+ if(origin===ORIGIN)return true;
+ try{
+  const u=new URL(origin);
+  return (u.protocol==="http:"||u.protocol==="https:")&&
+   ["localhost","127.0.0.1","[::1]"].includes(u.hostname)&&u.origin===origin;
+ }catch{return false}
+}
 const MAX_BODY=24000;
 const coreFields={type:"object",additionalProperties:false,required:["id","domain","bloom","skill","instruction","evidence","expectedAnswer","points","rationale"],properties:{
  id:{type:"string"},domain:{type:"string",enum:["reading","language"]},
@@ -85,7 +93,7 @@ const TEACHER_PROMPT="أنت مؤلف تقويمات للغة العربية ف�
 const REVIEW_PROMPT="أنت مدقق تربوي مستقل. راجع أسئلة الاختبار وأجوبتها ومطابقة الشواهد وأهداف بلوم وملاءمة الوضعية والموارد المدروسة. لا تزعم التحقق من المنهاج الرسمي الساري ما لم يتوافر. أعد ملاحظات دقيقة باللغة العربية؛ مرّر علامات إنذار للقواعد النحوية التي لا تثبتها الشواهد. لا تعطي موافقة تلقائية.";
 function norm(t){return String(t||"").normalize("NFC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g," ").trim()}
 function safeEq(a,b){if(typeof a!=="string"||typeof b!=="string")return false;const x=new TextEncoder().encode(a),y=new TextEncoder().encode(b);let v=x.length^y.length;for(let i=0;i<Math.max(x.length,y.length);i++)v|=(x[i]||0)^(y[i]||0);return v===0}
-function headers(origin){return {"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff",...(origin===ORIGIN?{"access-control-allow-origin":origin,"access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,x-manara-token","vary":"Origin"}:{})}}
+function headers(origin){return {"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff",...(allowedOrigin(origin)?{"access-control-allow-origin":origin,"access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,x-manara-token","vary":"Origin"}:{})}}
 function json(body,code,origin){return new Response(JSON.stringify(body),{status:code,headers:headers(origin)})}
 function validateInput(d){
  if(!d||typeof d!=="object")return "بيانات غير صالحة.";
@@ -166,10 +174,10 @@ async function grade(input,env){
 }
 export default {async fetch(request,env){
  const origin=request.headers.get("origin")||"",url=new URL(request.url);
- if(request.method==="OPTIONS")return origin===ORIGIN?new Response(null,{status:204,headers:headers(origin)}):json({error:"origin_not_allowed"},403,origin);
+ if(request.method==="OPTIONS")return allowedOrigin(origin)?new Response(null,{status:204,headers:headers(origin)}):json({error:"origin_not_allowed"},403,origin);
  if(request.method==="GET"&&url.pathname==="/health")return json({ok:true,service:"manara-ai-v023",configured:!!(env.OPENAI_API_KEY&&env.TEACHER_ACCESS_TOKEN)},200,origin);
  if(request.method!=="POST"||!["/generate","/grade"].includes(url.pathname))return json({error:"not_found"},404,origin);
- if(origin&&origin!==ORIGIN)return json({error:"origin_not_allowed"},403,origin);
+ if(origin&&!allowedOrigin(origin))return json({error:"origin_not_allowed"},403,origin);
  if(!env.OPENAI_API_KEY||!env.TEACHER_ACCESS_TOKEN)return json({error:"الخدمة غير مفعّلة: أضف المفتاح السري ورمز الأستاذ عند نشر Worker."},503,origin);
  if(!safeEq(request.headers.get("x-manara-token")||"",env.TEACHER_ACCESS_TOKEN))return json({error:"رمز دخول الأستاذ غير صحيح."},401,origin);
  if(Number(request.headers.get("content-length")||0)>MAX_BODY)return json({error:"الطلب كبير جدًا."},413,origin);
