@@ -19,12 +19,14 @@ async function main(){
     await f.locator('#sourceAttribution').fill('مصدر تجريبي');
     await f.locator('#sourceText').fill(source);
     assert.equal(await f.locator('#listeningPlan').inputValue(),'general');
+    assert.ok(await f.locator('#guidanceRef').isHidden());
     await f.locator('#listeningPlan').selectOption('guided');
+    await f.locator('#guidanceRef').fill('دليل تجريبي ص 12');
     await f.locator('#generateBtn').click();
     const table=f.locator('#memoTableBody');
     assert.equal(await table.locator('tr').count(),3);
     const txt=await table.innerText();
-    for(const t of ['قبل الاستماع','أثناء الاستماع','بعد الاستماع','مصدر تجريبي','س [تحليل]'])assert.ok(txt.includes(t),t);
+    for(const t of ['قبل الاستماع','أثناء الاستماع','بعد الاستماع','مصدر تجريبي','س [تحليل]','دليل تجريبي ص 12','النمط الغالب','دعم ج','دعم د'])assert.ok(txt.includes(t),t);
     assert.doesNotMatch(txt,/تثبيت|القراءة الموجّهة/);
     await f.locator('#listeningText summary').click();
     assert.equal(await f.locator('#listeningBody').textContent(),source);
@@ -37,11 +39,17 @@ async function main(){
     const word=await dl;
     assert.match(word.suggestedFilename(),/\.docx$/i);
     if(process.env.MIDAD_TEST_WORD)await word.saveAs(process.env.MIDAD_TEST_WORD);
+    const pdfReady=page.waitForEvent('download',{timeout:15000});
+    await f.locator('#exportPdf').click();
+    const pdf=await pdfReady;
+    assert.match(pdf.suggestedFilename(),/\.pdf$/i);
+    if(process.env.MIDAD_TEST_PDF)await pdf.saveAs(process.env.MIDAD_TEST_PDF);
     await page.reload();
     await f.locator('#listeningText summary').waitFor();
     assert.equal(await f.locator('#listeningBody').textContent(),source);
+    assert.ok((await table.innerText()).includes('دليل تجريبي ص 12'));
     assert.deepEqual(errors,[]);
-    console.log('PASS guided listening, save, reload and DOCX');
+    console.log('PASS guided listening, save, reload, DOCX and PDF');
   }finally{await browser?.close();server.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
