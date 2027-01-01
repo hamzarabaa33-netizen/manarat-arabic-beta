@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "diskHashes": 335,
+  "zipEntries": 334,
+  "windowsSmoke": "PASS",
+  "desktopShortcut": "CREATED",
+  "previous10": "VERIFIED",
+  "zipSHA256": "7a44dc1e8af0b44c0e687732b36df460e670e0d64809f1112f06f1b13fe74606"
+}

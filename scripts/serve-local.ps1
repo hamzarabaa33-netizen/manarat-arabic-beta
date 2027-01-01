@@ -1,4 +1,4 @@
-﻿param([int]$Port = 8765, [switch]$NoBrowser)
+﻿param([int]$Port = 8765, [switch]$NoBrowser, [switch]$NoAI)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content -LiteralPath (Join-Path $root 'midad-precache.js') -Raw -Encoding UTF8
@@ -122,7 +122,7 @@ $ownedProcesses = @()
 $job = $null
 $engine = Join-Path $root 'engines\llama\llama-server.exe'
 $model = Join-Path $root 'engines\models\qwen2.5-0.5b-instruct-q4_k_m.gguf'
-if ((Test-Path -LiteralPath $engine) -and (Test-Path -LiteralPath $model)) {
+if (!$NoAI -and (Test-Path -LiteralPath $engine) -and (Test-Path -LiteralPath $model)) {
   $bundledNode = Join-Path $root 'engines\node\node.exe'
   $node = if (Test-Path -LiteralPath $bundledNode) { $bundledNode } else { (Get-Command node.exe -ErrorAction SilentlyContinue).Source }
   $portsFree = $true

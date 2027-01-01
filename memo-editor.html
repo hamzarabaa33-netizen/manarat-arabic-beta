@@ -1132,6 +1132,19 @@ window.ALMANARA_SAMPLE = {
  if(!state)state=buildState();renderMemo();if(!storagePersistent){$('saveState').textContent='● حفظ مؤقت — صدّر Word';showToast('هذه المعاينة لا تسمح بالتخزين الدائم؛ نزّل ملف Word للاحتفاظ بعملك','warn')}scheduleSidebar();if(innerWidth<=870){app.classList.add('side-hidden');clearTimeout(sidebarTimeout)}
  $('exportWord').onclick=()=>window.ALMANARA_EXPORT.docx(window.ALMANARA_GET_STATE());$('exportPdf').onclick=()=>window.ALMANARA_EXPORT.pdf(window.ALMANARA_GET_STATE());$('exportPng').onclick=()=>window.ALMANARA_EXPORT.png(window.ALMANARA_GET_STATE());}
  init();
+ // A local Windows shortcut can open a specific lesson without changing storage keys.
+ document.addEventListener('DOMContentLoaded',()=>{try {
+   const host=window.parent;
+   const requested=host!==window&&host.location.hash==='#memo'
+     ? new URLSearchParams(host.location.search).get('midadLesson') : null;
+   if(requested&&window.MidadWorld4?.some(x=>x.id===requested)){
+     $('levelSelect').value='4m';fillSegmentOptions();
+     $('segmentSelect').value='4';fillContentOptions();
+     $('contentSelect').value=requested;renderSpecialOptions();generate();
+     const url=new URL(host.location.href);url.searchParams.delete('midadLesson');url.searchParams.delete('midadReady');
+     host.history.replaceState(host.history.state,'',url);
+   }
+ } catch(error){console.warn('تعذر فتح المذكرة من الرابط المحلي',error)}});
  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
 })();
 

@@ -5,18 +5,18 @@ const PREFIX='midad-cache-'+encodeURIComponent(self.registration.scope)+'-';
 const CACHE=PREFIX+'2027-11';
 const urls=MIDAD_FILES.map(p=>new URL(p,self.registration.scope).href);
 const allowed=new Set(urls);
-async function prepare() {
+async function prepare(refresh=false) {
   const cache=await caches.open(CACHE);
   for(let i=0;i<urls.length;i+=12) {
     await Promise.all(urls.slice(i,i+12).map(async url=>{
-      if(await cache.match(url))return;
+      if(!refresh&&await cache.match(url))return;
       const response=await fetch(url,{cache:'reload',credentials:'same-origin'});
       if(!response.ok)throw Error('Unable to cache '+url);
       await cache.put(url,response);
     }));
   }
 }
-self.addEventListener('install',e=>e.waitUntil(prepare().then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(prepare(true).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE)await caches.delete(name);
   await self.clients.claim();

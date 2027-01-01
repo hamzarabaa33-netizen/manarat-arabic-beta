@@ -1,0 +1,141 @@
+{
+  "upgrade": "10-to-11",
+  "offline": true,
+  "previousData": "PASS",
+  "unrelatedCache": "PASS",
+  "lessons": [
+    {
+      "id": "world4-1",
+      "title": "مفاخر الأجناس · الموقف والنمط",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-2",
+      "title": "من معتقدات الهنود · فهم الفكرة",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-3",
+      "title": "من معتقدات الهنود · التفسير والوصف",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-4",
+      "title": "الجملة الواقعة مفعولًا به",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-5",
+      "title": "تخطيط بطاقة تعريف ثقافية",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-6",
+      "title": "مفاخر الأجناس · بناء الحجة",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-7",
+      "title": "الشعب الياباني · انطباع الرحّالة",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-8",
+      "title": "الشعب الياباني · الصورة والمخاطب",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-9",
+      "title": "الجملة الواقعة نعتًا",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-10",
+      "title": "كتابة مشهد من رحلة",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-11",
+      "title": "مفاخر الأجناس · إعادة بناء الخطاب",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-12",
+      "title": "أنا الإفريقي · صوت الحرية",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-13",
+      "title": "أنا الإفريقي · التكرار والمقابلة",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-14",
+      "title": "الجملة الواقعة حالًا",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-15",
+      "title": "مراجعة النص الثقافي",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-16",
+      "title": "جولة في معرض الكتاب",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-17",
+      "title": "خطاب إلى أطفال العالم",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-18",
+      "title": "تقويم الخطاب وإعادة الصياغة",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    },
+    {
+      "id": "world4-19",
+      "title": "معرض القسم · نوافذ على العالم",
+      "editSaveRestore": "PASS",
+      "docx": "PASS",
+      "pdf": "PASS"
+    }
+  ]
+}

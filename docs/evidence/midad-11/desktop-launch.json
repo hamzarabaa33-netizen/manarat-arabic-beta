@@ -1,0 +1,8 @@
+{
+  "localServerHttp": 200,
+  "aiEnabled": false,
+  "defaultBrowserLaunch": "DISPATCHED",
+  "requestedLesson": "world4-1",
+  "isolatedUpgradeAndDeepLinkTest": "PASS",
+  "visualConfirmation": "BLOCKED"
+}

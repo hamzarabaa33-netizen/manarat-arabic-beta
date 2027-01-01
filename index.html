@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#070C1E">
   <title>مداد — الاستوديو البيداغوجي للأستاذ</title>
+  <script>
+    // A lesson link may open while the previous service worker still controls the page.
+    if (new URLSearchParams(location.search).has('midadLesson') && 'serviceWorker' in navigator) {
+      if (!new URLSearchParams(location.search).has('midadReady')) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          const url=new URL(location.href);
+          if (!url.searchParams.has('midadLesson')) return;
+          url.searchParams.set('midadReady','1');
+          location.replace(url.href);
+        }, {once:true});
+        navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+          .then(reg=>reg.update()).catch(()=>{});
+      }
+    }
+  </script>
   <link rel="icon" href="docs/brand-2027/clean/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="midad.css">
